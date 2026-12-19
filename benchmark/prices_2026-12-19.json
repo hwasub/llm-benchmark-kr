@@ -10,7 +10,8 @@
     "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
     "oai": "https://developers.openai.com/api/docs/pricing",
     "ollama": "https://ollama.com/pricing",
-    "deepseek": "https://api-docs.deepseek.com/quick_start/pricing/"
+    "deepseek": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "gemini": "https://aistudio.google.com/docs/pricing"
   },
   "rates": {
     "sonnet55": [
@@ -64,6 +65,22 @@
     "haiku55": [
       0.1,
       0.5
+    ],
+    "carbon": [
+      4,
+      20
+    ],
+    "neon": [
+      3,
+      15
+    ],
+    "hydrogen": [
+      1.5,
+      7.5
+    ],
+    "helium": [
+      1.5,
+      7.5
     ]
   }
 }

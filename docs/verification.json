@@ -1,12 +1,12 @@
 {
-  "models": 13,
+  "models": 17,
   "cases": 36,
-  "answers": 936,
-  "turns": 1092,
-  "reviewed": 140,
+  "answers": 1224,
+  "turns": 1428,
+  "reviewed": 160,
   "judges": {
     "astra": "gpt-6-astra",
     "fable": "claude-fable-5-1"
   },
-  "sha256": "07c200fd6b7fcc6595f2c8b6e681236997e5f8bba18443f4c8d1f5eab1b1d356"
+  "sha256": "f4a61b21b91213cb6d22937bd65eed480344a53275ef62f329858d753a68aa90"
 }

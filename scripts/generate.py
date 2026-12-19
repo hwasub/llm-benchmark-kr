@@ -15,6 +15,9 @@ import urllib.request
 from common import CASES, MODELS, RUN, read, save
 
 SYSTEM = "요청에 맞는 한국어 결과물만 작성하세요. 메타 설명이나 자기소개를 덧붙이지 마세요. 제시된 자료는 가상의 평가용 자료이며, 명시되지 않은 사실을 임의로 보충하지 마세요."
+GEMINI_LIMIT = 65536
+SUCCESS = {"anthropic": "end_turn", "oai": "completed", "ollama": "stop", "gemini": "STOP"}
+TRUNCATED = ("incomplete", "length", "max_tokens", "MAX_TOKENS")
 ROUTES = {"anthropic": "messages", "oai": "responses", "ollama": "chat/completions"}
 
 
@@ -23,11 +26,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def endpoint(provider):
+def endpoint(provider, model_id=None):
     base = os.environ.get("BENCH_" + provider.upper() + "_BASE_URL", "").rstrip("/")
     parts = urllib.parse.urlsplit(base)
     if parts.scheme != "https" or not parts.hostname or parts.username or parts.query or parts.fragment:
         raise ValueError("Configure an HTTPS API base URL for " + provider)
+    if provider == "gemini":
+        if not model_id:
+            raise ValueError("Gemini requires a model ID")
+        return base + "/models/" + urllib.parse.quote(model_id, safe="") + ":generateContent"
     return base + "/" + ROUTES[provider]
 
 
@@ -51,6 +58,12 @@ def unpack(stream, host):
                 raise ValueError("SSE error")
         raise ValueError("missing terminal event")
     d = json.load(stream)
+    if host == "gemini":
+        c = next(iter(d.get("candidates", [])), {})
+        parts = c.get("content", {}).get("parts", [])
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        u = d.get("usageMetadata", {})
+        return text, c.get("finishReason"), {"model": d.get("modelVersion"), "usage": u}
     if host == "anthropic":
         return "".join(c["text"] for c in d["content"] if c["type"] == "text"), d["stop_reason"], d
     choice = d["choices"][0]
@@ -62,7 +75,17 @@ def call(key, messages, limit):
     host = model["provider"]
 
     params = dict(model=model["request_id"])
-    if host == "oai":
+    if host == "gemini":
+        params["maxOutputTokens"] = limit
+        body = dict(
+            systemInstruction={"parts": [{"text": SYSTEM}]},
+            contents=[
+                {"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["content"]}]}
+                for m in messages
+            ],
+            generationConfig={"maxOutputTokens": limit},
+        )
+    elif host == "oai":
         params.update(max_output_tokens=limit, store=False, stream=True)
         body = dict(params, instructions=SYSTEM, input=messages)
     elif host == "anthropic":
@@ -76,7 +99,7 @@ def call(key, messages, limit):
     }
     if host == "anthropic":
         headers["anthropic-version"] = "2023-06-01"
-    req = urllib.request.Request(endpoint(host), json.dumps(body).encode(), headers)
+    req = urllib.request.Request(endpoint(host, model["request_id"]), json.dumps(body).encode(), headers)
     start = time.monotonic()
     result = {"request_settings": params}
     try:
@@ -93,6 +116,11 @@ def call(key, messages, limit):
                 for k, v in data.get("usage", {}).items()
                 if k
                 in (
+                    "promptTokenCount",
+                    "cachedContentTokenCount",
+                    "candidatesTokenCount",
+                    "thoughtsTokenCount",
+                    "totalTokenCount",
                     "input_tokens",
                     "output_tokens",
                     "cache_read_input_tokens",
@@ -135,11 +163,7 @@ def generate(job, limits=(8192, 16384), max_attempts=3):
         row = read(path)
         assert row["case_sha256"] == case_hash(case) and row["requested_model"] == model["request_id"]
         if row["status"] == "failed" and limits[1] > 16384:
-            if row["turns"][-1]["attempts"][-1].get("finish") not in (
-                "length",
-                "incomplete",
-                "max_tokens",
-            ):
+            if row["turns"][-1]["attempts"][-1].get("finish") not in TRUNCATED:
                 return "failed"
             row["status"] = "running"
         if row["status"] != "running":
@@ -152,24 +176,18 @@ def generate(job, limits=(8192, 16384), max_attempts=3):
         turn = row["turns"][i]
         attempts = turn["attempts"]
         while turn["selected_attempt"] is None and len(attempts) < max_attempts:
-            if len(attempts) >= 3 and attempts[-1].get("finish") not in (
-                "length",
-                "incomplete",
-                "max_tokens",
-            ):
+            if len(attempts) >= 3 and attempts[-1].get("finish") not in TRUNCATED:
                 break
-            limit = (
-                (limits[1] if len(attempts) >= 3 else 16384)
-                if any(a.get("finish") in ("length", "incomplete", "max_tokens") for a in attempts)
-                else limits[0]
-            )
+            limit = limits[0]
+            if host == "gemini":
+                limit = GEMINI_LIMIT
+            elif any(a.get("finish") in TRUNCATED for a in attempts):
+                limit = limits[1] if len(attempts) >= 3 else 16384
             a = call(key, messages, limit)
+            if a.get("error") in ("HTTP 401", "HTTP 402", "HTTP 403", "model mismatch"):
+                raise RuntimeError(f"{key} paused: {a['error']}")
             attempts.append(a)
-            if (
-                not a.get("error")
-                and a["text"].strip()
-                and a["finish"] == {"anthropic": "end_turn", "oai": "completed", "ollama": "stop"}[host]
-            ):
+            if not a.get("error") and a["text"].strip() and a["finish"] == SUCCESS[host]:
                 turn.update(selected_attempt=len(attempts) - 1, text=a["text"])
             save(path, row)
             print(
@@ -206,7 +224,7 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     for model in args.models:
-        endpoint(MODELS[model]["provider"])
+        endpoint(MODELS[model]["provider"], MODELS[model]["request_id"])
     rng = random.Random(20260905)
     work = []
     for case in CASES.values():
@@ -220,4 +238,11 @@ if __name__ == "__main__":
                 return generate(job, limits=(8192, 65536), max_attempts=4)
             return generate(job)
 
-        list(pool.map(run, work))
+        pending = {pool.submit(run, job) for job in work}
+        try:
+            for f in concurrent.futures.as_completed(pending):
+                f.result()
+        except BaseException:
+            for f in pending:
+                f.cancel()
+            raise

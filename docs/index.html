@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="한국어 작문, 번역, 요약 등 12개 영역에서 13개 언어 모델의 점수와 실제 답안을 비교하세요."
+      content="한국어 작문, 번역, 요약 등 12개 영역에서 17개 언어 모델의 점수와 실제 답안을 비교하세요."
     />
     <title>한국어 LLM 비교평가 · 2026년 12월</title>
     <link rel="icon" href="mark.svg" />
@@ -16,9 +16,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261219-17" />
     <script src="sort.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="app.js?v=20261219-17" defer></script>
   </head>
   <body id="top">
     <header class="mast">
@@ -47,8 +47,8 @@
           답했을까요?
         </p>
         <div class="facts">
-          <span><b>13</b>개 모델</span><span><b>36</b>개 문항</span
-          ><span><b>936</b>개 답안</span>
+          <span><b>17</b>개 모델</span><span><b>36</b>개 문항</span
+          ><span><b>1,224</b>개 답안</span>
         </div>
       </div>
     </div>
@@ -126,7 +126,8 @@
           <div>
             <h2>토큰과 비용 효율</h2>
             <p>
-              캐시 적중분을 포함한 모든 입력에 각 모델의 일반 입력 단가를 적용했습니다.
+              캐시 적중분을 포함한 모든 입력에 각 모델의 일반 입력 단가를
+              적용했습니다.
             </p>
           </div>
           <label
@@ -162,7 +163,13 @@
             >
           </div>
           <div id="leaders"></div>
-          <div id="selected-cost" aria-live="polite"></div>
+          <div class="cost-detail">
+            <select
+              id="cost-model"
+              aria-label="비용과 품질을 확인할 모델"
+            ></select>
+            <div id="selected-cost" aria-live="polite"></div>
+          </div>
         </figure>
         <p class="small" id="cost-note" aria-live="polite"></p>
         <div
@@ -185,6 +192,7 @@
               >Anthropic</a
             >,
             <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a>,
+            <a href="https://aistudio.google.com/docs/pricing">Google</a>,
             <a href="https://ollama.com/pricing">Ollama Cloud</a>의 미국 달러
             가격입니다. 출력 토큰에는 추론 토큰이 포함됩니다.
           </p>

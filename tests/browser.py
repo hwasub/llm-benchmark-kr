@@ -2,6 +2,7 @@
 
 import argparse
 import os
+
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
@@ -21,46 +22,64 @@ with sync_playwright() as pw:
     page.evaluate("document.fonts.ready")
     if opts.capture:
         page.screenshot(path=opts.capture)
-    assert page.locator("#chart .name").count() == 13
+    assert page.locator("#chart .name").count() == 17
     assert (
         page.locator('#chart [data-model="ds1214"] img').get_attribute("src")
         == "icons/deepseek-color.svg"
     )
-    assert page.locator("#chart img").evaluate_all(
-        "(all)=>all.every(x=>x.naturalWidth>0)"
-    )
-    assert page.locator("#matrix tbody td").count() == 156
-    assert page.locator("#leaders button").all_text_contents() == [
-        "Luna",
-        "Terra",
-        "Sol",
-        "Astra",
-        "Fable",
-    ]
-    assert page.locator("#scatter .optimal").count() == 5
-    assert (
-        page.locator("#scatter polyline").evaluate(
-            "(n)=>getComputedStyle(n).strokeDasharray"
+    assert page.locator("#chart img").evaluate_all("(all)=>all.every(x=>x.naturalWidth>0)")
+    assert page.locator("#matrix tbody td").count() == 204
+    data = page.evaluate("data")
+    scores = data["scores"]["overall"]["combined"]
+    costs = data["cost"]["models"]
+    for m in ("carbon", "neon", "hydrogen", "helium"):
+        assert (
+            page.locator(f'#chart [data-model="{m}"] img').get_attribute("src")
+            == "icons/gemini-color.svg"
         )
-        != "none"
+    leaders = []
+    for m in sorted(scores, key=lambda m: (costs[m]["usd"], -scores[m])):
+        if not leaders or scores[m] > scores[leaders[-1]]:
+            leaders.append(m)
+    assert [b.get_attribute("data-cost") for b in page.locator("#leaders button").all()] == leaders
+    assert {b.get_attribute("data-cost") for b in page.locator("#scatter .optimal").all()} == set(
+        leaders
     )
-    for w in (320, 390, 768, 1024, 1440):
+    assert page.locator("#scatter .dot").count() == 17
+    assert page.locator("#scatter .dot").evaluate_all(
+        "(dots)=>dots.every(d=>parseFloat(d.style.left)>=0 && parseFloat(d.style.left)<=100)"
+    )
+    assert (
+        page.locator("#scatter polyline").evaluate("(n)=>getComputedStyle(n).strokeDasharray") != "none"
+    )
+    for w in (320, 390, 768, 821, 1024, 1440):
         page.set_viewport_size({"width": w, "height": 900})
-        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if w > 820:
+            collisions = page.locator("#scatter .dot span").evaluate_all("""labels=>{
+              const result=[];
+              labels.forEach((a,i)=>labels.slice(i+1).forEach(b=>{
+                const r=a.getBoundingClientRect(), s=b.getBoundingClientRect();
+                if(Math.min(r.right,s.right)-Math.max(r.left,s.left)>4 &&
+                   Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>2)
+                  result.push([a.textContent,b.textContent]);
+              }));
+              return result;
+            }""")
+            assert not collisions, (w, collisions)
+        for key in scores:
+            page.select_option("#cost-model", key)
+            assert page.locator(f'#scatter [data-cost="{key}"]').get_attribute("aria-pressed") == "true"
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (w, key)
     for button in page.locator("#scatter .dot").all():
         button.click()
-        assert (
-            button.get_attribute("aria-label")
-            in page.locator("#selected-cost").inner_text()
-        )
+        key = button.get_attribute("data-cost")
+        assert page.locator("#cost-model").input_value() == key
+        assert f"${costs[key]['usd']:.4f}" in page.locator("#selected-cost").inner_text()
     for key in ("rank", "score", "name"):
         page.locator(f'[data-order="{key}"]').click()
     for i in range(2):
         page.locator("#cost-table thead button").filter(has_text="환산 비용").click()
-        values = [
-            float(x[1:])
-            for x in page.locator("#cost-table td:nth-child(5)").all_text_contents()
-        ]
+        values = [float(x[1:]) for x in page.locator("#cost-table td:nth-child(5)").all_text_contents()]
         assert values == sorted(values, reverse=bool(i))
     page.select_option("#threshold", "95")
     assert "95점" in page.locator("#cost-note").inner_text()
@@ -68,15 +87,16 @@ with sync_playwright() as pw:
     assert page.locator("#style-table tbody tr").count() == 12
     page.locator("#style-table thead button").nth(5).click()
     page.select_option("#style-view", "models")
-    assert page.locator("#style-table tbody tr").count() == 13
+    assert page.locator("#style-table tbody tr").count() == 17
     page.select_option("#style-model", "haiku55")
     page.locator("#evidence button").first.click()
     assert page.locator("#first").input_value() == "haiku55"
     page.locator("#matrix thead button").nth(1).click()
     page.select_option("#area-judge", "astra")
     assert page.locator("#judge").input_value() == "astra"
-    page.locator('#matrix [data-category="dialogue"][data-model="sol62"]').click()
+    page.locator('#matrix [data-category="dialogue"][data-model="carbon"]').click()
     assert page.locator("#answer1 .transcript").count() == 3
+    assert page.locator("#first").input_value() == "carbon"
     page.select_option("#case", "localization_1")
     assert "JSON 객체" in page.locator("#prompt details").text_content()
     for path in (
@@ -89,12 +109,10 @@ with sync_playwright() as pw:
         if path == "style-guide.html":
             assert page.locator(".rule").count() == 33
         if "report" in path:
-            assert page.locator(".result-unit").count() == (
-                288 if path.startswith("2026-09") else 936
-            )
+            assert page.locator(".result-unit").count() == (288 if path.startswith("2026-09") else 1224)
             if path == "report.html":
-                assert page.locator(".answer-text").count() == 1092
-                assert page.locator(".judge-rationale").count() == 1872
+                assert page.locator(".answer-text").count() == 1428
+                assert page.locator(".judge-rationale").count() == 2448
         assert page.locator("thead th:not(:has(.order))").count() == 0
         assert page.evaluate(
             "Array.from(document.links).filter(a=>a.getAttribute('href').startsWith('#')).every(a=>document.getElementById(a.hash.slice(1)))"
@@ -103,6 +121,6 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), path
     assert not errors, errors
     print(
-        "Passed. Two editions, 936 answers, 33 style rules, sorting, five Pareto points, mobile layout."
+        f"Passed. Two editions, 1224 answers, 33 style rules, sorting, {len(leaders)} Pareto points, mobile layout."
     )
     browser.close()

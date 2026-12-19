@@ -76,5 +76,29 @@
     "provider": "ollama",
     "request_id": "custom/inkling-2-small",
     "response_id": "inkling-2-small"
+  },
+  "carbon": {
+    "name": "Gemini 4 Carbon",
+    "provider": "gemini",
+    "request_id": "gemini-4-carbon",
+    "response_id": "gemini-4-carbon"
+  },
+  "neon": {
+    "name": "Gemini 4 Neon",
+    "provider": "gemini",
+    "request_id": "gemini-4-neon",
+    "response_id": "gemini-4-neon"
+  },
+  "hydrogen": {
+    "name": "Gemini 4 Hydrogen",
+    "provider": "gemini",
+    "request_id": "gemini-4-hydrogen",
+    "response_id": "gemini-4-hydrogen"
+  },
+  "helium": {
+    "name": "Gemini Helium",
+    "provider": "gemini",
+    "request_id": "gemini-helium",
+    "response_id": "gemini-helium"
   }
 }

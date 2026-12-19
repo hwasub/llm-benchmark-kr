@@ -8,8 +8,14 @@ PRICES = read(BENCH / "prices_2026-12-19.json")
 
 
 def tokens(usage):
-    # Anthropic read tokens are separate. The other two services include them in input.
-    if "cache_read_input_tokens" in usage:
+    # Anthropic read tokens are separate. The other services include them in input.
+    if "promptTokenCount" in usage:
+        inputs = usage["promptTokenCount"]
+        hit = usage.get("cachedContentTokenCount", 0)
+        outputs = usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0)
+        if usage["totalTokenCount"] != inputs + outputs:
+            raise ValueError("Unexpected Gemini token breakdown")
+    elif "cache_read_input_tokens" in usage:
         hit = usage["cache_read_input_tokens"]
         inputs = usage["input_tokens"] + hit + usage["cache_creation_input_tokens"]
         outputs = usage["output_tokens"]

@@ -1,5 +1,6 @@
 """Blind grading and style review for new runs. Uses local CLI logins only."""
 
+import argparse
 import json
 import secrets
 import subprocess
@@ -10,6 +11,7 @@ from common import (
     CASES,
     JUDGES,
     MODELS,
+    ROOT,
     RUBRIC,
     RUN,
     anonymize,
@@ -152,13 +154,13 @@ def normalized(row):
     return calls
 
 
-def run():
+def run(models, include_published=False):
     mapping_path = RUN / "mapping.json"
     index = read(mapping_path) if mapping_path.exists() else {}
     answers = []
     for cid, case in CASES.items():
         rows = {}
-        for m in MODELS:
+        for m in models:
             for repeat in (1, 2):
                 name = f"{cid}__{m}__{repeat}.json"
                 row = read(RUN / "results" / name)
@@ -211,12 +213,25 @@ def run():
                     )
                 )
     answers.sort(key=lambda s: (s["case_id"], s["model"], s["repeat"]))
-    (RUN / "answers.jsonl").write_text(
-        "".join(json.dumps(a, ensure_ascii=False) + "\n" for a in answers)
-    )
+    output = RUN / "answers.jsonl"
+    with output.open("w") as f:
+        if include_published:
+            for line in (ROOT / "data/answers.jsonl").read_text().splitlines():
+                if json.loads(line)["model"] not in models:
+                    print(line, file=f)
+        for answer in answers:
+            print(json.dumps(answer, ensure_ascii=False, separators=(",", ":")), file=f)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Keep validation enabled")
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
+    parser.add_argument(
+        "--include-published",
+        action="store_true",
+        help="Keep the published rows for all unselected models",
+    )
+    args = parser.parse_args()
+    run(list(dict.fromkeys(args.models)), args.include_published)

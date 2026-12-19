@@ -17,8 +17,9 @@ const labels = {
 };
 const judges = { astra: "GPT-6 Astra", fable: "Claude Fable 5.1" };
 const logos = {
-  claude: "claude-color.svg",
-  gpt: "openai.svg",
+  Claude: "claude-color.svg",
+  Gemini: "gemini-color.svg",
+  GPT: "openai.svg",
   ds1214: "deepseek-color.svg",
   glm54: "zai.svg",
   kimi31: "kimi-color.svg",
@@ -26,8 +27,7 @@ const logos = {
   inkling2: "thinking-machines.png",
 };
 function icon(m) {
-  const file =
-    logos[m] || (data.names[m].startsWith("Claude") ? logos.claude : logos.gpt);
+  const file = logos[m] || logos[data.names[m].split(/[ -]/)[0]];
   return `<span aria-hidden="true" class="symbol"><img src="icons/${file}" alt="" width="26" height="26"></span>`;
 }
 function table(head, rows, exact = []) {
@@ -48,8 +48,9 @@ function table(head, rows, exact = []) {
     "</tbody></table>"
   );
 }
+const revision = new URL(document.currentScript.src).search;
 const load = async (url) => {
-  const r = await fetch(url);
+  const r = await fetch(url + revision, { cache: "no-cache" });
   if (!r.ok) throw Error("HTTP " + r.status);
   return r.json();
 };
@@ -177,19 +178,23 @@ function frontier(points) {
 function costMap() {
   const el = byId("scatter");
   const labels = {
-    fable52: ["Fable", "left"],
-    astra63: ["Astra", "left"],
-    sol62: ["Sol", "right"],
-    terra61: ["Terra", "left"],
-    luna6: ["Luna", "right"],
-    opus55: ["Opus", "right"],
+    fable52: ["Fable", "above"],
+    astra63: ["Astra", "above"],
+    sol62: ["Sol", "above"],
+    terra61: ["Terra", "above"],
+    luna6: ["Luna", "above"],
+    opus55: ["Opus", "above"],
     sonnet55: ["Sonnet", "below-left"],
     haiku55: ["Haiku", "left"],
-    kimi31: ["Kimi", "right"],
-    glm54: ["GLM", "below-right"],
+    kimi31: ["Kimi", "below-left"],
+    glm54: ["GLM", "below"],
     inkling2: ["Inkling", "below-right"],
     minimax31: ["MiniMax", "right"],
     ds1214: ["DeepSeek", "left"],
+    carbon: ["Carbon", "below"],
+    neon: ["Neon", "above"],
+    hydrogen: ["Hydrogen", "below"],
+    helium: ["Helium", "above"],
   };
   const points = data.models.map((m) => ({
     m,
@@ -201,7 +206,10 @@ function costMap() {
     80,
     Math.floor(Math.min(...points.map((p) => p.score)) / 5) * 5,
   );
-  const x = (p) => ((Math.log10(p.usd) + 2) * 100) / 3;
+  const exponents = points.map((p) => Math.log10(p.usd));
+  const start = Math.floor(Math.min(...exponents));
+  const steps = Math.max(1, Math.ceil(Math.max(...exponents)) - start);
+  const x = (p) => ((Math.log10(p.usd) - start) * 100) / steps;
   const y = (p) => ((100 - p.score) * 100) / (100 - floor);
   const ticks = Array.from(
     { length: (100 - floor) / 5 + 1 },
@@ -214,10 +222,10 @@ function costMap() {
           `<div class="horizontal" style="top:${y({ score })}%"><span>${score}점</span></div>`,
       )
       .join("") +
-    [0.01, 0.1, 1, 10]
+    Array.from({ length: steps + 1 }, (_, i) => 10 ** (start + i))
       .map(
         (n, i) =>
-          `<div class="vertical" style="left:${(100 * i) / 3}%"><span>$${n}</span></div>`,
+          `<div class="vertical" style="left:${(100 * i) / steps}%"><span>$${n}</span></div>`,
       )
       .join("");
   const path = edge.map((p) => x(p) + "," + y(p)).join(" ");
@@ -228,13 +236,17 @@ function costMap() {
       .map((p) => {
         const [name, position] = labels[p.m];
         const optimal = edge.includes(p);
-        return `<button class="dot ${position} ${optimal ? "optimal" : ""}" data-cost="${p.m}" aria-label="${esc(data.names[p.m])}" title="${esc(data.names[p.m])} · ${money(p.usd)} · ${fixed(p.score)}점${optimal ? " · 파레토 최적" : ""}" style="bottom:${100 - y(p)}%;left:${x(p)}%"><span>${name}</span></button>`;
+        return `<button class="dot ${position} ${optimal ? "optimal" : ""}" data-cost="${p.m}" aria-label="${esc(data.names[p.m])}" title="${esc(data.names[p.m])} · ${money(p.usd)} · ${p.score.toFixed(2)}점${optimal ? " · 파레토 최적" : ""}" style="bottom:${100 - y(p)}%;left:${x(p)}%"><span>${name}</span></button>`;
       })
       .join("");
   byId("leaders").innerHTML = edge
     .map((p) => `<button data-cost="${p.m}">${labels[p.m][0]}</button>`)
     .join("");
+  const picker = byId("cost-model");
+  picker.innerHTML = byId("first").innerHTML;
+  picker.onchange = () => select(picker.value);
   function select(m) {
+    picker.value = m;
     const r = data.cost.models[m];
     document
       .querySelectorAll("button[data-cost]")
@@ -242,7 +254,7 @@ function costMap() {
         b.setAttribute("aria-pressed", String(b.dataset.cost === m)),
       );
     byId("selected-cost").innerHTML =
-      `<strong>${esc(data.names[m])}</strong> · 종합 ${fixed(data.scores.overall.combined[m])}점 · 총 ${money(r.usd)} · 1건당 ${money(r.per_answer, 6)}${edge.some((p) => p.m === m) ? ' <b class="best">파레토 최적</b>' : ""}`;
+      `종합 ${data.scores.overall.combined[m].toFixed(2)}점 · 총 ${money(r.usd)} · 1건당 ${money(r.per_answer, 6)}${edge.some((p) => p.m === m) ? ' <b class="best">파레토 최적</b>' : ""}`;
   }
   for (const target of [el, byId("leaders")])
     target.onclick = target.onfocusin = (e) => {
@@ -332,7 +344,7 @@ function styleTable() {
   const names = modelView ? data.names : data.categories;
   const all = data.style.overall;
   byId("style-overview").textContent =
-    `완료 답안 ${all.completed}개 가운데 두 검토자가 모두 문체를 지적한 답안은 ${all.both}개입니다. 그중 ${all.shared}개에서는 같은 구절에 같은 규칙을 적용했습니다.`;
+    `완료 답안 ${thousands(all.completed)}개 가운데 두 검토자가 모두 문체를 지적한 답안은 ${all.both}개입니다. 그중 ${all.shared}개에서는 같은 구절에 같은 규칙을 적용했습니다.`;
   const rows = Object.entries(data.style[mode]).map(([id, r]) => {
     const top = Object.entries(r.rules)
       .sort((a, b) => b[1] - a[1])
