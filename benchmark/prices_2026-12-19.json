@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-12-19",
+  "currency": "USD",
+  "per_tokens": 1000000,
+  "fields": [
+    "input",
+    "cached_input",
+    "output"
+  ],
+  "sources": {
+    "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "oai": "https://developers.openai.com/api/docs/pricing",
+    "ollama": "https://ollama.com/pricing",
+    "deepseek": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  "rates": {
+    "sonnet55": [
+      2,
+      0.1,
+      10
+    ],
+    "opus55": [
+      4,
+      0.2,
+      20
+    ],
+    "fable52": [
+      8,
+      0.2,
+      40
+    ],
+    "astra63": [
+      8,
+      0.4,
+      40
+    ],
+    "sol62": [
+      2,
+      0.1,
+      10
+    ],
+    "terra61": [
+      1,
+      0.05,
+      5
+    ],
+    "luna6": [
+      0.1,
+      0.01,
+      0.5
+    ],
+    "ds1214": [
+      0.15,
+      0.003,
+      0.6
+    ],
+    "glm54": [
+      1.4,
+      0.26,
+      4.4
+    ],
+    "kimi31": [
+      2,
+      0.2,
+      10
+    ],
+    "minimax31": [
+      0.15,
+      0.015,
+      0.6
+    ],
+    "inkling2": [
+      0.3,
+      0.03,
+      1
+    ],
+    "haiku55": [
+      0.1,
+      0.01,
+      0.5
+    ]
+  },
+  "peak": {
+    "ds1214": [
+      0.3,
+      0.006,
+      1.2
+    ]
+  }
+}

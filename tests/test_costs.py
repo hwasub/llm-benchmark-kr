@@ -1,0 +1,49 @@
+import sys
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from token_cost import costs, tokens, usage_summary
+
+
+class TokenTests(unittest.TestCase):
+    def test_cache_inclusion(self):
+        a = tokens(
+            dict(
+                input_tokens=60,
+                output_tokens=10,
+                cache_read_input_tokens=40,
+                cache_creation_input_tokens=0,
+            )
+        )
+        b = tokens(
+            dict(
+                input_tokens=100,
+                output_tokens=10,
+                input_tokens_details=dict(cached_tokens=40),
+                output_tokens_details=dict(reasoning_tokens=6),
+            )
+        )
+        c = tokens(
+            dict(prompt_tokens=100, completion_tokens=10, prompt_tokens_details=dict(cached_tokens=40))
+        )
+        self.assertEqual(a, b)
+        self.assertEqual(b, c)
+        self.assertEqual(costs(b, [2, 0.1, 10]), Decimal("0.000224"))
+
+    def test_retry_cost(self):
+        usage = dict(
+            prompt_tokens=100, completion_tokens=10, prompt_tokens_details=dict(cached_tokens=0)
+        )
+        row = dict(turns=[dict(attempts=[dict(usage=usage), dict(usage=usage)], selected_attempt=1)])
+        r = usage_summary([row], "glm54")
+        self.assertEqual(r["input"], 200)
+        self.assertEqual(r["output"], 20)
+        self.assertEqual(r["usd"], r["unselected_usd"] * 2)
+
+    def test_invalid_cache(self):
+        with self.assertRaises(AssertionError):
+            tokens(
+                dict(prompt_tokens=10, completion_tokens=5, prompt_tokens_details=dict(cached_tokens=11))
+            )
