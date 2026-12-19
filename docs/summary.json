@@ -2867,14 +2867,13 @@
         "input": 22092,
         "cached_input": 3328,
         "output": 205691,
-        "input_usd": 0.002824584,
+        "input_usd": 0.0033138,
         "output_usd": 0.1234146,
-        "usd": 0.126239184,
+        "usd": 0.1267284,
         "unselected_usd": 0.0099105,
         "source": "ollama",
-        "peak_usd": 0.252478368,
         "completed": 72,
-        "per_answer": 0.001753322,
+        "per_answer": 0.0017601166666666665,
         "scores": [
           73.0,
           81.0,
@@ -2950,20 +2949,20 @@
           100.0
         ],
         "qualifying": 60,
-        "per_dollar": 475.28824330803656
+        "per_dollar": 473.453464258998
       },
       "glm54": {
         "requests": 105,
         "input": 29784,
         "cached_input": 16896,
         "output": 522867,
-        "input_usd": 0.02243616,
+        "input_usd": 0.0416976,
         "output_usd": 2.3006148,
-        "usd": 2.32305096,
-        "unselected_usd": 0.90526424,
+        "usd": 2.3423124,
+        "unselected_usd": 0.9089852,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.03226459666666667,
+        "per_answer": 0.032532116666666666,
         "scores": [
           80.0,
           81.5,
@@ -3039,20 +3038,20 @@
           100.0
         ],
         "qualifying": 66,
-        "per_dollar": 28.410913551375554
+        "per_dollar": 28.177283269302592
       },
       "kimi31": {
         "requests": 86,
         "input": 37212,
         "cached_input": 19597,
         "output": 201877,
-        "input_usd": 0.0391494,
+        "input_usd": 0.074424,
         "output_usd": 2.01877,
-        "usd": 2.0579194,
-        "unselected_usd": 0.164829,
+        "usd": 2.093194,
+        "unselected_usd": 0.165504,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.028582213888888888,
+        "per_answer": 0.02907213888888889,
         "scores": [
           85.5,
           89.0,
@@ -3128,20 +3127,20 @@
           100.0
         ],
         "qualifying": 69,
-        "per_dollar": 33.52900993109837
+        "per_dollar": 32.96397753863235
       },
       "minimax31": {
         "requests": 86,
         "input": 33746,
         "cached_input": 25883,
         "output": 119189,
-        "input_usd": 0.001567695,
+        "input_usd": 0.0050619,
         "output_usd": 0.0715134,
-        "usd": 0.073081095,
-        "unselected_usd": 0.00548784,
+        "usd": 0.0765753,
+        "unselected_usd": 0.00556155,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.0010150152083333334,
+        "per_answer": 0.0010635458333333333,
         "scores": [
           34.0,
           45.0,
@@ -3217,20 +3216,20 @@
           100.0
         ],
         "qualifying": 21,
-        "per_dollar": 287.3520162772602
+        "per_dollar": 274.23986585752846
       },
       "inkling2": {
         "requests": 84,
         "input": 25762,
         "cached_input": 4608,
         "output": 151981,
-        "input_usd": 0.00648444,
+        "input_usd": 0.0077286,
         "output_usd": 0.151981,
-        "usd": 0.15846544,
+        "usd": 0.1597096,
         "unselected_usd": 0.0,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.0022009088888888893,
+        "per_answer": 0.002218188888888889,
         "scores": [
           73.5,
           80.5,
@@ -3306,7 +3305,7 @@
           100.0
         ],
         "qualifying": 54,
-        "per_dollar": 340.76830885018205
+        "per_dollar": 338.11367632252535
       }
     },
     "total": {
@@ -3314,8 +3313,8 @@
       "input": 347157,
       "cached_input": 70312,
       "output": 1811280,
-      "usd": 17.190110279,
-      "unselected_usd": 1.08549158
+      "usd": 17.2498739,
+      "unselected_usd": 1.08996125
     },
     "pricing": {
       "as_of": "2026-12-19",
@@ -3323,7 +3322,6 @@
       "per_tokens": 1000000,
       "fields": [
         "input",
-        "cached_input",
         "output"
       ],
       "sources": {
@@ -3335,75 +3333,55 @@
       "rates": {
         "sonnet55": [
           2,
-          0.1,
           10
         ],
         "opus55": [
           4,
-          0.2,
           20
         ],
         "fable52": [
           8,
-          0.2,
           40
         ],
         "astra63": [
           8,
-          0.4,
           40
         ],
         "sol62": [
           2,
-          0.1,
           10
         ],
         "terra61": [
           1,
-          0.05,
           5
         ],
         "luna6": [
           0.1,
-          0.01,
           0.5
         ],
         "ds1214": [
           0.15,
-          0.003,
           0.6
         ],
         "glm54": [
           1.4,
-          0.26,
           4.4
         ],
         "kimi31": [
           2,
-          0.2,
           10
         ],
         "minimax31": [
           0.15,
-          0.015,
           0.6
         ],
         "inkling2": [
           0.3,
-          0.03,
           1
         ],
         "haiku55": [
           0.1,
-          0.01,
           0.5
-        ]
-      },
-      "peak": {
-        "ds1214": [
-          0.3,
-          0.006,
-          1.2
         ]
       }
     }

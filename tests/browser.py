@@ -56,10 +56,10 @@ with sync_playwright() as pw:
     for key in ("rank", "score", "name"):
         page.locator(f'[data-order="{key}"]').click()
     for i in range(2):
-        page.locator("#cost-table thead button").nth(5).click()
+        page.locator("#cost-table thead button").filter(has_text="환산 비용").click()
         values = [
             float(x[1:])
-            for x in page.locator("#cost-table td:nth-child(6)").all_text_contents()
+            for x in page.locator("#cost-table td:nth-child(5)").all_text_contents()
         ]
         assert values == sorted(values, reverse=bool(i))
     page.select_option("#threshold", "95")

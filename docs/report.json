@@ -2414,8 +2414,7 @@
         "output_usd": 0.0035496,
         "usd": 0.00358695,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0071739
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -2513,8 +2512,7 @@
         "output_usd": 0.003465,
         "usd": 0.00350235,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0070047
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -2790,9 +2788,9 @@
         "input": 524,
         "cached_input": 256,
         "output": 12169,
-        "input_usd": 0.00044176,
+        "input_usd": 0.0007336,
         "output_usd": 0.0535436,
-        "usd": 0.05398536,
+        "usd": 0.0542772,
         "unselected_usd": 0.0364116,
         "source": "ollama"
       },
@@ -2888,10 +2886,10 @@
         "input": 524,
         "cached_input": 512,
         "output": 15456,
-        "input_usd": 0.00014992,
+        "input_usd": 0.0007336,
         "output_usd": 0.0680064,
-        "usd": 0.06815632,
-        "unselected_usd": 0.03611976,
+        "usd": 0.06874,
+        "unselected_usd": 0.0364116,
         "source": "ollama"
       },
       "style": {
@@ -3462,9 +3460,9 @@
         "input": 413,
         "cached_input": 412,
         "output": 3010,
-        "input_usd": 8.44e-05,
+        "input_usd": 0.000826,
         "output_usd": 0.0301,
-        "usd": 0.0301844,
+        "usd": 0.030926,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -3735,9 +3733,9 @@
         "input": 367,
         "cached_input": 230,
         "output": 6401,
-        "input_usd": 2.4e-05,
+        "input_usd": 5.505e-05,
         "output_usd": 0.0038406,
-        "usd": 0.0038646,
+        "usd": 0.00389565,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -3846,9 +3844,9 @@
         "input": 367,
         "cached_input": 366,
         "output": 4129,
-        "input_usd": 5.64e-06,
+        "input_usd": 5.505e-05,
         "output_usd": 0.0024774,
-        "usd": 0.00248304,
+        "usd": 0.00253245,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -4899,12 +4897,11 @@
         "input": 278,
         "cached_input": 256,
         "output": 2936,
-        "input_usd": 4.068e-06,
+        "input_usd": 4.17e-05,
         "output_usd": 0.0017616,
-        "usd": 0.001765668,
+        "usd": 0.0018033,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.003531336
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -4995,8 +4992,7 @@
         "output_usd": 0.000741,
         "usd": 0.0007827,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0015654
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -5265,9 +5261,9 @@
         "input": 622,
         "cached_input": 256,
         "output": 14862,
-        "input_usd": 0.00057896,
+        "input_usd": 0.0008708,
         "output_usd": 0.0653928,
-        "usd": 0.06597176,
+        "usd": 0.0662636,
         "unselected_usd": 0.0364802,
         "source": "ollama"
       },
@@ -5356,9 +5352,9 @@
         "input": 311,
         "cached_input": 256,
         "output": 5542,
-        "input_usd": 0.00014356,
+        "input_usd": 0.0004354,
         "output_usd": 0.0243848,
-        "usd": 0.02452836,
+        "usd": 0.0248202,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -5734,9 +5730,9 @@
         "input": 316,
         "cached_input": 256,
         "output": 2503,
-        "input_usd": 2.568e-05,
+        "input_usd": 9.48e-05,
         "output_usd": 0.002503,
-        "usd": 0.00252868,
+        "usd": 0.0025978,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -5825,9 +5821,9 @@
         "input": 456,
         "cached_input": 455,
         "output": 3879,
-        "input_usd": 9.3e-05,
+        "input_usd": 0.000912,
         "output_usd": 0.03879,
-        "usd": 0.038883,
+        "usd": 0.039702,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -6196,9 +6192,9 @@
         "input": 392,
         "cached_input": 229,
         "output": 1923,
-        "input_usd": 2.7885e-05,
+        "input_usd": 5.88e-05,
         "output_usd": 0.0011538,
-        "usd": 0.001181685,
+        "usd": 0.0012126,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -6287,9 +6283,9 @@
         "input": 392,
         "cached_input": 391,
         "output": 1703,
-        "input_usd": 6.015e-06,
+        "input_usd": 5.88e-05,
         "output_usd": 0.0010218,
-        "usd": 0.001027815,
+        "usd": 0.0010806,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -7324,8 +7320,7 @@
         "output_usd": 0.0029052,
         "usd": 0.0029415,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.005883
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -7416,8 +7411,7 @@
         "output_usd": 0.0013542,
         "usd": 0.0013905,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.002781
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -7686,9 +7680,9 @@
         "input": 267,
         "cached_input": 64,
         "output": 7952,
-        "input_usd": 0.00030084,
+        "input_usd": 0.0003738,
         "output_usd": 0.0349888,
-        "usd": 0.03528964,
+        "usd": 0.0353626,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -7796,9 +7790,9 @@
         "input": 267,
         "cached_input": 256,
         "output": 5031,
-        "input_usd": 8.196e-05,
+        "input_usd": 0.0003738,
         "output_usd": 0.0221364,
-        "usd": 0.02221836,
+        "usd": 0.0225102,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -8116,9 +8110,9 @@
         "input": 283,
         "cached_input": 256,
         "output": 1929,
-        "input_usd": 1.578e-05,
+        "input_usd": 8.49e-05,
         "output_usd": 0.001929,
-        "usd": 0.00194478,
+        "usd": 0.0020139,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -8403,9 +8397,9 @@
         "input": 417,
         "cached_input": 416,
         "output": 2993,
-        "input_usd": 8.52e-05,
+        "input_usd": 0.000834,
         "output_usd": 0.02993,
-        "usd": 0.0300152,
+        "usd": 0.030764,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -8690,9 +8684,9 @@
         "input": 357,
         "cached_input": 231,
         "output": 1917,
-        "input_usd": 2.2365e-05,
+        "input_usd": 5.355e-05,
         "output_usd": 0.0011502,
-        "usd": 0.001172565,
+        "usd": 0.00120375,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -8798,9 +8792,9 @@
         "input": 357,
         "cached_input": 356,
         "output": 588,
-        "input_usd": 5.49e-06,
+        "input_usd": 5.355e-05,
         "output_usd": 0.0003528,
-        "usd": 0.00035829,
+        "usd": 0.00040635,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -9829,8 +9823,7 @@
         "output_usd": 0.002304,
         "usd": 0.00233535,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0046707
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -9928,8 +9921,7 @@
         "output_usd": 0.0022908,
         "usd": 0.00232215,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0046443
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -10198,9 +10190,9 @@
         "input": 229,
         "cached_input": 64,
         "output": 5345,
-        "input_usd": 0.00024764,
+        "input_usd": 0.0003206,
         "output_usd": 0.023518,
-        "usd": 0.02376564,
+        "usd": 0.0238386,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -10296,9 +10288,9 @@
         "input": 229,
         "cached_input": 192,
         "output": 5496,
-        "input_usd": 0.00010172,
+        "input_usd": 0.0003206,
         "output_usd": 0.0241824,
-        "usd": 0.02428412,
+        "usd": 0.024503,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -10863,9 +10855,9 @@
         "input": 370,
         "cached_input": 369,
         "output": 3196,
-        "input_usd": 7.58e-05,
+        "input_usd": 0.00074,
         "output_usd": 0.03196,
-        "usd": 0.0320358,
+        "usd": 0.0327,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -11136,9 +11128,9 @@
         "input": 323,
         "cached_input": 229,
         "output": 1734,
-        "input_usd": 1.7535e-05,
+        "input_usd": 4.845e-05,
         "output_usd": 0.0010404,
-        "usd": 0.001057935,
+        "usd": 0.00108885,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -11234,9 +11226,9 @@
         "input": 323,
         "cached_input": 322,
         "output": 688,
-        "input_usd": 4.98e-06,
+        "input_usd": 4.845e-05,
         "output_usd": 0.0004128,
-        "usd": 0.00041778,
+        "usd": 0.00046125,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -12267,8 +12259,7 @@
         "output_usd": 0.0016326,
         "usd": 0.0016617,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0033234
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -12394,8 +12385,7 @@
         "output_usd": 0.0014982,
         "usd": 0.0015273,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0030546
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -12677,9 +12667,9 @@
         "input": 210,
         "cached_input": 192,
         "output": 3798,
-        "input_usd": 7.512e-05,
+        "input_usd": 0.000294,
         "output_usd": 0.0167112,
-        "usd": 0.01678632,
+        "usd": 0.0170052,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -13387,9 +13377,9 @@
         "input": 351,
         "cached_input": 350,
         "output": 3740,
-        "input_usd": 7.2e-05,
+        "input_usd": 0.000702,
         "output_usd": 0.0374,
-        "usd": 0.037472,
+        "usd": 0.038102,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -13674,9 +13664,9 @@
         "input": 317,
         "cached_input": 229,
         "output": 1312,
-        "input_usd": 1.6635e-05,
+        "input_usd": 4.755e-05,
         "output_usd": 0.0007872,
-        "usd": 0.000803835,
+        "usd": 0.00083475,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -13765,9 +13755,9 @@
         "input": 317,
         "cached_input": 316,
         "output": 1354,
-        "input_usd": 4.89e-06,
+        "input_usd": 4.755e-05,
         "output_usd": 0.0008124,
-        "usd": 0.00081729,
+        "usd": 0.00085995,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -14809,8 +14799,7 @@
         "output_usd": 0.0008604,
         "usd": 0.00088875,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0017775
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -14901,8 +14890,7 @@
         "output_usd": 0.0007518,
         "usd": 0.00078015,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0015603
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -15171,9 +15159,9 @@
         "input": 198,
         "cached_input": 192,
         "output": 2247,
-        "input_usd": 5.832e-05,
+        "input_usd": 0.0002772,
         "output_usd": 0.0098868,
-        "usd": 0.00994512,
+        "usd": 0.010164,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -15262,9 +15250,9 @@
         "input": 198,
         "cached_input": 64,
         "output": 1298,
-        "input_usd": 0.00020424,
+        "input_usd": 0.0002772,
         "output_usd": 0.0057112,
-        "usd": 0.00591544,
+        "usd": 0.0059884,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -15822,9 +15810,9 @@
         "input": 346,
         "cached_input": 345,
         "output": 960,
-        "input_usd": 7.1e-05,
+        "input_usd": 0.000692,
         "output_usd": 0.0096,
-        "usd": 0.009671,
+        "usd": 0.010292,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -16095,9 +16083,9 @@
         "input": 309,
         "cached_input": 229,
         "output": 470,
-        "input_usd": 1.5435e-05,
+        "input_usd": 4.635e-05,
         "output_usd": 0.000282,
-        "usd": 0.000297435,
+        "usd": 0.00032835,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -16205,9 +16193,9 @@
         "input": 309,
         "cached_input": 308,
         "output": 581,
-        "input_usd": 4.77e-06,
+        "input_usd": 4.635e-05,
         "output_usd": 0.0003486,
-        "usd": 0.00035337,
+        "usd": 0.00039495,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -17263,12 +17251,11 @@
         "input": 1207,
         "cached_input": 384,
         "output": 1827,
-        "input_usd": 0.000124602,
+        "input_usd": 0.00018105,
         "output_usd": 0.0010962,
-        "usd": 0.001220802,
+        "usd": 0.00127725,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.002441604
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -17363,12 +17350,11 @@
         "input": 1257,
         "cached_input": 384,
         "output": 2221,
-        "input_usd": 0.000132102,
+        "input_usd": 0.00018855,
         "output_usd": 0.0013326,
-        "usd": 0.001464702,
+        "usd": 0.00152115,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.002929404
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -17661,9 +17647,9 @@
         "input": 1686,
         "cached_input": 768,
         "output": 3545,
-        "input_usd": 0.00148488,
+        "input_usd": 0.0023604,
         "output_usd": 0.015598,
-        "usd": 0.01708288,
+        "usd": 0.0179584,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -17773,9 +17759,9 @@
         "input": 1633,
         "cached_input": 768,
         "output": 4124,
-        "input_usd": 0.00141068,
+        "input_usd": 0.0022862,
         "output_usd": 0.0181456,
-        "usd": 0.01955628,
+        "usd": 0.0204318,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -18300,9 +18286,9 @@
         "input": 2052,
         "cached_input": 1022,
         "output": 6373,
-        "input_usd": 0.0022644,
+        "input_usd": 0.004104,
         "output_usd": 0.06373,
-        "usd": 0.0659944,
+        "usd": 0.067834,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -18399,9 +18385,9 @@
         "input": 1973,
         "cached_input": 1356,
         "output": 6095,
-        "input_usd": 0.0015052,
+        "input_usd": 0.003946,
         "output_usd": 0.06095,
-        "usd": 0.0624552,
+        "usd": 0.064896,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -18703,9 +18689,9 @@
         "input": 1824,
         "cached_input": 1260,
         "output": 1711,
-        "input_usd": 0.0001035,
+        "input_usd": 0.0002736,
         "output_usd": 0.0010266,
-        "usd": 0.0011301,
+        "usd": 0.0013002,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -18821,9 +18807,9 @@
         "input": 1835,
         "cached_input": 776,
         "output": 1486,
-        "input_usd": 0.00017049,
+        "input_usd": 0.00027525,
         "output_usd": 0.0008916,
-        "usd": 0.00106209,
+        "usd": 0.00116685,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -19931,12 +19917,11 @@
         "input": 897,
         "cached_input": 256,
         "output": 702,
-        "input_usd": 9.6918e-05,
+        "input_usd": 0.00013455,
         "output_usd": 0.0004212,
-        "usd": 0.000518118,
+        "usd": 0.00055575,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.001036236
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -20031,12 +20016,11 @@
         "input": 917,
         "cached_input": 256,
         "output": 748,
-        "input_usd": 9.9918e-05,
+        "input_usd": 0.00013755,
         "output_usd": 0.0004488,
-        "usd": 0.000548718,
+        "usd": 0.00058635,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.001097436
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -20329,9 +20313,9 @@
         "input": 1006,
         "cached_input": 512,
         "output": 1267,
-        "input_usd": 0.00082472,
+        "input_usd": 0.0014084,
         "output_usd": 0.0055748,
-        "usd": 0.00639952,
+        "usd": 0.0069832,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -20428,9 +20412,9 @@
         "input": 919,
         "cached_input": 320,
         "output": 1339,
-        "input_usd": 0.0009218,
+        "input_usd": 0.0012866,
         "output_usd": 0.0058916,
-        "usd": 0.0068134,
+        "usd": 0.0071782,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -20750,9 +20734,9 @@
         "input": 1104,
         "cached_input": 256,
         "output": 1145,
-        "input_usd": 0.00026208,
+        "input_usd": 0.0003312,
         "output_usd": 0.001145,
-        "usd": 0.00140708,
+        "usd": 0.0014762,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -20974,9 +20958,9 @@
         "input": 1497,
         "cached_input": 1119,
         "output": 956,
-        "input_usd": 0.0009798,
+        "input_usd": 0.002994,
         "output_usd": 0.00956,
-        "usd": 0.0105398,
+        "usd": 0.012554,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -21073,9 +21057,9 @@
         "input": 1562,
         "cached_input": 826,
         "output": 1441,
-        "input_usd": 0.0016372,
+        "input_usd": 0.003124,
         "output_usd": 0.01441,
-        "usd": 0.0160472,
+        "usd": 0.017534,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -21381,9 +21365,9 @@
         "input": 1328,
         "cached_input": 1040,
         "output": 404,
-        "input_usd": 5.88e-05,
+        "input_usd": 0.0001992,
         "output_usd": 0.0002424,
-        "usd": 0.0003012,
+        "usd": 0.0004416,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -21499,9 +21483,9 @@
         "input": 1381,
         "cached_input": 758,
         "output": 458,
-        "input_usd": 0.00010482,
+        "input_usd": 0.00020715,
         "output_usd": 0.0002748,
-        "usd": 0.00037962,
+        "usd": 0.00048195,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -22622,12 +22606,11 @@
         "input": 928,
         "cached_input": 256,
         "output": 943,
-        "input_usd": 0.000101568,
+        "input_usd": 0.0001392,
         "output_usd": 0.0005658,
-        "usd": 0.000667368,
+        "usd": 0.000705,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.001334736
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -22722,12 +22705,11 @@
         "input": 918,
         "cached_input": 256,
         "output": 2187,
-        "input_usd": 0.000100068,
+        "input_usd": 0.0001377,
         "output_usd": 0.0013122,
-        "usd": 0.001412268,
+        "usd": 0.0014499,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.002824536
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -23020,9 +23002,9 @@
         "input": 1235,
         "cached_input": 512,
         "output": 3714,
-        "input_usd": 0.00114532,
+        "input_usd": 0.001729,
         "output_usd": 0.0163416,
-        "usd": 0.01748692,
+        "usd": 0.0180706,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -23119,9 +23101,9 @@
         "input": 1261,
         "cached_input": 512,
         "output": 3198,
-        "input_usd": 0.00118172,
+        "input_usd": 0.0017654,
         "output_usd": 0.0140712,
-        "usd": 0.01525292,
+        "usd": 0.0158366,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -23416,9 +23398,9 @@
         "input": 1366,
         "cached_input": 512,
         "output": 1437,
-        "input_usd": 0.00027156,
+        "input_usd": 0.0004098,
         "output_usd": 0.001437,
-        "usd": 0.00170856,
+        "usd": 0.0018468,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -23515,9 +23497,9 @@
         "input": 1670,
         "cached_input": 512,
         "output": 1555,
-        "input_usd": 0.00036276,
+        "input_usd": 0.000501,
         "output_usd": 0.001555,
-        "usd": 0.00191776,
+        "usd": 0.002056,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -23614,9 +23596,9 @@
         "input": 1519,
         "cached_input": 1025,
         "output": 2682,
-        "input_usd": 0.001193,
+        "input_usd": 0.003038,
         "output_usd": 0.02682,
-        "usd": 0.028013,
+        "usd": 0.029858,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -23713,9 +23695,9 @@
         "input": 1575,
         "cached_input": 806,
         "output": 2733,
-        "input_usd": 0.0016992,
+        "input_usd": 0.00315,
         "output_usd": 0.02733,
-        "usd": 0.0290292,
+        "usd": 0.03048,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -24013,9 +23995,9 @@
         "input": 1916,
         "cached_input": 1247,
         "output": 1124,
-        "input_usd": 0.000119055,
+        "input_usd": 0.0002874,
         "output_usd": 0.0006744,
-        "usd": 0.000793455,
+        "usd": 0.0009618,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -24139,9 +24121,9 @@
         "input": 1743,
         "cached_input": 719,
         "output": 966,
-        "input_usd": 0.000164385,
+        "input_usd": 0.00026145,
         "output_usd": 0.0005796,
-        "usd": 0.000743985,
+        "usd": 0.00084105,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -25241,8 +25223,7 @@
         "output_usd": 0.000249,
         "usd": 0.0002832,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0005664
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -25333,8 +25314,7 @@
         "output_usd": 0.0002178,
         "usd": 0.000252,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.000504
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -25610,9 +25590,9 @@
         "input": 248,
         "cached_input": 192,
         "output": 683,
-        "input_usd": 0.00012832,
+        "input_usd": 0.0003472,
         "output_usd": 0.0030052,
-        "usd": 0.00313352,
+        "usd": 0.0033524,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -25720,9 +25700,9 @@
         "input": 248,
         "cached_input": 64,
         "output": 673,
-        "input_usd": 0.00027424,
+        "input_usd": 0.0003472,
         "output_usd": 0.0029612,
-        "usd": 0.00323544,
+        "usd": 0.0033084,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -26122,9 +26102,9 @@
         "input": 264,
         "cached_input": 256,
         "output": 667,
-        "input_usd": 1.008e-05,
+        "input_usd": 7.92e-05,
         "output_usd": 0.000667,
-        "usd": 0.00067708,
+        "usd": 0.0007462,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -26323,9 +26303,9 @@
         "input": 388,
         "cached_input": 387,
         "output": 649,
-        "input_usd": 7.94e-05,
+        "input_usd": 0.000776,
         "output_usd": 0.00649,
-        "usd": 0.0065694,
+        "usd": 0.007266,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -26617,9 +26597,9 @@
         "input": 339,
         "cached_input": 338,
         "output": 62,
-        "input_usd": 5.22e-06,
+        "input_usd": 5.085e-05,
         "output_usd": 3.72e-05,
-        "usd": 4.242e-05,
+        "usd": 8.805e-05,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -26727,9 +26707,9 @@
         "input": 339,
         "cached_input": 230,
         "output": 255,
-        "input_usd": 1.98e-05,
+        "input_usd": 5.085e-05,
         "output_usd": 0.000153,
-        "usd": 0.0001728,
+        "usd": 0.00020385,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -27751,8 +27731,7 @@
         "output_usd": 0.0005736,
         "usd": 0.0006114,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0012228
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -27843,8 +27822,7 @@
         "output_usd": 0.0007296,
         "usd": 0.0007674,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0015348
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -28113,9 +28091,9 @@
         "input": 277,
         "cached_input": 256,
         "output": 2567,
-        "input_usd": 9.596e-05,
+        "input_usd": 0.0003878,
         "output_usd": 0.0112948,
-        "usd": 0.01139076,
+        "usd": 0.0116826,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -28204,9 +28182,9 @@
         "input": 277,
         "cached_input": 64,
         "output": 2528,
-        "input_usd": 0.00031484,
+        "input_usd": 0.0003878,
         "output_usd": 0.0111232,
-        "usd": 0.01143804,
+        "usd": 0.011511,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -28666,9 +28644,9 @@
         "input": 420,
         "cached_input": 419,
         "output": 742,
-        "input_usd": 8.58e-05,
+        "input_usd": 0.00084,
         "output_usd": 0.00742,
-        "usd": 0.0075058,
+        "usd": 0.00826,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -29030,9 +29008,9 @@
         "input": 362,
         "cached_input": 361,
         "output": 572,
-        "input_usd": 5.565e-06,
+        "input_usd": 5.43e-05,
         "output_usd": 0.0003432,
-        "usd": 0.000348765,
+        "usd": 0.0003975,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -29121,9 +29099,9 @@
         "input": 362,
         "cached_input": 229,
         "output": 1303,
-        "input_usd": 2.3385e-05,
+        "input_usd": 5.43e-05,
         "output_usd": 0.0007818,
-        "usd": 0.000805185,
+        "usd": 0.0008361,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -30133,8 +30111,7 @@
         "output_usd": 0.0003138,
         "usd": 0.0003513,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0007026
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -30225,8 +30202,7 @@
         "output_usd": 0.0002646,
         "usd": 0.0003021,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0006042
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -30495,9 +30471,9 @@
         "input": 266,
         "cached_input": 256,
         "output": 470,
-        "input_usd": 8.056e-05,
+        "input_usd": 0.0003724,
         "output_usd": 0.002068,
-        "usd": 0.00214856,
+        "usd": 0.0024404,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -30586,9 +30562,9 @@
         "input": 266,
         "cached_input": 64,
         "output": 546,
-        "input_usd": 0.00029944,
+        "input_usd": 0.0003724,
         "output_usd": 0.0024024,
-        "usd": 0.00270184,
+        "usd": 0.0027748,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -30859,9 +30835,9 @@
         "input": 272,
         "cached_input": 256,
         "output": 609,
-        "input_usd": 1.248e-05,
+        "input_usd": 8.16e-05,
         "output_usd": 0.000609,
-        "usd": 0.00062148,
+        "usd": 0.0006906,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -31132,9 +31108,9 @@
         "input": 420,
         "cached_input": 419,
         "output": 772,
-        "input_usd": 8.58e-05,
+        "input_usd": 0.00084,
         "output_usd": 0.00772,
-        "usd": 0.0078058,
+        "usd": 0.00856,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -31405,9 +31381,9 @@
         "input": 359,
         "cached_input": 358,
         "output": 223,
-        "input_usd": 5.52e-06,
+        "input_usd": 5.385e-05,
         "output_usd": 0.0001338,
-        "usd": 0.00013932,
+        "usd": 0.00018765,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -31496,9 +31472,9 @@
         "input": 359,
         "cached_input": 230,
         "output": 297,
-        "input_usd": 2.28e-05,
+        "input_usd": 5.385e-05,
         "output_usd": 0.0001782,
-        "usd": 0.000201,
+        "usd": 0.00023205,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -32501,8 +32477,7 @@
         "output_usd": 0.000252,
         "usd": 0.00028455,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0005691
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -32593,8 +32568,7 @@
         "output_usd": 0.000255,
         "usd": 0.00028755,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0005751
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -32961,9 +32935,9 @@
         "input": 219,
         "cached_input": 192,
         "output": 1070,
-        "input_usd": 8.772e-05,
+        "input_usd": 0.0003066,
         "output_usd": 0.004708,
-        "usd": 0.00479572,
+        "usd": 0.0050146,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -33540,9 +33514,9 @@
         "input": 363,
         "cached_input": 362,
         "output": 1189,
-        "input_usd": 7.44e-05,
+        "input_usd": 0.000726,
         "output_usd": 0.01189,
-        "usd": 0.0119644,
+        "usd": 0.012616,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -33813,9 +33787,9 @@
         "input": 348,
         "cached_input": 229,
         "output": 110,
-        "input_usd": 2.1285e-05,
+        "input_usd": 5.22e-05,
         "output_usd": 6.6e-05,
-        "usd": 8.7285e-05,
+        "usd": 0.0001182,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -33909,9 +33883,9 @@
         "input": 348,
         "cached_input": 347,
         "output": 110,
-        "input_usd": 5.355e-06,
+        "input_usd": 5.22e-05,
         "output_usd": 6.6e-05,
-        "usd": 7.1355e-05,
+        "usd": 0.0001182,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -34928,8 +34902,7 @@
         "output_usd": 0.0003084,
         "usd": 0.00034095,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0006819
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -35020,8 +34993,7 @@
         "output_usd": 0.0002268,
         "usd": 0.00025935,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0005187
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -35290,9 +35262,9 @@
         "input": 220,
         "cached_input": 64,
         "output": 860,
-        "input_usd": 0.00023504,
+        "input_usd": 0.000308,
         "output_usd": 0.003784,
-        "usd": 0.00401904,
+        "usd": 0.004092,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -35381,9 +35353,9 @@
         "input": 220,
         "cached_input": 192,
         "output": 973,
-        "input_usd": 8.912e-05,
+        "input_usd": 0.000308,
         "output_usd": 0.0042812,
-        "usd": 0.00437032,
+        "usd": 0.0045892,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -35836,9 +35808,9 @@
         "input": 364,
         "cached_input": 363,
         "output": 1252,
-        "input_usd": 7.46e-05,
+        "input_usd": 0.000728,
         "output_usd": 0.01252,
-        "usd": 0.0125946,
+        "usd": 0.013248,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -36200,9 +36172,9 @@
         "input": 349,
         "cached_input": 269,
         "output": 353,
-        "input_usd": 1.6035e-05,
+        "input_usd": 5.235e-05,
         "output_usd": 0.0002118,
-        "usd": 0.000227835,
+        "usd": 0.00026415,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -36316,9 +36288,9 @@
         "input": 349,
         "cached_input": 348,
         "output": 333,
-        "input_usd": 5.37e-06,
+        "input_usd": 5.235e-05,
         "output_usd": 0.0001998,
-        "usd": 0.00020517,
+        "usd": 0.00025215,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -37346,8 +37318,7 @@
         "output_usd": 0.0003714,
         "usd": 0.0004056,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0008112
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -37438,8 +37409,7 @@
         "output_usd": 0.000396,
         "usd": 0.0004302,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0008604
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -37729,9 +37699,9 @@
         "input": 229,
         "cached_input": 128,
         "output": 1682,
-        "input_usd": 0.00017468,
+        "input_usd": 0.0003206,
         "output_usd": 0.0074008,
-        "usd": 0.00757548,
+        "usd": 0.0077214,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -37827,9 +37797,9 @@
         "input": 229,
         "cached_input": 128,
         "output": 2377,
-        "input_usd": 0.00017468,
+        "input_usd": 0.0003206,
         "output_usd": 0.0104588,
-        "usd": 0.01063348,
+        "usd": 0.0107794,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -38310,9 +38280,9 @@
         "input": 373,
         "cached_input": 372,
         "output": 1928,
-        "input_usd": 7.64e-05,
+        "input_usd": 0.000746,
         "output_usd": 0.01928,
-        "usd": 0.0193564,
+        "usd": 0.020026,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -38674,9 +38644,9 @@
         "input": 356,
         "cached_input": 229,
         "output": 158,
-        "input_usd": 2.2485e-05,
+        "input_usd": 5.34e-05,
         "output_usd": 9.48e-05,
-        "usd": 0.000117285,
+        "usd": 0.0001482,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -38779,9 +38749,9 @@
         "input": 356,
         "cached_input": 355,
         "output": 138,
-        "input_usd": 5.475e-06,
+        "input_usd": 5.34e-05,
         "output_usd": 8.28e-05,
-        "usd": 8.8275e-05,
+        "usd": 0.0001362,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -39817,8 +39787,7 @@
         "output_usd": 0.0047724,
         "usd": 0.00481035,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0096207
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -39946,8 +39915,7 @@
         "output_usd": 0.0095904,
         "usd": 0.0096663,
         "unselected_usd": 0.00495315,
-        "source": "ollama",
-        "peak_usd": 0.0193326
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -40257,10 +40225,10 @@
         "input": 532,
         "cached_input": 512,
         "output": 21076,
-        "input_usd": 0.00016112,
+        "input_usd": 0.0007448,
         "output_usd": 0.0927344,
-        "usd": 0.09289552,
-        "unselected_usd": 0.03612536,
+        "usd": 0.0934792,
+        "unselected_usd": 0.0364172,
         "source": "ollama"
       },
       "style": {
@@ -40812,9 +40780,9 @@
         "input": 288,
         "cached_input": 256,
         "output": 1707,
-        "input_usd": 1.728e-05,
+        "input_usd": 8.64e-05,
         "output_usd": 0.001707,
-        "usd": 0.00172428,
+        "usd": 0.0017934,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -40934,9 +40902,9 @@
         "input": 421,
         "cached_input": 420,
         "output": 6429,
-        "input_usd": 8.6e-05,
+        "input_usd": 0.000842,
         "output_usd": 0.06429,
-        "usd": 0.064376,
+        "usd": 0.065132,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -41426,9 +41394,9 @@
         "input": 359,
         "cached_input": 358,
         "output": 4450,
-        "input_usd": 5.52e-06,
+        "input_usd": 5.385e-05,
         "output_usd": 0.00267,
-        "usd": 0.00267552,
+        "usd": 0.00272385,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -41541,9 +41509,9 @@
         "input": 359,
         "cached_input": 229,
         "output": 3020,
-        "input_usd": 2.2935e-05,
+        "input_usd": 5.385e-05,
         "output_usd": 0.001812,
-        "usd": 0.001834935,
+        "usd": 0.00186585,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -42674,8 +42642,7 @@
         "output_usd": 0.0021816,
         "usd": 0.0022152,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0044304
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -42766,8 +42733,7 @@
         "output_usd": 0.0025884,
         "usd": 0.002622,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.005244
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -43155,9 +43121,9 @@
         "input": 252,
         "cached_input": 192,
         "output": 3571,
-        "input_usd": 0.00013392,
+        "input_usd": 0.0003528,
         "output_usd": 0.0157124,
-        "usd": 0.01584632,
+        "usd": 0.0160652,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -43552,9 +43518,9 @@
         "input": 261,
         "cached_input": 256,
         "output": 1865,
-        "input_usd": 9.18e-06,
+        "input_usd": 7.83e-05,
         "output_usd": 0.001865,
-        "usd": 0.00187418,
+        "usd": 0.0019433,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -43643,9 +43609,9 @@
         "input": 402,
         "cached_input": 401,
         "output": 1887,
-        "input_usd": 8.22e-05,
+        "input_usd": 0.000804,
         "output_usd": 0.01887,
-        "usd": 0.0189522,
+        "usd": 0.019674,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -44007,9 +43973,9 @@
         "input": 343,
         "cached_input": 229,
         "output": 1664,
-        "input_usd": 2.0535e-05,
+        "input_usd": 5.145e-05,
         "output_usd": 0.0009984,
-        "usd": 0.001018935,
+        "usd": 0.00104985,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -44118,9 +44084,9 @@
         "input": 343,
         "cached_input": 342,
         "output": 1933,
-        "input_usd": 5.28e-06,
+        "input_usd": 5.145e-05,
         "output_usd": 0.0011598,
-        "usd": 0.00116508,
+        "usd": 0.00121125,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -45163,8 +45129,7 @@
         "output_usd": 0.0020622,
         "usd": 0.00209385,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0041877
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -45262,8 +45227,7 @@
         "output_usd": 0.0008916,
         "usd": 0.00092325,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0018465
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -45532,9 +45496,9 @@
         "input": 448,
         "cached_input": 192,
         "output": 19492,
-        "input_usd": 0.00040832,
+        "input_usd": 0.0006272,
         "output_usd": 0.0857648,
-        "usd": 0.08617312,
+        "usd": 0.086392,
         "unselected_usd": 0.0363584,
         "source": "ollama"
       },
@@ -45623,10 +45587,10 @@
         "input": 448,
         "cached_input": 384,
         "output": 17386,
-        "input_usd": 0.00018944,
+        "input_usd": 0.0006272,
         "output_usd": 0.0764984,
-        "usd": 0.07668784,
-        "unselected_usd": 0.03613952,
+        "usd": 0.0771256,
+        "unselected_usd": 0.0363584,
         "source": "ollama"
       },
       "style": {
@@ -46209,9 +46173,9 @@
         "input": 373,
         "cached_input": 372,
         "output": 1940,
-        "input_usd": 7.64e-05,
+        "input_usd": 0.000746,
         "output_usd": 0.0194,
-        "usd": 0.0194764,
+        "usd": 0.020146,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -46482,9 +46446,9 @@
         "input": 325,
         "cached_input": 324,
         "output": 3023,
-        "input_usd": 5.01e-06,
+        "input_usd": 4.875e-05,
         "output_usd": 0.0018138,
-        "usd": 0.00181881,
+        "usd": 0.00186255,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -46593,9 +46557,9 @@
         "input": 325,
         "cached_input": 229,
         "output": 2106,
-        "input_usd": 1.7835e-05,
+        "input_usd": 4.875e-05,
         "output_usd": 0.0012636,
-        "usd": 0.001281435,
+        "usd": 0.00131235,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -47617,8 +47581,7 @@
         "output_usd": 0.0002898,
         "usd": 0.00032745,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0006549
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -47709,8 +47672,7 @@
         "output_usd": 0.0002796,
         "usd": 0.00031725,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0006345
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -47993,9 +47955,9 @@
         "input": 247,
         "cached_input": 192,
         "output": 3108,
-        "input_usd": 0.00012692,
+        "input_usd": 0.0003458,
         "output_usd": 0.0136752,
-        "usd": 0.01380212,
+        "usd": 0.014021,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -48448,9 +48410,9 @@
         "input": 268,
         "cached_input": 256,
         "output": 794,
-        "input_usd": 1.128e-05,
+        "input_usd": 8.04e-05,
         "output_usd": 0.000794,
-        "usd": 0.00080528,
+        "usd": 0.0008744,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -48539,9 +48501,9 @@
         "input": 422,
         "cached_input": 421,
         "output": 1290,
-        "input_usd": 8.62e-05,
+        "input_usd": 0.000844,
         "output_usd": 0.0129,
-        "usd": 0.0129862,
+        "usd": 0.013744,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -48924,9 +48886,9 @@
         "input": 334,
         "cached_input": 269,
         "output": 107,
-        "input_usd": 1.3785e-05,
+        "input_usd": 5.01e-05,
         "output_usd": 6.42e-05,
-        "usd": 7.7985e-05,
+        "usd": 0.0001143,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -49015,9 +48977,9 @@
         "input": 334,
         "cached_input": 333,
         "output": 172,
-        "input_usd": 5.145e-06,
+        "input_usd": 5.01e-05,
         "output_usd": 0.0001032,
-        "usd": 0.000108345,
+        "usd": 0.0001533,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -50041,8 +50003,7 @@
         "output_usd": 0.0003018,
         "usd": 0.00033765,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0006753
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -50133,8 +50094,7 @@
         "output_usd": 0.0014466,
         "usd": 0.00148245,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0029649
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -50403,9 +50363,9 @@
         "input": 244,
         "cached_input": 128,
         "output": 1854,
-        "input_usd": 0.00019568,
+        "input_usd": 0.0003416,
         "output_usd": 0.0081576,
-        "usd": 0.00835328,
+        "usd": 0.0084992,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -50494,9 +50454,9 @@
         "input": 244,
         "cached_input": 128,
         "output": 2404,
-        "input_usd": 0.00019568,
+        "input_usd": 0.0003416,
         "output_usd": 0.0105776,
-        "usd": 0.01077328,
+        "usd": 0.0109192,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -50767,9 +50727,9 @@
         "input": 258,
         "cached_input": 256,
         "output": 2776,
-        "input_usd": 8.28e-06,
+        "input_usd": 7.74e-05,
         "output_usd": 0.002776,
-        "usd": 0.00278428,
+        "usd": 0.0028534,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -50968,9 +50928,9 @@
         "input": 403,
         "cached_input": 402,
         "output": 2011,
-        "input_usd": 8.24e-05,
+        "input_usd": 0.000806,
         "output_usd": 0.02011,
-        "usd": 0.0201924,
+        "usd": 0.020916,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -51332,9 +51292,9 @@
         "input": 344,
         "cached_input": 269,
         "output": 229,
-        "input_usd": 1.5285e-05,
+        "input_usd": 5.16e-05,
         "output_usd": 0.0001374,
-        "usd": 0.000152685,
+        "usd": 0.000189,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -51442,9 +51402,9 @@
         "input": 344,
         "cached_input": 343,
         "output": 104,
-        "input_usd": 5.295e-06,
+        "input_usd": 5.16e-05,
         "output_usd": 6.24e-05,
-        "usd": 6.7695e-05,
+        "usd": 0.000114,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -52447,8 +52407,7 @@
         "output_usd": 0.0002202,
         "usd": 0.0002565,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.000513
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -52539,8 +52498,7 @@
         "output_usd": 0.0002166,
         "usd": 0.0002529,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0005058
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -52816,9 +52774,9 @@
         "input": 244,
         "cached_input": 192,
         "output": 2715,
-        "input_usd": 0.00012272,
+        "input_usd": 0.0003416,
         "output_usd": 0.011946,
-        "usd": 0.01206872,
+        "usd": 0.0122876,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -53218,9 +53176,9 @@
         "input": 258,
         "cached_input": 256,
         "output": 702,
-        "input_usd": 8.28e-06,
+        "input_usd": 7.74e-05,
         "output_usd": 0.000702,
-        "usd": 0.00071028,
+        "usd": 0.0007794,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -53400,9 +53358,9 @@
         "input": 404,
         "cached_input": 403,
         "output": 2065,
-        "input_usd": 8.26e-05,
+        "input_usd": 0.000808,
         "output_usd": 0.02065,
-        "usd": 0.0207326,
+        "usd": 0.021458,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -53769,9 +53727,9 @@
         "input": 338,
         "cached_input": 269,
         "output": 121,
-        "input_usd": 1.4385e-05,
+        "input_usd": 5.07e-05,
         "output_usd": 7.26e-05,
-        "usd": 8.6985e-05,
+        "usd": 0.0001233,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -53866,9 +53824,9 @@
         "input": 338,
         "cached_input": 337,
         "output": 133,
-        "input_usd": 5.205e-06,
+        "input_usd": 5.07e-05,
         "output_usd": 7.98e-05,
-        "usd": 8.5005e-05,
+        "usd": 0.0001305,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -54878,8 +54836,7 @@
         "output_usd": 0.0039918,
         "usd": 0.0040248,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0080496
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -54970,8 +54927,7 @@
         "output_usd": 0.002691,
         "usd": 0.002724,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.005448
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -55240,10 +55196,10 @@
         "input": 726,
         "cached_input": 576,
         "output": 32845,
-        "input_usd": 0.00035976,
+        "input_usd": 0.0010164,
         "output_usd": 0.144518,
-        "usd": 0.14487776,
-        "unselected_usd": 0.10837424,
+        "usd": 0.1455344,
+        "unselected_usd": 0.108812,
         "source": "ollama"
       },
       "style": {
@@ -55331,10 +55287,10 @@
         "input": 484,
         "cached_input": 256,
         "output": 15851,
-        "input_usd": 0.00038576,
+        "input_usd": 0.0006776,
         "output_usd": 0.0697444,
-        "usd": 0.07013016,
-        "unselected_usd": 0.03631064,
+        "usd": 0.070422,
+        "unselected_usd": 0.0363836,
         "source": "ollama"
       },
       "style": {
@@ -55793,9 +55749,9 @@
         "input": 391,
         "cached_input": 390,
         "output": 4750,
-        "input_usd": 8e-05,
+        "input_usd": 0.000782,
         "output_usd": 0.0475,
-        "usd": 0.04758,
+        "usd": 0.048282,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -56159,10 +56115,10 @@
         "input": 678,
         "cached_input": 567,
         "output": 12216,
-        "input_usd": 2.5155e-05,
+        "input_usd": 0.0001017,
         "output_usd": 0.0073296,
-        "usd": 0.007354755,
-        "unselected_usd": 0.004935135,
+        "usd": 0.0074313,
+        "unselected_usd": 0.00496605,
         "source": "ollama"
       },
       "style": {
@@ -56250,9 +56206,9 @@
         "input": 339,
         "cached_input": 338,
         "output": 3218,
-        "input_usd": 5.22e-06,
+        "input_usd": 5.085e-05,
         "output_usd": 0.0019308,
-        "usd": 0.00193602,
+        "usd": 0.00198165,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -57262,8 +57218,7 @@
         "output_usd": 0.0025116,
         "usd": 0.00254265,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0050853
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -57354,8 +57309,7 @@
         "output_usd": 0.0028032,
         "usd": 0.00283425,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0056685
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -57624,10 +57578,10 @@
         "input": 446,
         "cached_input": 384,
         "output": 15133,
-        "input_usd": 0.00018664,
+        "input_usd": 0.0006244,
         "output_usd": 0.0665852,
-        "usd": 0.06677184,
-        "unselected_usd": 0.03613812,
+        "usd": 0.0672096,
+        "unselected_usd": 0.036357,
         "source": "ollama"
       },
       "style": {
@@ -57715,9 +57669,9 @@
         "input": 446,
         "cached_input": 192,
         "output": 18777,
-        "input_usd": 0.00040552,
+        "input_usd": 0.0006244,
         "output_usd": 0.0826188,
-        "usd": 0.08302432,
+        "usd": 0.0832432,
         "unselected_usd": 0.036357,
         "source": "ollama"
       },
@@ -58170,10 +58124,10 @@
         "input": 752,
         "cached_input": 750,
         "output": 10905,
-        "input_usd": 0.000154,
+        "input_usd": 0.001504,
         "output_usd": 0.10905,
-        "usd": 0.109204,
-        "unselected_usd": 0.081997,
+        "usd": 0.110554,
+        "unselected_usd": 0.082672,
         "source": "ollama"
       },
       "style": {
@@ -58536,9 +58490,9 @@
         "input": 331,
         "cached_input": 229,
         "output": 2016,
-        "input_usd": 1.8735e-05,
+        "input_usd": 4.965e-05,
         "output_usd": 0.0012096,
-        "usd": 0.001228335,
+        "usd": 0.00125925,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -58627,9 +58581,9 @@
         "input": 331,
         "cached_input": 330,
         "output": 1930,
-        "input_usd": 5.1e-06,
+        "input_usd": 4.965e-05,
         "output_usd": 0.001158,
-        "usd": 0.0011631,
+        "usd": 0.00120765,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -59632,8 +59586,7 @@
         "output_usd": 0.001497,
         "usd": 0.00152565,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0030513
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -59724,8 +59677,7 @@
         "output_usd": 0.0017202,
         "usd": 0.00174885,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0034977
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -59994,9 +59946,9 @@
         "input": 201,
         "cached_input": 192,
         "output": 5140,
-        "input_usd": 6.252e-05,
+        "input_usd": 0.0002814,
         "output_usd": 0.022616,
-        "usd": 0.02267852,
+        "usd": 0.0228974,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -60085,9 +60037,9 @@
         "input": 201,
         "cached_input": 64,
         "output": 4334,
-        "input_usd": 0.00020844,
+        "input_usd": 0.0002814,
         "output_usd": 0.0190696,
-        "usd": 0.01927804,
+        "usd": 0.019351,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -60540,9 +60492,9 @@
         "input": 351,
         "cached_input": 350,
         "output": 2384,
-        "input_usd": 7.2e-05,
+        "input_usd": 0.000702,
         "output_usd": 0.02384,
-        "usd": 0.023912,
+        "usd": 0.024542,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -60904,10 +60856,10 @@
         "input": 636,
         "cached_input": 634,
         "output": 4079,
-        "input_usd": 9.81e-06,
+        "input_usd": 9.54e-05,
         "output_usd": 0.0024474,
-        "usd": 0.00245721,
-        "unselected_usd": 0.000552705,
+        "usd": 0.0025428,
+        "unselected_usd": 0.0005955,
         "source": "ollama"
       },
       "style": {
@@ -60995,9 +60947,9 @@
         "input": 318,
         "cached_input": 229,
         "output": 3337,
-        "input_usd": 1.6785e-05,
+        "input_usd": 4.77e-05,
         "output_usd": 0.0020022,
-        "usd": 0.002018985,
+        "usd": 0.0020499,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -62000,8 +61952,7 @@
         "output_usd": 0.0001776,
         "usd": 0.0002091,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0004182
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -62092,8 +62043,7 @@
         "output_usd": 0.0003714,
         "usd": 0.0004029,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0008058
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -62362,9 +62312,9 @@
         "input": 208,
         "cached_input": 64,
         "output": 1326,
-        "input_usd": 0.00021824,
+        "input_usd": 0.0002912,
         "output_usd": 0.0058344,
-        "usd": 0.00605264,
+        "usd": 0.0061256,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -62472,9 +62422,9 @@
         "input": 208,
         "cached_input": 192,
         "output": 1147,
-        "input_usd": 7.232e-05,
+        "input_usd": 0.0002912,
         "output_usd": 0.0050468,
-        "usd": 0.00511912,
+        "usd": 0.005338,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -63018,9 +62968,9 @@
         "input": 355,
         "cached_input": 354,
         "output": 473,
-        "input_usd": 7.28e-05,
+        "input_usd": 0.00071,
         "output_usd": 0.00473,
-        "usd": 0.0048028,
+        "usd": 0.00544,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -63291,9 +63241,9 @@
         "input": 338,
         "cached_input": 337,
         "output": 327,
-        "input_usd": 5.205e-06,
+        "input_usd": 5.07e-05,
         "output_usd": 0.0001962,
-        "usd": 0.000201405,
+        "usd": 0.0002469,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -63382,9 +63332,9 @@
         "input": 338,
         "cached_input": 229,
         "output": 212,
-        "input_usd": 1.9785e-05,
+        "input_usd": 5.07e-05,
         "output_usd": 0.0001272,
-        "usd": 0.000146985,
+        "usd": 0.0001779,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -64406,8 +64356,7 @@
         "output_usd": 0.0020484,
         "usd": 0.0020799,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0041598
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -64498,8 +64447,7 @@
         "output_usd": 0.0015576,
         "usd": 0.0015891,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0031782
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -64768,9 +64716,9 @@
         "input": 214,
         "cached_input": 192,
         "output": 3941,
-        "input_usd": 8.072e-05,
+        "input_usd": 0.0002996,
         "output_usd": 0.0173404,
-        "usd": 0.01742112,
+        "usd": 0.01764,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -65444,9 +65392,9 @@
         "input": 354,
         "cached_input": 353,
         "output": 2289,
-        "input_usd": 7.26e-05,
+        "input_usd": 0.000708,
         "output_usd": 0.02289,
-        "usd": 0.0229626,
+        "usd": 0.023598,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -65737,9 +65685,9 @@
         "input": 337,
         "cached_input": 336,
         "output": 1506,
-        "input_usd": 5.19e-06,
+        "input_usd": 5.055e-05,
         "output_usd": 0.0009036,
-        "usd": 0.00090879,
+        "usd": 0.00095415,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -65842,9 +65790,9 @@
         "input": 337,
         "cached_input": 229,
         "output": 1773,
-        "input_usd": 1.9635e-05,
+        "input_usd": 5.055e-05,
         "output_usd": 0.0010638,
-        "usd": 0.001083435,
+        "usd": 0.00111435,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -66868,8 +66816,7 @@
         "output_usd": 0.000387,
         "usd": 0.00042045,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0008409
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -66960,8 +66907,7 @@
         "output_usd": 0.0003756,
         "usd": 0.00040905,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0008181
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -67230,9 +67176,9 @@
         "input": 224,
         "cached_input": 192,
         "output": 2068,
-        "input_usd": 9.472e-05,
+        "input_usd": 0.0003136,
         "output_usd": 0.0090992,
-        "usd": 0.00919392,
+        "usd": 0.0094128,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -67321,9 +67267,9 @@
         "input": 224,
         "cached_input": 64,
         "output": 1866,
-        "input_usd": 0.00024064,
+        "input_usd": 0.0003136,
         "output_usd": 0.0082104,
-        "usd": 0.00845104,
+        "usd": 0.008524,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -67867,9 +67813,9 @@
         "input": 374,
         "cached_input": 373,
         "output": 626,
-        "input_usd": 7.66e-05,
+        "input_usd": 0.000748,
         "output_usd": 0.00626,
-        "usd": 0.0063366,
+        "usd": 0.007008,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -68140,9 +68086,9 @@
         "input": 353,
         "cached_input": 229,
         "output": 539,
-        "input_usd": 2.2035e-05,
+        "input_usd": 5.295e-05,
         "output_usd": 0.0003234,
-        "usd": 0.000345435,
+        "usd": 0.00037635,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -68231,9 +68177,9 @@
         "input": 353,
         "cached_input": 352,
         "output": 669,
-        "input_usd": 5.43e-06,
+        "input_usd": 5.295e-05,
         "output_usd": 0.0004014,
-        "usd": 0.00040683,
+        "usd": 0.00045435,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -69252,12 +69198,11 @@
         "input": 281,
         "cached_input": 256,
         "output": 3479,
-        "input_usd": 4.518e-06,
+        "input_usd": 4.215e-05,
         "output_usd": 0.0020874,
-        "usd": 0.002091918,
+        "usd": 0.00212955,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.004183836
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -69364,12 +69309,11 @@
         "input": 562,
         "cached_input": 256,
         "output": 17102,
-        "input_usd": 4.6668e-05,
+        "input_usd": 8.43e-05,
         "output_usd": 0.0102612,
-        "usd": 0.010307868,
+        "usd": 0.0103455,
         "unselected_usd": 0.00495735,
-        "source": "ollama",
-        "peak_usd": 0.020615736
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -69672,10 +69616,10 @@
         "input": 939,
         "cached_input": 576,
         "output": 38582,
-        "input_usd": 0.00065796,
+        "input_usd": 0.0013146,
         "output_usd": 0.1697608,
-        "usd": 0.17041876,
-        "unselected_usd": 0.108646,
+        "usd": 0.1710754,
+        "unselected_usd": 0.1090108,
         "source": "ollama"
       },
       "style": {
@@ -69794,10 +69738,10 @@
         "input": 1252,
         "cached_input": 1024,
         "output": 58725,
-        "input_usd": 0.00058544,
+        "input_usd": 0.0017528,
         "output_usd": 0.25839,
-        "usd": 0.25897544,
-        "unselected_usd": 0.18066308,
+        "usd": 0.2601428,
+        "unselected_usd": 0.1815386,
         "source": "ollama"
       },
       "style": {
@@ -70283,9 +70227,9 @@
         "input": 326,
         "cached_input": 256,
         "output": 1928,
-        "input_usd": 2.868e-05,
+        "input_usd": 9.78e-05,
         "output_usd": 0.001928,
-        "usd": 0.00195668,
+        "usd": 0.0020258,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -70521,9 +70465,9 @@
         "input": 912,
         "cached_input": 455,
         "output": 17783,
-        "input_usd": 0.001005,
+        "input_usd": 0.001824,
         "output_usd": 0.17783,
-        "usd": 0.178835,
+        "usd": 0.179654,
         "unselected_usd": 0.082832,
         "source": "ollama"
       },
@@ -70864,9 +70808,9 @@
         "input": 392,
         "cached_input": 391,
         "output": 3384,
-        "input_usd": 6.015e-06,
+        "input_usd": 5.88e-05,
         "output_usd": 0.0020304,
-        "usd": 0.002036415,
+        "usd": 0.0020892,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -70971,9 +70915,9 @@
         "input": 392,
         "cached_input": 230,
         "output": 3036,
-        "input_usd": 2.775e-05,
+        "input_usd": 5.88e-05,
         "output_usd": 0.0018216,
-        "usd": 0.00184935,
+        "usd": 0.0018804,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -72196,12 +72140,11 @@
         "input": 287,
         "cached_input": 256,
         "output": 4708,
-        "input_usd": 5.418e-06,
+        "input_usd": 4.305e-05,
         "output_usd": 0.0028248,
-        "usd": 0.002830218,
+        "usd": 0.00286785,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.005660436
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -72317,8 +72260,7 @@
         "output_usd": 0.00354,
         "usd": 0.00358305,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0071661
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -72606,10 +72548,10 @@
         "input": 640,
         "cached_input": 448,
         "output": 17664,
-        "input_usd": 0.00038528,
+        "input_usd": 0.000896,
         "output_usd": 0.0777216,
-        "usd": 0.07810688,
-        "unselected_usd": 0.03627392,
+        "usd": 0.0786176,
+        "unselected_usd": 0.0364928,
         "source": "ollama"
       },
       "style": {
@@ -72697,9 +72639,9 @@
         "input": 320,
         "cached_input": 256,
         "output": 6490,
-        "input_usd": 0.00015616,
+        "input_usd": 0.000448,
         "output_usd": 0.028556,
-        "usd": 0.02871216,
+        "usd": 0.029004,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -73082,9 +73024,9 @@
         "input": 336,
         "cached_input": 256,
         "output": 2462,
-        "input_usd": 3.168e-05,
+        "input_usd": 0.0001008,
         "output_usd": 0.002462,
-        "usd": 0.00249368,
+        "usd": 0.0025628,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -73278,9 +73220,9 @@
         "input": 463,
         "cached_input": 462,
         "output": 2436,
-        "input_usd": 9.44e-05,
+        "input_usd": 0.000926,
         "output_usd": 0.02436,
-        "usd": 0.0244544,
+        "usd": 0.025286,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -73573,9 +73515,9 @@
         "input": 394,
         "cached_input": 393,
         "output": 5037,
-        "input_usd": 6.045e-06,
+        "input_usd": 5.91e-05,
         "output_usd": 0.0030222,
-        "usd": 0.003028245,
+        "usd": 0.0030813,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -73686,9 +73628,9 @@
         "input": 394,
         "cached_input": 332,
         "output": 3889,
-        "input_usd": 1.428e-05,
+        "input_usd": 5.91e-05,
         "output_usd": 0.0023334,
-        "usd": 0.00234768,
+        "usd": 0.0023925,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -74733,12 +74675,11 @@
         "input": 297,
         "cached_input": 256,
         "output": 4602,
-        "input_usd": 6.918e-06,
+        "input_usd": 4.455e-05,
         "output_usd": 0.0027612,
-        "usd": 0.002768118,
+        "usd": 0.00280575,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.005536236
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -74829,8 +74770,7 @@
         "output_usd": 0.0031896,
         "usd": 0.00323415,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0064683
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -75106,9 +75046,9 @@
         "input": 329,
         "cached_input": 320,
         "output": 4400,
-        "input_usd": 9.58e-05,
+        "input_usd": 0.0004606,
         "output_usd": 0.01936,
-        "usd": 0.0194558,
+        "usd": 0.0198206,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -75204,10 +75144,10 @@
         "input": 658,
         "cached_input": 512,
         "output": 14255,
-        "input_usd": 0.00033752,
+        "input_usd": 0.0009212,
         "output_usd": 0.062722,
-        "usd": 0.06305952,
-        "unselected_usd": 0.03628652,
+        "usd": 0.0636432,
+        "unselected_usd": 0.0365054,
         "source": "ollama"
       },
       "style": {
@@ -75484,9 +75424,9 @@
         "input": 343,
         "cached_input": 256,
         "output": 1826,
-        "input_usd": 3.378e-05,
+        "input_usd": 0.0001029,
         "output_usd": 0.001826,
-        "usd": 0.00185978,
+        "usd": 0.0019289,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -75778,9 +75718,9 @@
         "input": 475,
         "cached_input": 474,
         "output": 6503,
-        "input_usd": 9.68e-05,
+        "input_usd": 0.00095,
         "output_usd": 0.06503,
-        "usd": 0.0651268,
+        "usd": 0.06598,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -76055,9 +75995,9 @@
         "input": 403,
         "cached_input": 402,
         "output": 3287,
-        "input_usd": 6.18e-06,
+        "input_usd": 6.045e-05,
         "output_usd": 0.0019722,
-        "usd": 0.00197838,
+        "usd": 0.00203265,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -76148,9 +76088,9 @@
         "input": 403,
         "cached_input": 332,
         "output": 2717,
-        "input_usd": 1.563e-05,
+        "input_usd": 6.045e-05,
         "output_usd": 0.0016302,
-        "usd": 0.00164583,
+        "usd": 0.00169065,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -77170,12 +77110,11 @@
         "input": 290,
         "cached_input": 256,
         "output": 1148,
-        "input_usd": 5.868e-06,
+        "input_usd": 4.35e-05,
         "output_usd": 0.0006888,
-        "usd": 0.000694668,
+        "usd": 0.0007323,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.001389336
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -77266,8 +77205,7 @@
         "output_usd": 0.0005064,
         "usd": 0.0005499,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0010998
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -77627,9 +77565,9 @@
         "input": 311,
         "cached_input": 256,
         "output": 1130,
-        "input_usd": 0.00014356,
+        "input_usd": 0.0004354,
         "output_usd": 0.004972,
-        "usd": 0.00511556,
+        "usd": 0.0054074,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -77991,9 +77929,9 @@
         "input": 326,
         "cached_input": 256,
         "output": 1455,
-        "input_usd": 2.868e-05,
+        "input_usd": 9.78e-05,
         "output_usd": 0.001455,
-        "usd": 0.00148368,
+        "usd": 0.0015528,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -78082,9 +78020,9 @@
         "input": 458,
         "cached_input": 457,
         "output": 1355,
-        "input_usd": 9.34e-05,
+        "input_usd": 0.000916,
         "output_usd": 0.01355,
-        "usd": 0.0136434,
+        "usd": 0.014466,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -78458,9 +78396,9 @@
         "input": 397,
         "cached_input": 229,
         "output": 447,
-        "input_usd": 2.8635e-05,
+        "input_usd": 5.955e-05,
         "output_usd": 0.0002682,
-        "usd": 0.000296835,
+        "usd": 0.00032775,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -78562,9 +78500,9 @@
         "input": 397,
         "cached_input": 396,
         "output": 903,
-        "input_usd": 6.09e-06,
+        "input_usd": 5.955e-05,
         "output_usd": 0.0005418,
-        "usd": 0.00054789,
+        "usd": 0.00060135,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -79594,8 +79532,7 @@
         "output_usd": 0.001449,
         "usd": 0.0014865,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.002973
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -79705,8 +79642,7 @@
         "output_usd": 0.0016926,
         "usd": 0.0017301,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0034602
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -80013,9 +79949,9 @@
         "input": 263,
         "cached_input": 64,
         "output": 4294,
-        "input_usd": 0.00029524,
+        "input_usd": 0.0003682,
         "output_usd": 0.0188936,
-        "usd": 0.01918884,
+        "usd": 0.0192618,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -80111,9 +80047,9 @@
         "input": 263,
         "cached_input": 256,
         "output": 5980,
-        "input_usd": 7.636e-05,
+        "input_usd": 0.0003682,
         "output_usd": 0.026312,
-        "usd": 0.02638836,
+        "usd": 0.0266802,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -80605,9 +80541,9 @@
         "input": 414,
         "cached_input": 413,
         "output": 1547,
-        "input_usd": 8.46e-05,
+        "input_usd": 0.000828,
         "output_usd": 0.01547,
-        "usd": 0.0155546,
+        "usd": 0.016298,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -81017,9 +80953,9 @@
         "input": 358,
         "cached_input": 230,
         "output": 1491,
-        "input_usd": 2.265e-05,
+        "input_usd": 5.37e-05,
         "output_usd": 0.0008946,
-        "usd": 0.00091725,
+        "usd": 0.0009483,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -81122,9 +81058,9 @@
         "input": 358,
         "cached_input": 357,
         "output": 2140,
-        "input_usd": 5.505e-06,
+        "input_usd": 5.37e-05,
         "output_usd": 0.001284,
-        "usd": 0.001289505,
+        "usd": 0.0013377,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -82154,8 +82090,7 @@
         "output_usd": 0.0004296,
         "usd": 0.0004668,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0009336
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -82246,8 +82181,7 @@
         "output_usd": 0.0004338,
         "usd": 0.000471,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.000942
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -82607,9 +82541,9 @@
         "input": 272,
         "cached_input": 256,
         "output": 3347,
-        "input_usd": 8.896e-05,
+        "input_usd": 0.0003808,
         "output_usd": 0.0147268,
-        "usd": 0.01481576,
+        "usd": 0.0151076,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -83170,9 +83104,9 @@
         "input": 416,
         "cached_input": 415,
         "output": 3533,
-        "input_usd": 8.5e-05,
+        "input_usd": 0.000832,
         "output_usd": 0.03533,
-        "usd": 0.035415,
+        "usd": 0.036162,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -83443,9 +83377,9 @@
         "input": 362,
         "cached_input": 229,
         "output": 933,
-        "input_usd": 2.3385e-05,
+        "input_usd": 5.43e-05,
         "output_usd": 0.0005598,
-        "usd": 0.000583185,
+        "usd": 0.0006141,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -83536,9 +83470,9 @@
         "input": 362,
         "cached_input": 361,
         "output": 1264,
-        "input_usd": 5.565e-06,
+        "input_usd": 5.43e-05,
         "output_usd": 0.0007584,
-        "usd": 0.000763965,
+        "usd": 0.0008127,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -84541,8 +84475,7 @@
         "output_usd": 0.0029622,
         "usd": 0.00299235,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0059847
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -84647,8 +84580,7 @@
         "output_usd": 0.00399,
         "usd": 0.00402015,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0080403
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -84937,9 +84869,9 @@
         "input": 223,
         "cached_input": 64,
         "output": 4298,
-        "input_usd": 0.00023924,
+        "input_usd": 0.0003122,
         "output_usd": 0.0189112,
-        "usd": 0.01915044,
+        "usd": 0.0192234,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -85028,10 +84960,10 @@
         "input": 446,
         "cached_input": 384,
         "output": 11106,
-        "input_usd": 0.00018664,
+        "input_usd": 0.0006244,
         "output_usd": 0.0488664,
-        "usd": 0.04905304,
-        "unselected_usd": 0.03613812,
+        "usd": 0.0494908,
+        "unselected_usd": 0.036357,
         "source": "ollama"
       },
       "style": {
@@ -85483,9 +85415,9 @@
         "input": 364,
         "cached_input": 363,
         "output": 4318,
-        "input_usd": 7.46e-05,
+        "input_usd": 0.000728,
         "output_usd": 0.04318,
-        "usd": 0.0432546,
+        "usd": 0.043908,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -85861,9 +85793,9 @@
         "input": 323,
         "cached_input": 229,
         "output": 2650,
-        "input_usd": 1.7535e-05,
+        "input_usd": 4.845e-05,
         "output_usd": 0.00159,
-        "usd": 0.001607535,
+        "usd": 0.00163845,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -85952,9 +85884,9 @@
         "input": 323,
         "cached_input": 322,
         "output": 2407,
-        "input_usd": 4.98e-06,
+        "input_usd": 4.845e-05,
         "output_usd": 0.0014442,
-        "usd": 0.00144918,
+        "usd": 0.00149265,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -86970,8 +86902,7 @@
         "output_usd": 0.0006042,
         "usd": 0.00063585,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0012717
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -87062,8 +86993,7 @@
         "output_usd": 0.0007932,
         "usd": 0.00082485,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0016497
+        "source": "ollama"
       },
       "style": {
         "astra": [],
@@ -87339,9 +87269,9 @@
         "input": 227,
         "cached_input": 192,
         "output": 3999,
-        "input_usd": 9.892e-05,
+        "input_usd": 0.0003178,
         "output_usd": 0.0175956,
-        "usd": 0.01769452,
+        "usd": 0.0179134,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -87430,9 +87360,9 @@
         "input": 227,
         "cached_input": 64,
         "output": 2836,
-        "input_usd": 0.00024484,
+        "input_usd": 0.0003178,
         "output_usd": 0.0124784,
-        "usd": 0.01272324,
+        "usd": 0.0127962,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -87997,9 +87927,9 @@
         "input": 370,
         "cached_input": 369,
         "output": 1481,
-        "input_usd": 7.58e-05,
+        "input_usd": 0.00074,
         "output_usd": 0.01481,
-        "usd": 0.0148858,
+        "usd": 0.01555,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -88270,9 +88200,9 @@
         "input": 334,
         "cached_input": 229,
         "output": 1117,
-        "input_usd": 1.9185e-05,
+        "input_usd": 5.01e-05,
         "output_usd": 0.0006702,
-        "usd": 0.000689385,
+        "usd": 0.0007203,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -88380,9 +88310,9 @@
         "input": 334,
         "cached_input": 333,
         "output": 887,
-        "input_usd": 5.145e-06,
+        "input_usd": 5.01e-05,
         "output_usd": 0.0005322,
-        "usd": 0.000537345,
+        "usd": 0.0005823,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -89420,8 +89350,7 @@
         "output_usd": 0.0035838,
         "usd": 0.0036165,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.007233
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -89553,8 +89482,7 @@
         "output_usd": 0.004194,
         "usd": 0.0042267,
         "unselected_usd": 0.0,
-        "source": "ollama",
-        "peak_usd": 0.0084534
+        "source": "ollama"
       },
       "style": {
         "astra": [
@@ -89905,10 +89833,10 @@
         "input": 460,
         "cached_input": 256,
         "output": 13774,
-        "input_usd": 0.00035216,
+        "input_usd": 0.000644,
         "output_usd": 0.0606056,
-        "usd": 0.06095776,
-        "unselected_usd": 0.03629384,
+        "usd": 0.0612496,
+        "unselected_usd": 0.0363668,
         "source": "ollama"
       },
       "style": {
@@ -90031,10 +89959,10 @@
         "input": 460,
         "cached_input": 384,
         "output": 13843,
-        "input_usd": 0.00020624,
+        "input_usd": 0.000644,
         "output_usd": 0.0609092,
-        "usd": 0.06111544,
-        "unselected_usd": 0.03614792,
+        "usd": 0.0615532,
+        "unselected_usd": 0.0363668,
         "source": "ollama"
       },
       "style": {
@@ -90692,9 +90620,9 @@
         "input": 378,
         "cached_input": 377,
         "output": 1557,
-        "input_usd": 7.74e-05,
+        "input_usd": 0.000756,
         "output_usd": 0.01557,
-        "usd": 0.0156474,
+        "usd": 0.016326,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -91034,9 +90962,9 @@
         "input": 331,
         "cached_input": 229,
         "output": 1382,
-        "input_usd": 1.8735e-05,
+        "input_usd": 4.965e-05,
         "output_usd": 0.0008292,
-        "usd": 0.000847935,
+        "usd": 0.00087885,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -91135,9 +91063,9 @@
         "input": 331,
         "cached_input": 330,
         "output": 471,
-        "input_usd": 5.1e-06,
+        "input_usd": 4.965e-05,
         "output_usd": 0.0002826,
-        "usd": 0.0002877,
+        "usd": 0.00033225,
         "unselected_usd": 0.0,
         "source": "ollama"
       },
@@ -92713,14 +92641,13 @@
         "input": 22092,
         "cached_input": 3328,
         "output": 205691,
-        "input_usd": 0.002824584,
+        "input_usd": 0.0033138,
         "output_usd": 0.1234146,
-        "usd": 0.126239184,
+        "usd": 0.1267284,
         "unselected_usd": 0.0099105,
         "source": "ollama",
-        "peak_usd": 0.252478368,
         "completed": 72,
-        "per_answer": 0.001753322,
+        "per_answer": 0.0017601166666666665,
         "scores": [
           73.0,
           81.0,
@@ -92796,20 +92723,20 @@
           100.0
         ],
         "qualifying": 60,
-        "per_dollar": 475.28824330803656
+        "per_dollar": 473.453464258998
       },
       "glm54": {
         "requests": 105,
         "input": 29784,
         "cached_input": 16896,
         "output": 522867,
-        "input_usd": 0.02243616,
+        "input_usd": 0.0416976,
         "output_usd": 2.3006148,
-        "usd": 2.32305096,
-        "unselected_usd": 0.90526424,
+        "usd": 2.3423124,
+        "unselected_usd": 0.9089852,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.03226459666666667,
+        "per_answer": 0.032532116666666666,
         "scores": [
           80.0,
           81.5,
@@ -92885,20 +92812,20 @@
           100.0
         ],
         "qualifying": 66,
-        "per_dollar": 28.410913551375554
+        "per_dollar": 28.177283269302592
       },
       "kimi31": {
         "requests": 86,
         "input": 37212,
         "cached_input": 19597,
         "output": 201877,
-        "input_usd": 0.0391494,
+        "input_usd": 0.074424,
         "output_usd": 2.01877,
-        "usd": 2.0579194,
-        "unselected_usd": 0.164829,
+        "usd": 2.093194,
+        "unselected_usd": 0.165504,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.028582213888888888,
+        "per_answer": 0.02907213888888889,
         "scores": [
           85.5,
           89.0,
@@ -92974,20 +92901,20 @@
           100.0
         ],
         "qualifying": 69,
-        "per_dollar": 33.52900993109837
+        "per_dollar": 32.96397753863235
       },
       "minimax31": {
         "requests": 86,
         "input": 33746,
         "cached_input": 25883,
         "output": 119189,
-        "input_usd": 0.001567695,
+        "input_usd": 0.0050619,
         "output_usd": 0.0715134,
-        "usd": 0.073081095,
-        "unselected_usd": 0.00548784,
+        "usd": 0.0765753,
+        "unselected_usd": 0.00556155,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.0010150152083333334,
+        "per_answer": 0.0010635458333333333,
         "scores": [
           34.0,
           45.0,
@@ -93063,20 +92990,20 @@
           100.0
         ],
         "qualifying": 21,
-        "per_dollar": 287.3520162772602
+        "per_dollar": 274.23986585752846
       },
       "inkling2": {
         "requests": 84,
         "input": 25762,
         "cached_input": 4608,
         "output": 151981,
-        "input_usd": 0.00648444,
+        "input_usd": 0.0077286,
         "output_usd": 0.151981,
-        "usd": 0.15846544,
+        "usd": 0.1597096,
         "unselected_usd": 0.0,
         "source": "ollama",
         "completed": 72,
-        "per_answer": 0.0022009088888888893,
+        "per_answer": 0.002218188888888889,
         "scores": [
           73.5,
           80.5,
@@ -93152,7 +93079,7 @@
           100.0
         ],
         "qualifying": 54,
-        "per_dollar": 340.76830885018205
+        "per_dollar": 338.11367632252535
       }
     },
     "total": {
@@ -93160,8 +93087,8 @@
       "input": 347157,
       "cached_input": 70312,
       "output": 1811280,
-      "usd": 17.190110279,
-      "unselected_usd": 1.08549158
+      "usd": 17.2498739,
+      "unselected_usd": 1.08996125
     },
     "pricing": {
       "as_of": "2026-12-19",
@@ -93169,7 +93096,6 @@
       "per_tokens": 1000000,
       "fields": [
         "input",
-        "cached_input",
         "output"
       ],
       "sources": {
@@ -93181,75 +93107,55 @@
       "rates": {
         "sonnet55": [
           2,
-          0.1,
           10
         ],
         "opus55": [
           4,
-          0.2,
           20
         ],
         "fable52": [
           8,
-          0.2,
           40
         ],
         "astra63": [
           8,
-          0.4,
           40
         ],
         "sol62": [
           2,
-          0.1,
           10
         ],
         "terra61": [
           1,
-          0.05,
           5
         ],
         "luna6": [
           0.1,
-          0.01,
           0.5
         ],
         "ds1214": [
           0.15,
-          0.003,
           0.6
         ],
         "glm54": [
           1.4,
-          0.26,
           4.4
         ],
         "kimi31": [
           2,
-          0.2,
           10
         ],
         "minimax31": [
           0.15,
-          0.015,
           0.6
         ],
         "inkling2": [
           0.3,
-          0.03,
           1
         ],
         "haiku55": [
           0.1,
-          0.01,
           0.5
-        ]
-      },
-      "peak": {
-        "ds1214": [
-          0.3,
-          0.006,
-          1.2
         ]
       }
     }

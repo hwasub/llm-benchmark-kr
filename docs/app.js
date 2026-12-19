@@ -276,8 +276,7 @@ function costs() {
     [
       "모델",
       "품질",
-      "입력",
-      "캐시 적중¹",
+      "전체 입력",
       "출력",
       "환산 비용",
       "완료 건당",
@@ -288,7 +287,6 @@ function costs() {
       data.names[m],
       fixed(data.scores.overall.combined[m]),
       thousands(r.input),
-      thousands(r.cached_input),
       thousands(r.output),
       money(r.usd),
       money(r.per_answer, 6),
@@ -299,7 +297,6 @@ function costs() {
       null,
       data.scores.overall.combined[m],
       r.input,
-      r.cached_input,
       r.output,
       r.usd,
       r.per_answer,
@@ -308,16 +305,15 @@ function costs() {
     ]),
   );
   byId("rates").innerHTML =
-    '<p>¹ 캐시 적중은 전체 입력에 포함됩니다. 단가는 100만 토큰당 금액입니다.</p><div class="scroll">' +
+    '<p>단가는 100만 토큰당 금액입니다.</p><div class="scroll">' +
     table(
       [
         "모델",
         "입력 단가",
-        "캐시 단가",
         "출력 단가",
         "입력 비용",
         "출력 비용",
-        "미채택 시도 비용²",
+        "미채택 시도 비용",
       ],
       data.models.map((m) => [
         data.names[m],
@@ -327,9 +323,7 @@ function costs() {
         money(models[m].unselected_usd),
       ]),
     ) +
-    "</div><p>² 미채택 비용은 본문 잘림 등으로 채택하지 못한 시도에서 발생했으며 입력과 출력 비용에 이미 포함했습니다.</p>";
-  byId("peak").textContent =
-    `토요일에 실행한 DeepSeek V4.1 Flash에는 비혼잡 시간대 단가를 적용했습니다. 혼잡 시간대 단가를 적용하면 이 모델의 비용은 ${money(models.ds1214.peak_usd)}입니다.`;
+    "</div><p>미채택 비용은 본문 잘림 등으로 채택하지 못한 시도에서 발생했으며 입력과 출력 비용에 이미 포함했습니다.</p>";
 }
 
 function styleTable() {

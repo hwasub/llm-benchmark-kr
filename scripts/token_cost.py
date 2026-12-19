@@ -11,13 +11,11 @@ def tokens(usage):
     # Anthropic read tokens are separate. The other two services include them in input.
     if "cache_read_input_tokens" in usage:
         hit = usage["cache_read_input_tokens"]
-        assert usage["cache_creation_input_tokens"] == 0, "Add cache write charges before pricing"
-        inputs = usage["input_tokens"] + hit
+        inputs = usage["input_tokens"] + hit + usage["cache_creation_input_tokens"]
         outputs = usage["output_tokens"]
     elif "input_tokens" in usage:
         details = usage["input_tokens_details"]
         hit = details["cached_tokens"]
-        assert details.get("cache_write_tokens", 0) == 0
         inputs = usage["input_tokens"]
         outputs = usage["output_tokens"]
     else:
@@ -30,9 +28,10 @@ def tokens(usage):
 
 
 def costs(triple, rates):
-    inputs, hit, outputs = triple
-    normal, cached, output = map(lambda v: Decimal(str(v)), rates)
-    return ((inputs - hit) * normal + hit * cached + outputs * output) / PRICES["per_tokens"]
+    """Charge all input tokens once at the model's standard rate."""
+    inputs, _, outputs = triple
+    normal, output = (Decimal(str(v)) for v in rates)
+    return (inputs * normal + outputs * output) / PRICES["per_tokens"]
 
 
 def usage_summary(records, m):
@@ -58,6 +57,4 @@ def usage_summary(records, m):
         unselected_usd=float(unselected),
         source=MODELS[m]["provider"],
     )
-    if m in PRICES["peak"]:
-        result["peak_usd"] = float(costs((inputs, hits, outputs), PRICES["peak"][m]))
     return result
