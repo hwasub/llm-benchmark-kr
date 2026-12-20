@@ -367,31 +367,25 @@ function costMap() {
       .map((p) => {
         const name = labels[p.m];
         const optimal = edge.includes(p);
-        return `<button class="dot ${optimal ? "optimal" : ""}" data-cost="${p.m}" aria-label="${esc(data.names[p.m])}" title="${esc(data.names[p.m])} · ${money(p.usd)} · ${p.score.toFixed(2)}점${optimal ? " · 파레토 최적" : ""}" style="bottom:${100 - y(p)}%;left:${x(p)}%"><span>${name}</span></button>`;
+        return `<button class="dot ${optimal ? "optimal" : ""}" data-cost="${p.m}" aria-label="${esc(data.names[p.m])}" title="${esc(data.names[p.m])} · ${money(p.usd)} · ${p.score.toFixed(2)}점" style="bottom:${100 - y(p)}%;left:${x(p)}%"><span>${name}</span></button>`;
       })
       .join("");
-  byId("leaders").innerHTML = edge
-    .map((p) => `<button data-cost="${p.m}">${labels[p.m]}</button>`)
-    .join("");
   const picker = byId("cost-model");
   picker.innerHTML = byId("first").innerHTML;
   picker.onchange = () => select(picker.value);
   function select(m) {
     picker.value = m;
     const r = data.cost.models[m];
-    document
-      .querySelectorAll("button[data-cost]")
-      .forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.dataset.cost === m)),
-      );
-    byId("selected-cost").innerHTML =
-      `종합 ${data.scores.overall.combined[m].toFixed(2)}점 · 총 ${money(r.usd)} · 1건당 ${money(r.per_answer, 6)}${edge.some((p) => p.m === m) ? ' <b class="best">파레토 최적</b>' : ""}`;
+    el.querySelectorAll("button[data-cost]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.cost === m)),
+    );
+    byId("selected-cost").textContent =
+      `종합 ${data.scores.overall.combined[m].toFixed(2)}점 · 총 ${money(r.usd)} · 1건당 ${money(r.per_answer, 6)}`;
   }
-  for (const target of [el, byId("leaders")])
-    target.onclick = target.onfocusin = (e) => {
-      const m = e.target.closest("button")?.dataset.cost;
-      if (m) select(m);
-    };
+  el.onclick = el.onfocusin = (e) => {
+    const m = e.target.closest("button")?.dataset.cost;
+    if (m) select(m);
+  };
   select(edge[0].m);
   const layout = () => arrangeCaptions(el);
   new ResizeObserver(layout).observe(el);

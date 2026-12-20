@@ -41,7 +41,18 @@ with sync_playwright() as pw:
     for m in sorted(scores, key=lambda m: (costs[m]["usd"], -scores[m])):
         if not leaders or scores[m] > scores[leaders[-1]]:
             leaders.append(m)
-    assert [b.get_attribute("data-cost") for b in page.locator("#leaders button").all()] == leaders
+    assert not page.locator(".cost-map .legend, #leaders, .cost-map .best").count()
+    assert page.locator("#scatter polyline").evaluate(
+        """(line, ids) => {
+        const points = Array.from(line.points);
+        return points.length === ids.length && ids.every((id, i) => {
+            const dot = document.querySelector('#scatter [data-cost="' + id + '"]');
+            return Math.abs(points[i].x - parseFloat(dot.style.left)) < 0.001 &&
+                   Math.abs(points[i].y + parseFloat(dot.style.bottom) - 100) < 0.001;
+        });
+    }""",
+        leaders,
+    )
     assert {b.get_attribute("data-cost") for b in page.locator("#scatter .optimal").all()} == set(
         leaders
     )
