@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>T점수와 채점 비중 · 한국어 LLM 비교평가</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=dec-astra63"><link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="style.css?v=dec-equal"><link rel="stylesheet" href="report.css">
 <script defer src="sort.js"></script></head>
 <body id="top"><header><nav><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">LLM Benchmark <b>KR</b></a>
 <a href="./">결과 비교</a></nav>
@@ -19,20 +19,10 @@
     <div><b>Fable</b><span><i style="width:100.00%"></i></span><strong>7.69점</strong></div>
   </figure>
   <p>Astra가 준 점수로는 평균보다 5.67점, Fable이 준 점수로는 평균보다 7.69점 높으면 각 채점자의 평균을 표준편차 한 개만큼 웃돕니다. 두 경우 모두 표준점수 <b>z는 1</b>입니다.</p>
-  <p>이렇게 채점자마다 평균과 점수의 퍼짐을 먼저 맞추면, 두 채점자의 판단을 어느 정도씩 반영할지 직접 정할 수 있습니다.</p>
 
-  <h2>왜 6대 4인가요?</h2>
-  <p>한국어 글쓰기에서는 정보를 정확히 옮겼더라도 문장을 다듬고 문단 순서를 고쳐야 쓸 수 있는 답안이 있습니다. 그래서 이번 평가에서는 문체와 구성의 차이에 주목했습니다.</p>
-  <p>같은 답안 6,000개를 살펴보니 두 채점자의 평균 점수 차이는 정확성과 충실성에서 0.10점, 구성에서 0.19점, 문체에서 0.19점이었습니다.</p>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>항목 · 5점 만점</th><th>Astra</th><th>Fable</th></tr></thead>
-      <tbody><tr><th scope='row'>한국어 자연스러움</th><td>4.633</td><td>4.621</td></tr><tr><th scope='row'>정확성과 충실성</th><td>4.501</td><td>4.602</td></tr><tr><th scope='row'>구성</th><td>4.828</td><td>4.635</td></tr><tr><th scope='row'>문체</th><td>4.775</td><td>4.588</td></tr><tr><th scope='row'>지시 준수</th><td>4.838</td><td>4.697</td></tr></tbody>
-    </table>
-  </div>
-  <p>처음 평가에서 문체와 구성에 더 엄격했던 Fable에 60%를 배정했습니다. Astra를 교체한 뒤에도 두 버전을 비교할 수 있도록 비중을 유지했습니다. 이때 <strong>6대 4는 채점자별로 표준화한 종합 점수에 적용하는 비중</strong>입니다. 영역별 채점표의 항목 배점은 그대로 유지합니다.</p>
-  <div class="weight-bar"><span>Fable 60%</span><span>Astra 40%</span></div>
-  <p>두 표준점수를 합친 뒤에는 25개 모델의 평균이 50, 표준편차가 10이 되도록 환산합니다. T점수 55점은 평균보다 표준편차의 절반만큼, 60점은 한 개만큼 높은 위치입니다.</p>
+  <h2>채점자별 반영 비중</h2>
+  <div class="weight-bar"><span>Astra 50%</span><span>Fable 50%</span></div>
+  <p>두 표준점수의 평균을 구한 뒤 25개 모델의 평균이 50, 표준편차가 10이 되도록 다시 환산합니다. T점수가 60이면 이 집단의 평균보다 표준편차 한 개만큼 높다는 뜻입니다.</p>
 
   <h2>모델별 계산 예시</h2>
   <p>모델을 선택하면 원점수가 T점수로 바뀌는 과정을 볼 수 있습니다. 계산에는 반올림 전 값을 사용합니다.</p>
@@ -41,156 +31,165 @@
     <div aria-live="polite" id="worked-example"><div data-example="astra63" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(99.1125 − 93.0863) ÷ 5.6652 ≈ 1.064</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(98.5167 − 92.1285) ÷ 7.6945 ≈ 0.830</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.830) + 0.4 × (1.064) ≈ 0.924</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.924 − 0) ÷ 0.9968 ≈ 0.9266</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.9266) ≈ 59.27</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((1.064) + (0.830)) ÷ 2 ≈ 0.947</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.947 − 0) ÷ 0.9966 ≈ 0.9502</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.9502) ≈ 59.50</dd></div>
         </dl></div><div data-example="fable52" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(98.2917 − 93.0863) ÷ 5.6652 ≈ 0.919</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(99.0500 − 92.1285) ÷ 7.6945 ≈ 0.900</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.900) + 0.4 × (0.919) ≈ 0.907</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.907 − 0) ÷ 0.9968 ≈ 0.9102</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.9102) ≈ 59.10</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.919) + (0.900)) ÷ 2 ≈ 0.909</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.909 − 0) ÷ 0.9966 ≈ 0.9123</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.9123) ≈ 59.12</dd></div>
         </dl></div><div data-example="sol62" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(98.7125 − 93.0863) ÷ 5.6652 ≈ 0.993</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(98.1417 − 92.1285) ÷ 7.6945 ≈ 0.781</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.781) + 0.4 × (0.993) ≈ 0.866</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.866 − 0) ÷ 0.9968 ≈ 0.8690</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.8690) ≈ 58.69</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.993) + (0.781)) ÷ 2 ≈ 0.887</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.887 − 0) ÷ 0.9966 ≈ 0.8903</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.8903) ≈ 58.90</dd></div>
         </dl></div><div data-example="opus55" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(97.5375 − 93.0863) ÷ 5.6652 ≈ 0.786</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(98.6000 − 92.1285) ÷ 7.6945 ≈ 0.841</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.841) + 0.4 × (0.786) ≈ 0.819</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.819 − 0) ÷ 0.9968 ≈ 0.8216</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.8216) ≈ 58.22</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.786) + (0.841)) ÷ 2 ≈ 0.813</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.813 − 0) ÷ 0.9966 ≈ 0.8161</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.8161) ≈ 58.16</dd></div>
         </dl></div><div data-example="neon" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(97.7625 − 93.0863) ÷ 5.6652 ≈ 0.825</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(97.9292 − 92.1285) ÷ 7.6945 ≈ 0.754</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.754) + 0.4 × (0.825) ≈ 0.782</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.782 − 0) ÷ 0.9968 ≈ 0.7850</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.7850) ≈ 57.85</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.825) + (0.754)) ÷ 2 ≈ 0.790</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.790 − 0) ÷ 0.9966 ≈ 0.7923</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.7923) ≈ 57.92</dd></div>
         </dl></div><div data-example="helium" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(97.6667 − 93.0863) ÷ 5.6652 ≈ 0.808</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(97.8250 − 92.1285) ÷ 7.6945 ≈ 0.740</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.740) + 0.4 × (0.808) ≈ 0.768</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.768 − 0) ÷ 0.9968 ≈ 0.7701</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.7701) ≈ 57.70</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.808) + (0.740)) ÷ 2 ≈ 0.774</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.774 − 0) ÷ 0.9966 ≈ 0.7770</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.7770) ≈ 57.77</dd></div>
         </dl></div><div data-example="terra61" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(97.5042 − 93.0863) ÷ 5.6652 ≈ 0.780</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(97.1625 − 92.1285) ÷ 7.6945 ≈ 0.654</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.654) + 0.4 × (0.780) ≈ 0.704</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.704 − 0) ÷ 0.9968 ≈ 0.7068</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.7068) ≈ 57.07</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.780) + (0.654)) ÷ 2 ≈ 0.717</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.717 − 0) ÷ 0.9966 ≈ 0.7195</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.7195) ≈ 57.19</dd></div>
         </dl></div><div data-example="hydrogen" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(97.0458 − 93.0863) ÷ 5.6652 ≈ 0.699</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(97.5000 − 92.1285) ÷ 7.6945 ≈ 0.698</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.698) + 0.4 × (0.699) ≈ 0.698</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.698 − 0) ÷ 0.9968 ≈ 0.7007</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.7007) ≈ 57.01</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.699) + (0.698)) ÷ 2 ≈ 0.699</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.699 − 0) ÷ 0.9966 ≈ 0.7009</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.7009) ≈ 57.01</dd></div>
         </dl></div><div data-example="sonnet55" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(96.5958 − 93.0863) ÷ 5.6652 ≈ 0.619</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(97.8958 − 92.1285) ÷ 7.6945 ≈ 0.750</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.750) + 0.4 × (0.619) ≈ 0.698</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.698 − 0) ÷ 0.9968 ≈ 0.6998</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.6998) ≈ 57.00</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.619) + (0.750)) ÷ 2 ≈ 0.685</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.685 − 0) ÷ 0.9966 ≈ 0.6868</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.6868) ≈ 56.87</dd></div>
         </dl></div><div data-example="kimi31" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(96.7583 − 93.0863) ÷ 5.6652 ≈ 0.648</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(97.0833 − 92.1285) ÷ 7.6945 ≈ 0.644</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.644) + 0.4 × (0.648) ≈ 0.646</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.646 − 0) ÷ 0.9968 ≈ 0.6477</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.6477) ≈ 56.48</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.648) + (0.644)) ÷ 2 ≈ 0.646</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.646 − 0) ÷ 0.9966 ≈ 0.6482</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.6482) ≈ 56.48</dd></div>
         </dl></div><div data-example="carbon" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(96.5167 − 93.0863) ÷ 5.6652 ≈ 0.606</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(96.7667 − 92.1285) ÷ 7.6945 ≈ 0.603</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.603) + 0.4 × (0.606) ≈ 0.604</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.604 − 0) ÷ 0.9968 ≈ 0.6058</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.6058) ≈ 56.06</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.606) + (0.603)) ÷ 2 ≈ 0.604</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.604 − 0) ÷ 0.9966 ≈ 0.6062</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.6062) ≈ 56.06</dd></div>
         </dl></div><div data-example="luna6"><dl>
         <div><dt>Astra 표준점수</dt><dd>(95.4083 − 93.0863) ÷ 5.6652 ≈ 0.410</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(95.7833 − 92.1285) ÷ 7.6945 ≈ 0.475</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.475) + 0.4 × (0.410) ≈ 0.449</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.449 − 0) ÷ 0.9968 ≈ 0.4504</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.4504) ≈ 54.50</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.410) + (0.475)) ÷ 2 ≈ 0.442</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.442 − 0) ÷ 0.9966 ≈ 0.4439</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.4439) ≈ 54.44</dd></div>
         </dl></div><div data-example="glm54" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(94.3125 − 93.0863) ÷ 5.6652 ≈ 0.216</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(96.2500 − 92.1285) ÷ 7.6945 ≈ 0.536</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.536) + 0.4 × (0.216) ≈ 0.408</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.408 − 0) ÷ 0.9968 ≈ 0.4093</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.4093) ≈ 54.09</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.216) + (0.536)) ÷ 2 ≈ 0.376</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.376 − 0) ÷ 0.9966 ≈ 0.3773</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.3773) ≈ 53.77</dd></div>
         </dl></div><div data-example="minimax4" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(95.1208 − 93.0863) ÷ 5.6652 ≈ 0.359</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(93.8500 − 92.1285) ÷ 7.6945 ≈ 0.224</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.224) + 0.4 × (0.359) ≈ 0.278</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.278 − 0) ÷ 0.9968 ≈ 0.2788</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.2788) ≈ 52.79</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.359) + (0.224)) ÷ 2 ≈ 0.291</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.291 − 0) ÷ 0.9966 ≈ 0.2924</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.2924) ≈ 52.92</dd></div>
         </dl></div><div data-example="flash5" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(94.5250 − 93.0863) ÷ 5.6652 ≈ 0.254</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(93.9583 − 92.1285) ÷ 7.6945 ≈ 0.238</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.238) + 0.4 × (0.254) ≈ 0.244</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.244 − 0) ÷ 0.9968 ≈ 0.2451</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.2451) ≈ 52.45</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.254) + (0.238)) ÷ 2 ≈ 0.246</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.246 − 0) ÷ 0.9966 ≈ 0.2467</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.2467) ≈ 52.47</dd></div>
         </dl></div><div data-example="ds1214" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(94.2750 − 93.0863) ÷ 5.6652 ≈ 0.210</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(93.7125 − 92.1285) ÷ 7.6945 ≈ 0.206</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.206) + 0.4 × (0.210) ≈ 0.207</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(0.207 − 0) ÷ 0.9968 ≈ 0.2081</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (0.2081) ≈ 52.08</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.210) + (0.206)) ÷ 2 ≈ 0.208</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.208 − 0) ÷ 0.9966 ≈ 0.2085</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.2085) ≈ 52.09</dd></div>
         </dl></div><div data-example="haiku55" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(92.2792 − 93.0863) ÷ 5.6652 ≈ -0.142</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(92.7542 − 92.1285) ÷ 7.6945 ≈ 0.081</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (0.081) + 0.4 × (-0.142) ≈ -0.008</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-0.008 − 0) ÷ 0.9968 ≈ -0.0082</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-0.0082) ≈ 49.92</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-0.142) + (0.081)) ÷ 2 ≈ -0.031</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-0.031 − 0) ÷ 0.9966 ≈ -0.0307</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-0.0307) ≈ 49.69</dd></div>
         </dl></div><div data-example="inkling2" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(91.5083 − 93.0863) ÷ 5.6652 ≈ -0.279</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(92.0167 − 92.1285) ÷ 7.6945 ≈ -0.015</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-0.015) + 0.4 × (-0.279) ≈ -0.120</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-0.120 − 0) ÷ 0.9968 ≈ -0.1205</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-0.1205) ≈ 48.79</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-0.279) + (-0.015)) ÷ 2 ≈ -0.147</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-0.147 − 0) ÷ 0.9966 ≈ -0.1470</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-0.1470) ≈ 48.53</dd></div>
         </dl></div><div data-example="nano5" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(91.0208 − 93.0863) ÷ 5.6652 ≈ -0.365</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(89.2125 − 92.1285) ÷ 7.6945 ≈ -0.379</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-0.379) + 0.4 × (-0.365) ≈ -0.373</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-0.373 − 0) ÷ 0.9968 ≈ -0.3744</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-0.3744) ≈ 46.26</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-0.365) + (-0.379)) ÷ 2 ≈ -0.372</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-0.372 − 0) ÷ 0.9966 ≈ -0.3730</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-0.3730) ≈ 46.27</dd></div>
         </dl></div><div data-example="gemma4" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(90.6625 − 93.0863) ÷ 5.6652 ≈ -0.428</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(88.5417 − 92.1285) ÷ 7.6945 ≈ -0.466</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-0.466) + 0.4 × (-0.428) ≈ -0.451</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-0.451 − 0) ÷ 0.9968 ≈ -0.4523</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-0.4523) ≈ 45.48</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-0.428) + (-0.466)) ÷ 2 ≈ -0.447</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-0.447 − 0) ÷ 0.9966 ≈ -0.4485</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-0.4485) ≈ 45.51</dd></div>
         </dl></div><div data-example="solarmini45" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(86.3875 − 93.0863) ÷ 5.6652 ≈ -1.182</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(81.5417 − 92.1285) ÷ 7.6945 ≈ -1.376</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-1.376) + 0.4 × (-1.182) ≈ -1.299</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-1.299 − 0) ÷ 0.9968 ≈ -1.3027</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-1.3027) ≈ 36.97</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-1.182) + (-1.376)) ÷ 2 ≈ -1.279</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-1.279 − 0) ÷ 0.9966 ≈ -1.2835</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-1.2835) ≈ 37.16</dd></div>
         </dl></div><div data-example="motif3" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(83.8208 − 93.0863) ÷ 5.6652 ≈ -1.636</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(79.7167 − 92.1285) ÷ 7.6945 ≈ -1.613</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-1.613) + 0.4 × (-1.636) ≈ -1.622</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-1.622 − 0) ÷ 0.9968 ≈ -1.6273</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-1.6273) ≈ 33.73</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-1.636) + (-1.613)) ÷ 2 ≈ -1.624</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-1.624 − 0) ÷ 0.9966 ≈ -1.6298</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-1.6298) ≈ 33.70</dd></div>
         </dl></div><div data-example="solar4" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(83.1292 − 93.0863) ÷ 5.6652 ≈ -1.758</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(80.1333 − 92.1285) ÷ 7.6945 ≈ -1.559</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-1.559) + 0.4 × (-1.758) ≈ -1.638</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-1.638 − 0) ÷ 0.9968 ≈ -1.6437</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-1.6437) ≈ 33.56</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-1.758) + (-1.559)) ÷ 2 ≈ -1.658</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-1.658 − 0) ÷ 0.9966 ≈ -1.6639</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-1.6639) ≈ 33.36</dd></div>
         </dl></div><div data-example="minimax31" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(81.7208 − 93.0863) ÷ 5.6652 ≈ -2.006</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(78.5583 − 92.1285) ÷ 7.6945 ≈ -1.764</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-1.764) + 0.4 × (-2.006) ≈ -1.861</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-1.861 − 0) ÷ 0.9968 ≈ -1.8667</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-1.8667) ≈ 31.33</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-2.006) + (-1.764)) ÷ 2 ≈ -1.885</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-1.885 − 0) ÷ 0.9966 ≈ -1.8913</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-1.8913) ≈ 31.09</dd></div>
         </dl></div><div data-example="midm3" hidden><dl>
         <div><dt>Astra 표준점수</dt><dd>(79.4833 − 93.0863) ÷ 5.6652 ≈ -2.401</dd></div>
         <div><dt>Fable 표준점수</dt><dd>(70.7125 − 92.1285) ÷ 7.6945 ≈ -2.783</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × (-2.783) + 0.4 × (-2.401) ≈ -2.630</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>(-2.630 − 0) ÷ 0.9968 ≈ -2.6390</dd></div>
-        <div><dt>T점수</dt><dd>50 + 10 × (-2.6390) ≈ 23.61</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((-2.401) + (-2.783)) ÷ 2 ≈ -2.592</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(-2.592 − 0) ÷ 0.9966 ≈ -2.6010</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (-2.6010) ≈ 23.99</dd></div>
         </dl></div></div>
   </div>
-  <p>가중치는 T점수에만 적용합니다. 원점수는 두 채점자가 준 점수의 평균이고, 상대 승률은 동점을 0.5승으로 계산한 두 채점자의 승률을 평균한 값입니다.</p>
+  <p>원점수는 두 채점자가 준 점수를 그대로 평균합니다. 상대 승률은 동점을 0.5승으로 계산한 뒤 두 채점자의 승률을 평균합니다.</p>
+
+  <h2>항목별 평균 점수</h2>
+  <p>두 채점자가 답안 6,000개에 준 점수의 평균입니다. 항목별 배점은 <a href="methodology.html">영역별 채점표</a>를 따릅니다.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>항목 · 5점 만점</th><th>Astra</th><th>Fable</th></tr></thead>
+      <tbody><tr><th scope='row'>한국어 자연스러움</th><td>4.633</td><td>4.621</td></tr><tr><th scope='row'>정확성과 충실성</th><td>4.501</td><td>4.602</td></tr><tr><th scope='row'>구성</th><td>4.828</td><td>4.635</td></tr><tr><th scope='row'>문체</th><td>4.775</td><td>4.588</td></tr><tr><th scope='row'>지시 준수</th><td>4.838</td><td>4.697</td></tr></tbody>
+    </table>
+  </div>
   <div class="links">
     <a href="./#rank">세 지표 비교 ↗</a>
     <a href="methodology.html">평가 방법 ↗</a>

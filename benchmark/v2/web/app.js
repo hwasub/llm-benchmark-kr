@@ -71,7 +71,7 @@ const ordered = (score) => [...data.models].sort((a, b) => score[b] - score[a]);
 const metricNames = { tscore: "T점수", win: "상대 승률", quality: "원점수" };
 const descriptions = {
   tscore:
-    "25개 모델의 평균은 50, 표준편차는 10입니다. 채점자별 점수를 표준화한 뒤 Astra 40%, Fable 60%를 반영했습니다.",
+    "25개 모델의 평균은 50, 표준편차는 10입니다. Astra와 Fable의 점수를 각각 표준화한 뒤 50%씩 반영했습니다.",
   win: "같은 문항에서 다른 24개 모델보다 높은 점수를 받은 비율입니다. 동점은 0.5승으로 계산하고 두 채점자의 승률을 평균했습니다.",
   quality:
     "100점 만점으로 두 채점자의 점수를 평균했습니다. 아래에서 용도와 채점자를 바꿔 볼 수 있습니다.",

@@ -194,6 +194,9 @@ with sync_playwright() as pw:
         )
     if not preview:
         p.goto(base + "score-guide.html")
+        assert p.locator(".weight-bar span").all_text_contents() == ["Astra 50%", "Fable 50%"]
+        widths = p.locator(".weight-bar span").evaluate_all("(els) => els.map(el => el.offsetWidth)")
+        assert abs(widths[0] - widths[1]) <= 1
         assert p.locator("#worked-model").input_value() == "luna6"
         assert p.locator("#worked-model option").count() == v["models"]
         for m, x in d["metrics"]["tscore"]["scores"].items():

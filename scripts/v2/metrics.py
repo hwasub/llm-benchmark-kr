@@ -3,7 +3,7 @@
 from statistics import mean, pstdev
 from results import inference
 
-WEIGHTS = {"astra": 0.4, "fable": 0.6}
+WEIGHTS = {"astra": 0.5, "fable": 0.5}
 
 
 def compare_metrics(report, reference):

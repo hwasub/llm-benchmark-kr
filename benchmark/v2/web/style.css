@@ -1811,12 +1811,12 @@ th[aria-sort="descending"] .order:after,
   background: #1b5486;
 }
 .spread div:last-child i,
-.weight-bar span:first-child {
+.weight-bar span:last-child {
   background: #167269;
 }
 .weight-bar {
   display: grid;
-  grid-template-columns: 3fr 2fr;
+  grid-template-columns: 1fr 1fr;
   margin: 18px 0;
   border-radius: 10px;
   overflow: hidden;

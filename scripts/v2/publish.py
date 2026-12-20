@@ -24,7 +24,8 @@ def dump(dest, data):
 
 def paper(title, body, links="", prefix=""):
     return page(title, body, "2026년 12월", prefix, links).replace(
-        "style.css?v=20261220-25c", "style.css?v=dec-astra63"
+        "style.css?v=20261220-25c",
+        "style.css?v=dec-equal" if title == "T점수와 채점 비중" else "style.css?v=dec-astra63",
     )
 
 
@@ -398,7 +399,7 @@ def write_reports(d, dest):
     ]
     if paired:
         lines += [
-            "T점수는 채점자별 표준화 후 GPT-6.3 Astra 40%, Fable 60%를 적용했습니다. 상대 승률은 같은 문항에서 두 채점자의 승률을 평균합니다. 동점은 절반씩 반영합니다. 두 지표 모두 12월의 25개 모델을 기준으로 합니다.",
+            "T점수는 GPT-6.3 Astra와 Claude Fable 5.1의 모델별 평균을 각각 표준화해 50%씩 반영한 뒤 다시 표준화했습니다. 상대 승률은 같은 문항에서 두 채점자의 승률을 평균합니다. 동점은 절반씩 반영합니다. 두 지표 모두 12월의 25개 모델을 기준으로 합니다.",
             "",
         ]
         lines += table(
@@ -604,11 +605,9 @@ def write_score_guide(d, dest):
     body = (V / "score-guide.html").read_text()
     labels = ["한국어 자연스러움", "정확성과 충실성", "구성", "문체", "지시 준수"]
     dimensions = []
-    gaps = []
     judges = ("astra", "fable")
     for i, label in enumerate(labels):
         averages = [mean(s["grades"][j]["scores"][i] for s in d["samples"]) for j in judges]
-        gaps.append(averages[0] - averages[1])
         dimensions.append(
             f"<tr><th scope='row'>{label}</th><td>{averages[0]:.3f}</td><td>{averages[1]:.3f}</td></tr>"
         )
@@ -629,8 +628,8 @@ def write_score_guide(d, dest):
         examples.append(f"""<div data-example="{esc(m)}"{" hidden" if m != "luna6" else ""}><dl>
         <div><dt>Astra 표준점수</dt><dd>({x["astra"]:.4f} − {scale["astra"]["mean"]:.4f}) ÷ {scale["astra"]["sd"]:.4f} ≈ {z["astra"]:.3f}</dd></div>
         <div><dt>Fable 표준점수</dt><dd>({x["fable"]:.4f} − {scale["fable"]["mean"]:.4f}) ÷ {scale["fable"]["sd"]:.4f} ≈ {z["fable"]:.3f}</dd></div>
-        <div><dt>가중 평균</dt><dd>0.6 × ({z["fable"]:.3f}) + 0.4 × ({z["astra"]:.3f}) ≈ {weighted:.3f}</dd></div>
-        <div><dt>합산 후 표준화</dt><dd>({weighted:.3f} − {final["mean"]:.0f}) ÷ {final["sd"]:.4f} ≈ {last_z:.4f}</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>(({z["astra"]:.3f}) + ({z["fable"]:.3f})) ÷ 2 ≈ {weighted:.3f}</dd></div>
+        <div><dt>평균의 표준화</dt><dd>({weighted:.3f} − {final["mean"]:.0f}) ÷ {final["sd"]:.4f} ≈ {last_z:.4f}</dd></div>
         <div><dt>T점수</dt><dd>50 + 10 × ({last_z:.4f}) ≈ {t[m]:.2f}</dd></div>
         </dl></div>""")
     width = max(s["sd"] for s in scale.values())
@@ -638,8 +637,6 @@ def write_score_guide(d, dest):
         for key in ("mean", "sd"):
             body = body.replace(f"__{judge}_{key}__", number(scale[judge][key]))
         body = body.replace(f"__{judge}_width__", number(100 * scale[judge]["sd"] / width))
-    for i in (1, 2, 3):
-        body = body.replace(f"__gap{i}__", number(abs(gaps[i])))
     body = (
         body.replace("__DIMENSIONS__", "".join(dimensions))
         .replace("__OPTIONS__", "".join(options))

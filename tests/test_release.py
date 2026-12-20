@@ -200,7 +200,8 @@ class Release(unittest.TestCase):
             return {m: (x - mu) / sd for m, x in values.items()}
 
         a, f = (standard(d["scores"]["overall"][j]) for j in ("astra", "fable"))
-        expected = standard({m: 0.4 * a[m] + 0.6 * f[m] for m in models})
+        self.assertEqual(metrics["calibration"]["weights"], {"astra": 0.5, "fable": 0.5})
+        expected = standard({m: (a[m] + f[m]) / 2 for m in models})
         for m in models:
             self.assertAlmostEqual(metrics["tscore"]["scores"][m], 50 + 10 * expected[m])
         # Count all lower and tied scores in the 48 other answers, excluding both own repeats.
