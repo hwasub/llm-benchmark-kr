@@ -100,5 +100,68 @@
     "provider": "gemini",
     "request_id": "gemini-helium",
     "response_id": "gemini-helium"
+  },
+  "solar4": {
+    "name": "Solar Pro 4",
+    "provider": "openrouter",
+    "request_id": "upstage/solar-pro4",
+    "response_id": "upstage/solar-pro4",
+    "max_tokens": 65536,
+    "extended_max_tokens": 131072
+  },
+  "motif3": {
+    "name": "Motif 3",
+    "provider": "openrouter",
+    "request_id": "motif-technologies/motif-3",
+    "response_id": "motif-technologies/motif-3",
+    "max_tokens": 65536,
+    "extended_max_tokens": 131072
+  },
+  "midm3": {
+    "name": "KT Mi:dm K 3.0 Pro",
+    "provider": "openrouter",
+    "request_id": "kt/midm-k-3.0-pro",
+    "response_id": "kt/midm-k-3.0-pro",
+    "max_tokens": 65536,
+    "extended_max_tokens": 131072
+  },
+  "gemma4": {
+    "name": "Gemma 4 31B IT",
+    "provider": "openrouter",
+    "request_id": "google/gemma-4-31b-it",
+    "response_id": "google/gemma-4-31b-it",
+    "max_tokens": 16384
+  },
+  "nano5": {
+    "name": "Mistral 5 Nano",
+    "provider": "openrouter",
+    "request_id": "mistralai/mistral-5-nano",
+    "response_id": "mistralai/mistral-5-nano",
+    "max_tokens": 65536,
+    "extended_max_tokens": 131072
+  },
+  "flash5": {
+    "name": "Mistral 5 Flash",
+    "provider": "openrouter",
+    "request_id": "mistralai/mistral-5-flash",
+    "response_id": "mistralai/mistral-5-flash",
+    "max_tokens": 65536,
+    "extended_max_tokens": 131072
+  },
+  "minimax4": {
+    "name": "MiniMax M4",
+    "provider": "openrouter",
+    "request_id": "minimax/minimax-m4",
+    "response_id": "minimax/minimax-m4",
+    "max_tokens": 65536,
+    "extended_max_tokens": 131072
+  },
+  "solarmini45": {
+    "name": "Solar Mini 4.5",
+    "provider": "openrouter",
+    "request_id": "upstage/solar-mini-4-5",
+    "response_id": "upstage/solar-mini-4-5",
+    "max_tokens": 65536,
+    "extended_max_tokens": 131072
   }
 }

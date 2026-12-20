@@ -22,13 +22,13 @@ with sync_playwright() as pw:
     page.evaluate("document.fonts.ready")
     if opts.capture:
         page.screenshot(path=opts.capture)
-    assert page.locator("#chart .name").count() == 17
+    assert page.locator("#chart .name").count() == 25
     assert (
         page.locator('#chart [data-model="ds1214"] img').get_attribute("src")
         == "icons/deepseek-color.svg"
     )
     assert page.locator("#chart img").evaluate_all("(all)=>all.every(x=>x.naturalWidth>0)")
-    assert page.locator("#matrix tbody td").count() == 204
+    assert page.locator("#matrix tbody td").count() == 300
     data = page.evaluate("data")
     scores = data["scores"]["overall"]["combined"]
     costs = data["cost"]["models"]
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     assert {b.get_attribute("data-cost") for b in page.locator("#scatter .optimal").all()} == set(
         leaders
     )
-    assert page.locator("#scatter .dot").count() == 17
+    assert page.locator("#scatter .dot").count() == 25
     assert page.locator("#scatter .dot").evaluate_all(
         "(dots)=>dots.every(d=>parseFloat(d.style.left)>=0 && parseFloat(d.style.left)<=100)"
     )
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
     assert page.locator("#style-table tbody tr").count() == 12
     page.locator("#style-table thead button").nth(5).click()
     page.select_option("#style-view", "models")
-    assert page.locator("#style-table tbody tr").count() == 17
+    assert page.locator("#style-table tbody tr").count() == 25
     page.select_option("#style-model", "haiku55")
     page.locator("#evidence button").first.click()
     assert page.locator("#first").input_value() == "haiku55"
@@ -109,10 +109,10 @@ with sync_playwright() as pw:
         if path == "style-guide.html":
             assert page.locator(".rule").count() == 33
         if "report" in path:
-            assert page.locator(".result-unit").count() == (288 if path.startswith("2026-09") else 1224)
+            assert page.locator(".result-unit").count() == (288 if path.startswith("2026-09") else 1800)
             if path == "report.html":
-                assert page.locator(".answer-text").count() == 1428
-                assert page.locator(".judge-rationale").count() == 2448
+                assert page.locator(".answer-text").count() == 2100
+                assert page.locator(".judge-rationale").count() == 3600
         assert page.locator("thead th:not(:has(.order))").count() == 0
         assert page.evaluate(
             "Array.from(document.links).filter(a=>a.getAttribute('href').startsWith('#')).every(a=>document.getElementById(a.hash.slice(1)))"
@@ -121,6 +121,6 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), path
     assert not errors, errors
     print(
-        f"Passed. Two editions, 1224 answers, 33 style rules, sorting, {len(leaders)} Pareto points, mobile layout."
+        f"Passed. Two editions, 1800 answers, 33 style rules, sorting, {len(leaders)} Pareto points, mobile layout."
     )
     browser.close()

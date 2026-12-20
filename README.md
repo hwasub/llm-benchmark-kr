@@ -4,7 +4,7 @@
 
 [![한국어 LLM 비교평가, 2026년 12월](docs/preview.png)](https://hwasub.github.io/llm-benchmark-kr/)
 
-같은 자료를 바탕으로 한국어로 글을 쓰고, 번역하고, 대화하는 능력을 비교했습니다. 2026년 12월에는 17개 모델에 같은 36개 문항을 두 번씩 제시했습니다. 1,224개 답안을 GPT-6 Astra와 Claude Fable 5.1이 모델명을 가린 채 독립적으로 채점했습니다.
+같은 자료를 바탕으로 한국어로 글을 쓰고, 번역하고, 대화하는 능력을 비교했습니다. 2026년 12월에는 25개 모델에 같은 36개 문항을 두 번씩 제시했습니다. 1,800개 답안을 GPT-6 Astra와 Claude Fable 5.1이 모델명을 가린 채 독립적으로 채점했습니다.
 
 ## 12월 결과
 
@@ -21,18 +21,26 @@
 |Kimi K3.1 Pro|97.03|$2.0932|69건|5건|
 |GPT-6.1 Terra|96.96|$0.1084|69건|5건|
 |Gemini 4 Carbon|96.73|$5.8771|65건|15건|
+|Mistral 5 Flash|96.09|$0.0536|64건|3건|
 |GLM-5.4|95.92|$2.3423|66건|11건|
 |GPT-6 Luna|95.18|$0.0141|64건|6건|
 |Claude Haiku 5.5|95.06|$0.0588|63건|12건|
+|MiniMax M4|94.72|$0.7858|60건|10건|
 |DeepSeek V4.1 Flash 1214|94.10|$0.1267|60건|7건|
+|Gemma 4 31B IT|93.69|$0.0113|59건|15건|
 |Inkling 2 Small|92.26|$0.1597|54건|8건|
+|Mistral 5 Nano|91.11|$0.0347|46건|8건|
+|Solar Mini 4.5|89.60|$0.0019|42건|14건|
+|Solar Pro 4|88.65|$0.0097|39건|10건|
+|Motif 3|82.56|$0.8704|24건|21건|
 |MiniMax M3.1 Flash|81.00|$0.0766|21건|14건|
+|KT Mi:dm K 3.0 Pro|80.16|$0.2381|20건|12건|
 
 종합 점수는 12개 영역에 같은 비중을 둔 100점 만점 평균입니다. 문체 공통 지적은 두 검토자가 같은 구절에 같은 규칙을 적용한 답안 수입니다. 품질 점수에 중복 반영하지 않았습니다. 상세 보고서에서 각 점수의 신뢰구간, 원문과 채점 근거를 확인할 수 있습니다.
 
 **비용과 품질의 균형**을 보려면 [파레토 차트](https://hwasub.github.io/llm-benchmark-kr/#cost)를 보세요. 점선은 비용을 낮추면서 품질을 유지하거나, 비용을 늘리지 않고 품질을 높일 수 있는 다른 모델이 없는 점들을 연결합니다. 1달러당 기준을 충족한 답안 수는 화면에서 기준 점수를 바꿔 비교할 수 있습니다.
 
-총 입력 424,131토큰, 출력 3,408,987토큰을 [공식 API 단가](benchmark/prices_2026-12-19.json)로 환산하면 약 36.19달러입니다. 캐시 적중분도 일반 입력 단가로 계산했으며, 답안 생성과 재시도만 포함했습니다.
+총 입력 581,857토큰, 출력 5,107,239토큰을 [공식 API 단가](benchmark/prices_2026-12-19.json)로 환산하면 약 38.19달러입니다. 캐시 적중분도 일반 입력 단가로 계산했으며, 답안 생성과 재시도만 포함했습니다.
 
 ## 자료와 코드
 
@@ -62,7 +70,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 
 ## 새 답안 생성과 채점
 
-생성과 채점에는 서비스 사용 권한과 사용량이 필요합니다. 생성기는 `BENCH_ANTHROPIC_BASE_URL`, `BENCH_OAI_BASE_URL`, `BENCH_OLLAMA_BASE_URL`에서 각 서비스의 HTTPS API 기본 주소를 읽습니다. 주소는 버전 경로까지 지정합니다. 각 주소에 `messages`, `responses`, `chat/completions`를 각각 붙입니다. Gemini는 `BENCH_GEMINI_BASE_URL`에 `v1beta`까지 지정합니다. 생성기가 모델 ID와 `generateContent` 경로를 붙이고 최대 출력 65,536토큰을 요청합니다. 서비스가 허용하는 모델 ID를 [모델 설정](benchmark/models.json)에서 확인하세요.
+생성과 채점에는 서비스 사용 권한과 사용량이 필요합니다. 생성기는 `BENCH_ANTHROPIC_BASE_URL`, `BENCH_OAI_BASE_URL`, `BENCH_OLLAMA_BASE_URL`에서 각 서비스의 HTTPS API 기본 주소를 읽습니다. 주소는 버전 경로까지 지정합니다. 각 주소에 `messages`, `responses`, `chat/completions`를 각각 붙입니다. Gemini는 `BENCH_GEMINI_BASE_URL`에 `v1beta`까지 지정합니다. 생성기가 모델 ID와 `generateContent` 경로를 붙이고 최대 출력 65,536토큰을 요청합니다. OpenRouter는 `BENCH_OPENROUTER_BASE_URL`에 `api/v1`까지 지정합니다. 서비스가 허용하는 모델 ID를 [모델 설정](benchmark/models.json)에서 확인하세요.
 
 채점은 로컬 Codex와 Claude CLI의 기존 구독 로그인을 사용합니다. 실행 결과는 Git에서 제외한 `runs/`에 문항별로 저장합니다. 다른 조건으로 다시 실행할 때는 새 체크아웃을 사용하세요.
 
@@ -72,19 +80,20 @@ python3 scripts/generate.py --models astra63 sol62 terra61 luna6
 python3 scripts/generate.py --models ds1214 glm54 kimi31 minimax31 inkling2
 python3 scripts/generate.py --models glm54 --extend-truncated
 python3 scripts/generate.py --models carbon neon hydrogen helium
+python3 scripts/generate.py --models solar4 solarmini45 motif3 midm3 gemma4 nano5 flash5 minimax4
 python3 scripts/evaluate.py
 python3 scripts/build.py --source runs/answers.jsonl
 ```
 
-마지막 명령은 새 실험 결과로 `docs/`를 다시 만듭니다. Gemini 네 모델만 다시 평가하려면 다음 명령으로 나머지 13개 모델의 공개 기록을 그대로 포함할 수 있습니다.
+마지막 명령은 새 실험 결과로 `docs/`를 다시 만듭니다. OpenRouter 모델 8개만 다시 평가할 때는 다음과 같이 기존 17개 모델의 공개 기록을 포함할 수 있습니다.
 
 ```bash
-python3 scripts/generate.py --models carbon neon hydrogen helium
-python3 scripts/evaluate.py --models carbon neon hydrogen helium --include-published
+python3 scripts/generate.py --models solar4 solarmini45 motif3 midm3 gemma4 nano5 flash5 minimax4
+python3 scripts/evaluate.py --models solar4 motif3 midm3 gemma4 nano5 flash5 --models minimax4 --models solarmini45 --include-published
 python3 scripts/build.py --source runs/answers.jsonl
 ```
 
-기본 한도를 넘긴 답안만 추가 요청할 때 `--extend-truncated`를 씁니다. 공개용 문항 설명은 평가 후 읽기 쉽게 다듬었으므로 새 채점 결과에는 문구와 배치 차이가 영향을 줄 수 있습니다. 실험 환경의 모델 변경과 표본 규모도 고려해 주세요.
+채점 명령에서 `--models`를 반복하면 각 묶음을 독립적으로 채점합니다. 세 번째 시도까지 출력 한도에 걸린 답안만 추가 요청할 때 `--extend-truncated`를 씁니다. OpenRouter 모델의 추가 요청 한도는 [모델 설정](benchmark/models.json)의 `extended_max_tokens`로 지정하며, 이 값이 없으면 기본 한도를 유지합니다. 공개용 문항 설명은 평가 후 읽기 쉽게 다듬었으므로 새 채점 결과에는 문구와 배치 차이가 영향을 줄 수 있습니다. 실험 환경의 모델 변경과 표본 규모도 고려해 주세요.
 
 ## 사이트 구성
 

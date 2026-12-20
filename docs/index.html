@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="한국어 작문, 번역, 요약 등 12개 영역에서 17개 언어 모델의 점수와 실제 답안을 비교하세요."
+      content="한국어 작문, 번역, 요약 등 12개 영역에서 25개 언어 모델의 점수와 실제 답안을 비교하세요."
     />
     <title>한국어 LLM 비교평가 · 2026년 12월</title>
     <link rel="icon" href="mark.svg" />
@@ -16,9 +16,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261219-17" />
+    <link rel="stylesheet" href="style.css?v=20261220-25" />
     <script src="sort.js" defer></script>
-    <script src="app.js?v=20261219-17" defer></script>
+    <script src="app.js?v=20261220-25" defer></script>
   </head>
   <body id="top">
     <header class="mast">
@@ -47,8 +47,8 @@
           답했을까요?
         </p>
         <div class="facts">
-          <span><b>17</b>개 모델</span><span><b>36</b>개 문항</span
-          ><span><b>1,224</b>개 답안</span>
+          <span><b>25</b>개 모델</span><span><b>36</b>개 문항</span
+          ><span><b>1,800</b>개 답안</span>
         </div>
       </div>
     </div>
@@ -187,14 +187,16 @@
           <summary>입력·출력 단가와 계산 근거</summary>
           <div id="rates"></div>
           <p>
-            2026년 12월 19일 기준
+            2026년 12월 19~20일 기준
             <a href="https://platform.claude.com/docs/en/about-claude/pricing"
               >Anthropic</a
             >,
             <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a>,
             <a href="https://aistudio.google.com/docs/pricing">Google</a>,
-            <a href="https://ollama.com/pricing">Ollama Cloud</a>의 미국 달러
-            가격입니다. 출력 토큰에는 추론 토큰이 포함됩니다.
+            <a href="https://ollama.com/pricing">Ollama Cloud</a>,
+            <a href="https://openrouter.ai/api/v1/models">OpenRouter</a>의 미국
+            달러 가격입니다. OpenRouter는 평가 시작 시 모델 목록에 표시된 단가를
+            적용했습니다. 출력 토큰에는 추론 토큰이 포함됩니다.
           </p>
           <p>
             서버가 사용량을 반환한 시도만 계산한 추정치입니다. 구독 요금, 할인

@@ -154,7 +154,17 @@ def normalized(row):
     return calls
 
 
-def run(models, include_published=False):
+def batches(rows, model_groups):
+    """Keep independently added cohorts separate and anonymize order within each."""
+    offset = 0
+    for models in model_groups:
+        ids = sorted(sid for sid, row in rows.items() if row["model"] in models)
+        for n in range(0, len(ids), 12):
+            yield offset + n, ids[n : n + 12]
+        offset += len(ids)
+
+
+def run(models, include_published=False, model_groups=None):
     mapping_path = RUN / "mapping.json"
     index = read(mapping_path) if mapping_path.exists() else {}
     answers = []
@@ -169,9 +179,7 @@ def run(models, include_published=False):
                 sid = index.setdefault(name, secrets.token_hex(10))
                 rows[sid] = row
         save(mapping_path, index)
-        ids = sorted(rows)
-        for n in range(0, len(ids), 12):
-            group = ids[n : n + 12]
+        for n, group in batches(rows, model_groups or [models]):
             batch = f"{cid}_{n}.json"
             packet = dict(case=case, samples=[anonymize(rows[k], k) for k in group])
             saved = RUN / "blind" / batch
@@ -227,11 +235,21 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Keep validation enabled")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        choices=list(MODELS),
+        action="append",
+        help="Repeat to grade separate groups of models independently",
+    )
     parser.add_argument(
         "--include-published",
         action="store_true",
         help="Keep the published rows for all unselected models",
     )
     args = parser.parse_args()
-    run(list(dict.fromkeys(args.models)), args.include_published)
+    groups = args.models or [list(MODELS)]
+    models = [m for group in groups for m in group]
+    if len(models) != len(set(models)):
+        parser.error("Select each model once")
+    run(models, args.include_published, groups)

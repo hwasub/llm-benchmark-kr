@@ -11,7 +11,8 @@
     "oai": "https://developers.openai.com/api/docs/pricing",
     "ollama": "https://ollama.com/pricing",
     "deepseek": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "gemini": "https://aistudio.google.com/docs/pricing"
+    "gemini": "https://aistudio.google.com/docs/pricing",
+    "openrouter": "https://openrouter.ai/api/v1/models"
   },
   "rates": {
     "sonnet55": [
@@ -81,6 +82,42 @@
     "helium": [
       1.5,
       7.5
+    ],
+    "solar4": [
+      0.15,
+      0.6
+    ],
+    "motif3": [
+      0.3,
+      1.2
+    ],
+    "midm3": [
+      0.2,
+      0.8
+    ],
+    "gemma4": [
+      0.2,
+      0.4
+    ],
+    "nano5": [
+      0.0525,
+      0.15
+    ],
+    "flash5": [
+      0.105,
+      0.3
+    ],
+    "minimax4": [
+      0.8,
+      3.1
+    ],
+    "solarmini45": [
+      0.03,
+      0.12
     ]
+  },
+  "as_of_overrides": {
+    "minimax4": "2026-12-20",
+    "solarmini45": "2026-12-20"
   }
 }

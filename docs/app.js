@@ -20,10 +20,15 @@ const logos = {
   Claude: "claude-color.svg",
   Gemini: "gemini-color.svg",
   GPT: "openai.svg",
+  Solar: "upstage-color.svg",
+  Gemma: "gemma-color.svg",
+  Mistral: "mistral-color.svg",
+  KT: "kt.svg",
+  Motif: "motif.svg",
+  MiniMax: "minimax-color.svg",
   ds1214: "deepseek-color.svg",
   glm54: "zai.svg",
   kimi31: "kimi-color.svg",
-  minimax31: "minimax-color.svg",
   inkling2: "thinking-machines.png",
 };
 function icon(m) {
@@ -175,26 +180,152 @@ function frontier(points) {
     )
     .sort((a, b) => a.usd - b.usd);
 }
+// Keep point positions exact. Only the captions move when the plot narrows.
+function arrangeCaptions(plot) {
+  const area = plot.getBoundingClientRect();
+  const points = Array.from(plot.querySelectorAll(".dot"), (button) => {
+    const box = button.getBoundingClientRect();
+    const label = button.querySelector("span");
+    return {
+      button,
+      label,
+      width: label.offsetWidth,
+      height: label.offsetHeight,
+      x: box.left + box.width / 2 - area.left,
+      y: box.top + box.height / 2 - area.top,
+      optimal: button.classList.contains("optimal"),
+    };
+  });
+  if (matchMedia("(max-width: 820px)").matches) {
+    for (const p of points) {
+      p.label.style.cssText = "";
+      p.button.style.removeProperty("--arm");
+    }
+    return;
+  }
+  const occupied = points.map((p) => ({
+    x: p.x,
+    y: p.y,
+    width: 20,
+    height: 20,
+  }));
+  // Reserve the dashed curve so that captions do not hide a segment.
+  const edge = points.filter((p) => p.optimal).sort((a, b) => a.x - b.x);
+  for (let i = 1; i < edge.length; i++) {
+    const a = edge[i - 1],
+      b = edge[i];
+    const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 5);
+    for (let j = 1; j < steps; j++)
+      occupied.push({
+        x: a.x + ((b.x - a.x) * j) / steps,
+        y: a.y + ((b.y - a.y) * j) / steps,
+        width: 4,
+        height: 4,
+      });
+  }
+  const overlaps = (a, b) =>
+    Math.abs(a.x - b.x) * 2 < a.width + b.width + 3 &&
+    Math.abs(a.y - b.y) * 2 < a.height + b.height + 2;
+  // Place the frontier first, then work outwards from the highest scores.
+  points.sort((a, b) => Number(b.optimal) - Number(a.optimal) || a.y - b.y);
+  for (const p of points) {
+    const half = p.width / 2;
+    let best;
+    for (let gap = 0; gap <= 140 && !best; gap += 10) {
+      const h = 22 + gap,
+        w = half + 12 + gap;
+      for (const [dx, dy] of [
+        [0, -h],
+        [0, h],
+        [-w, 0],
+        [w, 0],
+        [-w, h - 5],
+        [w, h - 5],
+        [-w, 5 - h],
+        [w, 5 - h],
+        [-half, -h],
+        [half, -h],
+        [-half, h],
+        [half, h],
+      ]) {
+        const x = Math.min(area.width - half + 8, Math.max(half - 8, p.x + dx)),
+          y = p.y + dy;
+        const candidate = { x, y, width: p.width, height: p.height };
+        if (
+          y < -18 ||
+          y > area.height - 6 ||
+          occupied.some((o) => overlaps(candidate, o))
+        )
+          continue;
+        // A line through a neighbouring dot would attach the caption to the wrong model.
+        const vx = x - p.x,
+          vy = y - p.y;
+        const length = Math.hypot(vx, vy);
+        if (
+          points.some((q) => {
+            if (q === p) return false;
+            const ax = q.x - p.x,
+              ay = q.y - p.y;
+            const along = (ax * vx + ay * vy) / length;
+            return (
+              along > 0 &&
+              along < length &&
+              Math.abs(ax * vy - ay * vx) < 9 * length
+            );
+          })
+        )
+          continue;
+        best = candidate;
+        break;
+      }
+    }
+    if (!best) continue;
+    occupied.push(best);
+    const dx = best.x - p.x,
+      dy = best.y - p.y;
+    p.label.style.left = "calc(50% + " + dx + "px)";
+    p.label.style.top = "calc(50% + " + dy + "px)";
+    const distance = Math.hypot(dx, dy);
+    const inset = Math.min(
+      (half * distance) / Math.abs(dx),
+      ((p.height / 2) * distance) / Math.abs(dy),
+    );
+    p.button.style.setProperty(
+      "--arm",
+      distance - inset > 15 ? distance - 8 + "px" : "0px",
+    );
+    p.button.style.setProperty("--angle", Math.atan2(dy, dx) + "rad");
+  }
+}
+
 function costMap() {
   const el = byId("scatter");
   const labels = {
-    fable52: ["Fable", "above"],
-    astra63: ["Astra", "above"],
-    sol62: ["Sol", "above"],
-    terra61: ["Terra", "above"],
-    luna6: ["Luna", "above"],
-    opus55: ["Opus", "above"],
-    sonnet55: ["Sonnet", "below-left"],
-    haiku55: ["Haiku", "left"],
-    kimi31: ["Kimi", "below-left"],
-    glm54: ["GLM", "below"],
-    inkling2: ["Inkling", "below-right"],
-    minimax31: ["MiniMax", "right"],
-    ds1214: ["DeepSeek", "left"],
-    carbon: ["Carbon", "below"],
-    neon: ["Neon", "above"],
-    hydrogen: ["Hydrogen", "below"],
-    helium: ["Helium", "above"],
+    fable52: "Fable",
+    astra63: "Astra",
+    sol62: "Sol",
+    terra61: "Terra",
+    luna6: "Luna",
+    opus55: "Opus",
+    sonnet55: "Sonnet",
+    haiku55: "Haiku",
+    kimi31: "Kimi",
+    glm54: "GLM",
+    inkling2: "Inkling",
+    minimax31: "MiniMax Flash",
+    ds1214: "DeepSeek",
+    carbon: "Carbon",
+    neon: "Neon",
+    hydrogen: "Hydrogen",
+    helium: "Helium",
+    solar4: "Solar Pro",
+    solarmini45: "Solar Mini",
+    motif3: "Motif",
+    midm3: "Mi:dm",
+    gemma4: "Gemma",
+    nano5: "Mistral Nano",
+    flash5: "Mistral Flash",
+    minimax4: "MiniMax M4",
   };
   const points = data.models.map((m) => ({
     m,
@@ -234,13 +365,13 @@ function costMap() {
     `<svg class="frontier" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline vector-effect="non-scaling-stroke" points="${path}"/></svg>` +
     points
       .map((p) => {
-        const [name, position] = labels[p.m];
+        const name = labels[p.m];
         const optimal = edge.includes(p);
-        return `<button class="dot ${position} ${optimal ? "optimal" : ""}" data-cost="${p.m}" aria-label="${esc(data.names[p.m])}" title="${esc(data.names[p.m])} · ${money(p.usd)} · ${p.score.toFixed(2)}점${optimal ? " · 파레토 최적" : ""}" style="bottom:${100 - y(p)}%;left:${x(p)}%"><span>${name}</span></button>`;
+        return `<button class="dot ${optimal ? "optimal" : ""}" data-cost="${p.m}" aria-label="${esc(data.names[p.m])}" title="${esc(data.names[p.m])} · ${money(p.usd)} · ${p.score.toFixed(2)}점${optimal ? " · 파레토 최적" : ""}" style="bottom:${100 - y(p)}%;left:${x(p)}%"><span>${name}</span></button>`;
       })
       .join("");
   byId("leaders").innerHTML = edge
-    .map((p) => `<button data-cost="${p.m}">${labels[p.m][0]}</button>`)
+    .map((p) => `<button data-cost="${p.m}">${labels[p.m]}</button>`)
     .join("");
   const picker = byId("cost-model");
   picker.innerHTML = byId("first").innerHTML;
@@ -262,6 +393,9 @@ function costMap() {
       if (m) select(m);
     };
   select(edge[0].m);
+  const layout = () => arrangeCaptions(el);
+  new ResizeObserver(layout).observe(el);
+  document.fonts.ready.then(layout);
 }
 function costs() {
   const { total, models, pricing } = data.cost;

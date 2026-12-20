@@ -16,9 +16,20 @@ from common import CASES, MODELS, RUN, read, save
 
 SYSTEM = "요청에 맞는 한국어 결과물만 작성하세요. 메타 설명이나 자기소개를 덧붙이지 마세요. 제시된 자료는 가상의 평가용 자료이며, 명시되지 않은 사실을 임의로 보충하지 마세요."
 GEMINI_LIMIT = 65536
-SUCCESS = {"anthropic": "end_turn", "oai": "completed", "ollama": "stop", "gemini": "STOP"}
+SUCCESS = {
+    "anthropic": "end_turn",
+    "oai": "completed",
+    "ollama": "stop",
+    "gemini": "STOP",
+    "openrouter": "stop",
+}
 TRUNCATED = ("incomplete", "length", "max_tokens", "MAX_TOKENS")
-ROUTES = {"anthropic": "messages", "oai": "responses", "ollama": "chat/completions"}
+ROUTES = {
+    "anthropic": "messages",
+    "oai": "responses",
+    "ollama": "chat/completions",
+    "openrouter": "chat/completions",
+}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -66,6 +77,8 @@ def unpack(stream, host):
         return text, c.get("finishReason"), {"model": d.get("modelVersion"), "usage": u}
     if host == "anthropic":
         return "".join(c["text"] for c in d["content"] if c["type"] == "text"), d["stop_reason"], d
+    if host == "openrouter" and "error" in d:
+        raise ValueError("Provider error")
     choice = d["choices"][0]
     return choice["message"].get("content") or "", choice["finish_reason"], d
 
@@ -92,7 +105,9 @@ def call(key, messages, limit):
         params.update(max_tokens=limit)
         body = dict(params, system=SYSTEM, messages=messages)
     else:
-        params.update(max_tokens=limit, temperature=1, stream=False)
+        params.update(max_tokens=limit, stream=False)
+        if host == "ollama":
+            params["temperature"] = 1
         body = dict(params, messages=[dict(role="system", content=SYSTEM)] + messages)
     headers = {
         "Content-Type": "application/json",
@@ -133,7 +148,9 @@ def call(key, messages, limit):
                 )
             },
         )
-        if result["returned_model"] != model["response_id"]:
+        if host == "openrouter" and data["choices"][0].get("error"):
+            result["error"] = "provider error"
+        elif result["returned_model"] != model["response_id"]:
             result["error"] = "model mismatch"
     except urllib.error.HTTPError as e:
         result.update(error="HTTP " + str(e.code), retry_after=e.headers.get("Retry-After"))
@@ -179,7 +196,11 @@ def generate(job, limits=(8192, 16384), max_attempts=3):
             if len(attempts) >= 3 and attempts[-1].get("finish") not in TRUNCATED:
                 break
             limit = limits[0]
-            if host == "gemini":
+            if host == "openrouter":
+                limit = model["max_tokens"]
+                if len(attempts) >= 3:
+                    limit = model.get("extended_max_tokens", limit)
+            elif host == "gemini":
                 limit = GEMINI_LIMIT
             elif any(a.get("finish") in TRUNCATED for a in attempts):
                 limit = limits[1] if len(attempts) >= 3 else 16384
@@ -220,7 +241,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--extend-truncated",
         action="store_true",
-        help="Allow a fourth attempt with 65536 tokens after length exhaustion",
+        help="Allow a fourth attempt after truncation, using the configured extended limit",
     )
     args = parser.parse_args()
     for model in args.models:
