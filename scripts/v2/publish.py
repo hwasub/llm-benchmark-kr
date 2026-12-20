@@ -5,6 +5,7 @@ from pathlib import Path
 from collections import defaultdict
 from protocol import *
 from results import report
+from metrics import compare_metrics
 from selection import validate
 from common import ROOT, DOCS
 from render_report import page, markdown, esc
@@ -21,7 +22,7 @@ def dump(dest, data):
 
 def paper(title, body, links="", prefix=""):
     return page(title, body, "2026년 12월", prefix, links).replace(
-        "style.css?v=20261220-25c", "style.css?v=dec-2026-final"
+        "style.css?v=20261220-25c", "style.css?v=dec-metrics-1"
     )
 
 
@@ -35,7 +36,7 @@ def tables(d):
     paired = len(d["judges"]) == 2
     headings = [
         "모델",
-        "종합",
+        "원점수" if paired else "종합",
         "95% 하한",
         "95% 상한",
         "Astra",
@@ -95,6 +96,12 @@ def tables(d):
                 *[round(v[m], 4) for v in d["category_scores"]["combined"].values()],
             ]
         )
+    if paired:
+        for key, label in (("tscore", "T점수"), ("win", "상대 승률 (%)")):
+            metric = d["metrics"][key]
+            headings.extend([label, label + " 95% 하한", label + " 95% 상한"])
+            for m, row in zip(models, data, strict=True):
+                row.extend(round(x, 4) for x in [metric["scores"][m], *metric["ci"][m]])
     return headings, data
 
 
@@ -108,7 +115,7 @@ def verification_text(d):
     lines = [
         "## Neon으로 다시 확인한 답안",
         "",
-        "공식 점수는 Astra와 Fable의 최초 점수를 같은 비중으로 평균했습니다. Neon은 모델명과 기존 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
+        "원점수는 Astra와 Fable의 최초 점수를 같은 비중으로 평균했습니다. Neon은 모델명과 기존 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
         "",
         "기존 검증은 먼저 채점된 2,110건입니다. 나머지 3,890건에서 90점 통과 여부나 중대 오류 판단이 서로 다른 답안을 모두 골랐습니다. 두 판단이 모두 일치한 답안은 같은 79개 문항에서 무작위로 3건씩 뽑았습니다. 표본마다 선정 방식이 달라 단순 합산한 비율을 전체에 적용할 수 없습니다.",
         "",
@@ -336,6 +343,26 @@ def write_reports(d, dest):
         + (" · 두 채점자의 최초 점수 평균" if paired else f" · {v['reviewed']:,}개 재검토"),
         "",
     ]
+    if paired:
+        lines += [
+            "T점수는 채점자별 표준화 후 Astra 40%, Fable 60%를 적용했습니다. 상대 승률은 같은 문항에서 두 채점자의 승률을 평균합니다. 동점은 절반씩 반영합니다. 두 지표 모두 12월의 25개 모델을 기준으로 합니다.",
+            "",
+        ]
+        lines += table(
+            ["모델", "T점수", "95% 구간", "상대 승률", "95% 구간", "원점수"],
+            [
+                [
+                    r[0],
+                    number(r[-6]),
+                    f"{r[-5]:.2f}–{r[-4]:.2f}",
+                    f"{r[-3]:.2f}%",
+                    f"{r[-2]:.2f}–{r[-1]:.2f}%",
+                    number(r[1]),
+                ]
+                for r in sorted(rows, key=lambda x: -x[-6])
+            ],
+        )
+        lines += ["## 원점수와 채점자별 결과", ""]
     lines += table(h[:10], [[r[0], *[number(x) for x in r[1:10]]] for r in rows])
     lines += [
         "## 비용과 기준 충족 답안",
@@ -351,7 +378,7 @@ def write_reports(d, dest):
         ],
     )
     lines += ["## 영역별 점수", ""] + table(
-        ["모델", *CATEGORIES.values()], [[r[0], *[number(x) for x in r[-12:]]] for r in rows]
+        ["모델", *CATEGORIES.values()], [[r[0], *[number(x) for x in r[23:35]]] for r in rows]
     )
     lines += ["## 반복과 순위 변동", ""] + table(
         [
@@ -396,7 +423,7 @@ def write_reports(d, dest):
     )
     lines += stats
     lines += [
-        "## 모델 간 점수 차이",
+        "## 모델 간 원점수 차이" if paired else "## 모델 간 점수 차이",
         "",
         "쌍별 95% 구간과 Holm 보정 p값을 표시합니다. 보정은 전체 모델 쌍에 적용했습니다.",
         "",
@@ -565,6 +592,7 @@ def build(source, dest):
     rows = [json.loads(s) for s in source.read_text().splitlines()]
     assert len(cases) == 120 and len(rows) == 6000
     result = report(cases, rows, paired=True)
+    result["metrics"] = compare_metrics(result, read(V / "reference-models.json"))
     result["validation"] = validate({c["id"]: c for c in cases}, rows, result["samples"])
     result["verification"].update(
         edition="2026-12",

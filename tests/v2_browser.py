@@ -41,6 +41,7 @@ with sync_playwright() as pw:
         p.set_viewport_size({"width": w, "height": 960})
         p.wait_for_timeout(90)
         if w in [390, 1440] and "--capture" in sys.argv:
+            p.locator("#rank").screenshot(path=f"runs/v2/snapshots/rank-{w}.png")
             p.locator(".cost-map").screenshot(path=f"runs/v2/snapshots/v2-{w}.png")
             p.locator("#audit").screenshot(path=f"runs/v2/snapshots/v2-audit-{w}.png")
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
@@ -49,6 +50,31 @@ with sync_playwright() as pw:
                 """els=>els.flatMap((e,i)=>els.slice(i+1).filter(o=>{const a=e.getBoundingClientRect(),b=o.getBoundingClientRect();return Math.min(a.right,b.right)-Math.max(a.left,b.left)>4 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3}).map(o=>[e.textContent,o.textContent]))"""
             )
             assert not conflicts, (w, conflicts)
+    if not preview:
+        assert p.locator("#difference tbody tr").count() == 3
+        p.select_option("#second", p.locator("#first").input_value())
+        assert p.locator("#difference tbody tr").count() == 0
+        p.select_option("#second", "luna6")
+        assert p.locator("#difference tbody tr").count() == 3
+        assert p.locator("#vertical").input_value() == "tscore"
+        for key in ("tscore", "win", "quality"):
+            p.click(f'#metrics [data-metric="{key}"]')
+            assert p.locator("#vertical").input_value() == key
+            assert p.locator("#cost-model").input_value() == "luna6"
+            scores = (
+                d["scores"]["overall"]["combined"] if key == "quality" else d["metrics"][key]["scores"]
+            )
+            order = sorted(d["models"], key=scores.get, reverse=True)
+            assert p.locator("#chart .name").evaluate_all("a=>a.map(b=>b.dataset.model)") == order
+            assert p.locator("#chart .measure").count() == 75
+            assert p.locator("#chart .track b").count() == 25
+            assert "undefined" not in p.locator("#rank").inner_text()
+            p.click(f'#chart [data-order="{key}"]')
+            assert p.locator("#chart .name").first.get_attribute("data-model") == order[-1]
+            p.click(f'#chart [data-order="{key}"]')
+        p.click('#chart [data-order="win"]')
+        assert p.locator("#vertical").input_value() == "win"
+        p.click('#metrics [data-metric="quality"]')
     for k in [*d["judges"], "outside", "combined", "custom"] + (["median", "custom"] if preview else []):
         p.select_option("#judge", k)
         assert p.locator("#area-judge").input_value() == k
@@ -64,7 +90,7 @@ with sync_playwright() as pw:
     p.select_option("#judge", "combined")
     other = next(m for m in d["models"] if m != "luna6")
     p.select_option("#cost-model", other)
-    for k in ["success", "style", *d["categories"], "quality"]:
+    for k in ["success", "style", *d["categories"], "quality"] + ([] if preview else ["win", "tscore"]):
         p.select_option("#vertical", k)
         assert p.locator("#cost-model").input_value() == other
         assert p.locator("#scatter polyline").evaluate(
@@ -74,6 +100,8 @@ with sync_playwright() as pw:
             score = {m: 100 - x["shared_rate"] for m, x in d["style"]["models"].items()}
         elif k == "success":
             score = {m: x["success"] for m, x in d["reliability"].items()}
+        elif k in ("tscore", "win"):
+            score = d["metrics"][k]["scores"]
         elif k == "quality":
             score = d["scores"]["overall"]["combined"]
         else:

@@ -7,7 +7,7 @@ import sys
 import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, pstdev
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/v2"))
@@ -128,6 +128,48 @@ class Release(unittest.TestCase):
             )
         for group, n in flags.items():
             self.assertEqual(n, self.data["validation"]["groups"][group]["pass_flip"])
+
+    def test_metrics(self):
+        d = self.data
+        metrics = d["metrics"]
+        models = metrics["reference"]
+        self.assertEqual(set(models), set(d["models"]))
+        self.assertEqual(len(models), 25)
+
+        def standard(values):
+            mu = mean(values.values())
+            sd = pstdev(values.values())
+            return {m: (x - mu) / sd for m, x in values.items()}
+
+        a, f = (standard(d["scores"]["overall"][j]) for j in ("astra", "fable"))
+        expected = standard({m: 0.4 * a[m] + 0.6 * f[m] for m in models})
+        for m in models:
+            self.assertAlmostEqual(metrics["tscore"]["scores"][m], 50 + 10 * expected[m])
+        # Count all lower and tied scores in the 48 other answers, excluding both own repeats.
+        cases = defaultdict(list)
+        for sample in d["samples"]:
+            cases[sample["case_id"]].append(sample)
+        wins = Counter()
+        for answers in cases.values():
+            for judge in ("astra", "fable"):
+                for sample in answers:
+                    m = sample["model"]
+                    score = sample["grades"][judge]["total"]
+                    others = [s["grades"][judge]["total"] for s in answers if s["model"] != m]
+                    wins[m] += sum(n < score for n in others) + 0.5 * others.count(score)
+        for m in models:
+            self.assertAlmostEqual(metrics["win"]["scores"][m], 100 * wins[m] / (120 * 2 * 2 * 48))
+        with (self.folder / "results.csv").open(encoding="utf-8-sig") as fp:
+            rows = {r["모델"]: r for r in csv.DictReader(fp)}
+        for key, heading in (("tscore", "T점수"), ("win", "상대 승률 (%)")):
+            metric = metrics[key]
+            self.assertEqual(len(metric["pairwise_ci"]), 300)
+            self.assertEqual(set(metric["pairwise_ci"]), set(metric["adjusted_p"]))
+            self.assertAlmostEqual(mean(metric["scores"].values()), 50)
+            for m, val in metric["scores"].items():
+                self.assertEqual(float(rows[d["names"][m]][heading]), round(val, 4))
+                low, high = metric["ci"][m]
+                self.assertTrue(low <= val <= high)
 
     def test_blinded_selection(self):
         chosen, batches = sample(self.cases, self.rows)

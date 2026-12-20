@@ -68,63 +68,127 @@ let data,
   profile = "overall",
   judge = "combined";
 const ordered = (score) => [...data.models].sort((a, b) => score[b] - score[a]);
-let rankOrder = { key: "rank", flip: false };
+const metricNames = { tscore: "T점수", win: "상대 승률", quality: "원점수" };
+const descriptions = {
+  tscore:
+    "25개 모델의 평균은 50, 표준편차는 10입니다. 채점자별 점수를 표준화한 뒤 Astra 40%, Fable 60%를 반영했습니다.",
+  win: "같은 문항에서 다른 24개 모델보다 높은 점수를 받은 비율입니다. 동점은 0.5승으로 계산하고 두 채점자의 승률을 평균했습니다.",
+  quality:
+    "100점 만점으로 두 채점자의 점수를 평균했습니다. 아래에서 용도와 채점자를 바꿔 볼 수 있습니다.",
+};
+let metricKey = "quality",
+  rankOrder = { key: "rank", flip: false };
+function selectMetric(key) {
+  metricKey = key;
+  rankOrder = { key, flip: false };
+  profile = "overall";
+  judge = byId("judge").value = byId("area-judge").value = "combined";
+  byId("mix").hidden = true;
+  byId("raw-tools").hidden = key !== "quality";
+  byId("metric-description").textContent = descriptions[key];
+  byId("metrics")
+    .querySelectorAll("button")
+    .forEach((btn) =>
+      btn.setAttribute("aria-pressed", String(btn.dataset.metric === key)),
+    );
+  byId("vertical").value = key;
+  matrix();
+  ranking();
+  costMap();
+}
 function head(key, title) {
-  const direction = key === "score" ? !rankOrder.flip : rankOrder.flip;
+  const direction =
+    key === "score" || metricNames[key] ? !rankOrder.flip : rankOrder.flip;
   const attr =
     rankOrder.key === key ? (direction ? "descending" : "ascending") : "none";
   return `<button class="order" data-order="${key}" data-direction="${attr}" aria-label="${title} 정렬 · ${attr === "none" ? "기본" : direction ? "내림차순" : "오름차순"}">${title}</button>`;
 }
 function ranking() {
-  const scores = data.scores[profile][judge],
-    order = ordered(scores);
+  const source = data.metrics?.[metricKey] || data;
+  const scores = source === data ? data.scores[profile][judge] : source.scores;
+  const order = ordered(scores);
   const showCI = profile === "overall" && judge === "combined";
-  const min = Math.min(
-    90,
-    Math.floor(
-      Math.min(...order.map((m) => (showCI ? data.ci[m][0] : scores[m]))) / 5,
-    ) * 5,
+  const global = data.metrics && showCI;
+  const pctMode = metricKey === "win";
+  const unit = pctMode ? "%" : "점",
+    diffUnit = pctMode ? "%p" : "점";
+  const lower = Math.min(
+    ...order.map((m) => (showCI ? source.ci[m][0] : scores[m])),
   );
-  const pos = (x) => (100 * (x - min)) / (100 - min);
-  const step = min >= 90 ? 2.5 : min >= 70 ? 5 : min >= 40 ? 10 : 20;
+  const upper = Math.max(
+    ...order.map((m) => (showCI ? source.ci[m][1] : scores[m])),
+  );
+  const normalized = metricKey !== "quality";
+  const min = normalized
+    ? Math.floor(lower / 10) * 10
+    : Math.min(90, Math.floor(lower / 5) * 5);
+  const max = normalized ? Math.ceil(upper / 10) * 10 : 100;
+  const pos = (x) => (100 * (x - min)) / (max - min);
+  const step = normalized
+    ? 10
+    : min >= 90
+      ? 2.5
+      : min >= 70
+        ? 5
+        : min >= 40
+          ? 10
+          : 20;
   const ticks = Array.from(
-    { length: Math.ceil((100 - min) / step) + 1 },
-    (_, i) => Math.max(min, 100 - step * i),
+    { length: Math.ceil((max - min) / step) + 1 },
+    (_, i) => Math.max(min, max - step * i),
   ).reverse();
   const groups = data.profiles[profile].categories;
   const cases = data.cases.filter((c) => groups.includes(c.category));
   const missing = data.failures.filter((f) =>
     cases.some((c) => c.id === f.case_id),
   );
-  let html = `<div class="line caption">${head("rank", "순위")}${head("name", "모델")}<div class="axis track">${ticks.map((t) => "<span>" + t + "</span>").join("")}</div>${head("score", "점수")}<span>완료</span></div>`;
+  const columns = Object.keys(metricNames);
+  const headers = global
+    ? columns.map((k) => head(k, metricNames[k])).join("")
+    : head("score", "점수") + "<span>완료</span>";
+  let html = `<div class="line caption">${head("rank", "순위")}${head("name", "모델")}<div class="axis track">${ticks.map((t) => "<span>" + t + "</span>").join("")}</div>${headers}</div>`;
   const display = [...order];
   if (rankOrder.key === "name")
     display.sort((a, b) => data.names[a].localeCompare(data.names[b], "ko"));
   if (rankOrder.flip) display.reverse();
   for (const m of display) {
-    const [lo, hi] = data.ci[m];
+    const [lo, hi] = source.ci[m];
     const range = showCI
       ? `<b style="left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%"></b>`
       : "";
-    const ciText = showCI ? `95% 구간 ${fixed(lo)}–${fixed(hi)}` : "";
+    const ciText = showCI
+      ? `95% 구간 ${lo.toFixed(2)}–${hi.toFixed(2)}${unit}`
+      : "";
     const units = cases.length * 2;
+    const cells = global
+      ? columns
+          .map((k) => {
+            const x =
+              k === "quality"
+                ? data.scores.overall.combined[m]
+                : data.metrics[k].scores[m];
+            const tag = k === metricKey ? "strong" : "span";
+            return `<${tag} class="measure" data-value="${k}" aria-label="${metricNames[k]} ${x.toFixed(2)}${k === "win" ? "%" : ""}">${x.toFixed(2)}${k === "win" ? "%" : ""}</${tag}>`;
+          })
+          .join("")
+      : `<strong>${fixed(scores[m])}</strong><span class="count">${units - missing.filter((f) => f.model === m).length} / ${units}</span>`;
     html += `<div class="line ${m === order[0] ? "toprow" : ""}">
     <span class="ranknum">${order.findIndex((k) => scores[k] === scores[m]) + 1}</span>
     <button class="name" data-model="${m}" title="답안 비교로 이동">${icon(m)}${esc(data.names[m])}</button>
-    <div class="track" title="${ciText}" role="img" aria-label="${fixed(scores[m])}점 ${ciText}">
-      ${ticks.map((t) => `<i style="left:${pos(t)}%"></i>`).join("")}${range}<em style="left:${pos(scores[m])}%"></em>
-    </div>
-    <strong>${fixed(scores[m])}</strong><span class="count">${units - missing.filter((f) => f.model === m).length} / ${units}</span></div>`;
+    <div class="track" title="${ciText}" role="img" aria-label="${metricNames[metricKey]} ${scores[m].toFixed(2)}${unit} ${ciText}">
+      ${ticks.map((t) => `<i class="${normalized && t === 50 ? "baseline" : ""}" style="left:${pos(t)}%"></i>`).join("")}${range}<em style="left:${pos(scores[m])}%"></em>
+    </div>${cells}</div>`;
   }
+  byId("chart").classList.toggle("comparison", Boolean(global));
   byId("chart").innerHTML = html;
   byId("profile-note").textContent =
-    `${data.profiles[profile].description} · 100점 만점 · 점수축 ${min}~100점${showCI ? " · 가로선은 95% 신뢰구간입니다." : ""}`;
-  const [first, second] = order;
-  const key = first + "-" + second;
-  const limits = data.pairwise_ci[key];
+    `${data.profiles[profile].description} · ${metricNames[metricKey]} ${min}~${max}${unit}${showCI ? " · 가로선은 95% 신뢰구간입니다." : ""}`;
+  const [first, second] = order,
+    key = first + "-" + second,
+    limits = source.pairwise_ci[key];
   byId("conclusion").textContent =
     showCI && limits
-      ? `1위와 2위의 차이는 ${(scores[first] - scores[second]).toFixed(2)}점입니다. 차이의 95% 구간은 ${limits.map((x) => x.toFixed(2)).join(" ~ ")}점입니다.${data.adjusted_p[key] >= 0.05 ? " 여러 모델을 함께 비교하면 두 모델의 우열을 구분하기 어렵습니다." : ""}`
+      ? `1위와 2위의 차이는 ${(scores[first] - scores[second]).toFixed(2)}${diffUnit}입니다. 차이의 95% 구간은 ${limits.map((x) => x.toFixed(2)).join(" ~ ")}${diffUnit}입니다.${source.adjusted_p[key] >= 0.05 ? " 여러 모델을 함께 비교하면 두 모델의 우열을 구분하기 어렵습니다." : ""}`
       : "순위는 반올림 전 점수로 계산했습니다.";
   byId("profiles")
     .querySelectorAll("button")
@@ -334,28 +398,32 @@ let chartObserver;
 function costMap() {
   const key = byId("vertical").value;
   const fmt =
-    key === "style"
-      ? (v) => (100 - v).toFixed(1) + "%"
-      : key === "success"
-        ? (v) => v.toFixed(1) + "%"
-        : (v) => v.toFixed(2) + "점";
+    key === "win"
+      ? (v) => v.toFixed(2) + "%"
+      : key === "style"
+        ? (v) => (100 - v).toFixed(1) + "%"
+        : key === "success"
+          ? (v) => v.toFixed(1) + "%"
+          : (v) => v.toFixed(2) + "점";
   const metric =
-    key === "style"
+    metricNames[key] ||
+    (key === "style"
       ? "공통 지적률"
       : key === "success"
         ? "기준 충족률"
-        : key === "quality"
-          ? "종합"
-          : data.categories[key];
+        : data.categories[key]);
   const value = (m) =>
-    key === "style"
-      ? 100 - data.style.models[m].shared_rate
-      : key === "success"
-        ? data.reliability[m].success
-        : key === "quality"
-          ? data.scores.overall.combined[m]
-          : data.category_scores.combined[key][m];
+    data.metrics?.[key]
+      ? data.metrics[key].scores[m]
+      : key === "style"
+        ? 100 - data.style.models[m].shared_rate
+        : key === "success"
+          ? data.reliability[m].success
+          : key === "quality"
+            ? data.scores.overall.combined[m]
+            : data.category_scores.combined[key][m];
   const el = byId("scatter");
+  el.setAttribute("aria-label", "총 생성 비용과 " + metric + "의 관계");
   const labels = {
     fable52: "Fable",
     astra63: "Astra",
@@ -397,11 +465,22 @@ function costMap() {
   const start = Math.floor(Math.min(...exponents));
   const steps = Math.max(1, Math.ceil(Math.max(...exponents)) - start);
   const x = (p) => ((Math.log10(p.usd) - start) * 100) / steps;
-  const y = (p) => ((100 - p.score) * 100) / (100 - floor);
-  const step = floor >= 75 ? 5 : floor >= 50 ? 10 : 20;
+  const ceiling = data.metrics?.[key]
+    ? Math.ceil((Math.max(...points.map((p) => p.score)) + 2) / 5) * 5
+    : 100;
+  const y = (p) => ((ceiling - p.score) * 100) / (ceiling - floor);
+  const step = data.metrics?.[key]
+    ? ceiling - floor <= 50
+      ? 5
+      : 10
+    : floor >= 75
+      ? 5
+      : floor >= 50
+        ? 10
+        : 20;
   const ticks = Array.from(
-    { length: Math.floor((100 - floor) / step) + 1 },
-    (_, i) => 100 - i * step,
+    { length: Math.floor((ceiling - floor) / step) + 1 },
+    (_, i) => ceiling - i * step,
   );
   const grid =
     ticks
@@ -472,7 +551,7 @@ function costs() {
   byId("cost-table").innerHTML = table(
     [
       "모델",
-      "품질",
+      "원점수",
       "전체 입력",
       "출력",
       "생성 비용",
@@ -690,17 +769,65 @@ async function compare() {
         .join("") +
       gradeHTML(s);
   });
+  if (data.metrics) {
+    const box = byId("difference");
+    if (a === b) {
+      box.textContent =
+        "두 모델의 전체 결과를 비교하려면 서로 다른 모델을 선택하세요.";
+      return;
+    }
+    const rows = Object.entries(metricNames).map(([key, label]) => {
+      const info = data.metrics[key] || data;
+      const scores = key === "quality" ? data.common_case_scores : info.scores;
+      const pair = a + "-" + b,
+        reverse = b + "-" + a;
+      const limits =
+        info.pairwise_ci[pair] ||
+        info.pairwise_ci[reverse].map((x) => -x).reverse();
+      const p = info.adjusted_p[pair] ?? info.adjusted_p[reverse];
+      const pct = key === "win";
+      const fmt = (m) => scores[m].toFixed(2) + (pct ? "%" : "");
+      return [
+        label,
+        fmt(a),
+        fmt(b),
+        (scores[a] - scores[b]).toFixed(2) + (pct ? "%p" : "점"),
+        limits.map((x) => x.toFixed(2)).join(" ~ "),
+        p.toFixed(4),
+      ];
+    });
+    box.innerHTML =
+      '<h3>전체 120문항 비교</h3><div class="scroll" tabindex="0">' +
+      table(
+        [
+          "지표",
+          data.names[a],
+          data.names[b],
+          "차이",
+          "차이의 95% 구간",
+          "보정 p",
+        ],
+        rows,
+      ) +
+      '</div><p class="small">첫 번째 모델에서 두 번째 모델의 값을 뺐습니다. 지표마다 300쌍을 비교해 보정한 p값이 0.05 미만이면 차이가 있다고 봅니다.</p>';
+    return;
+  }
   const ci =
     data.pairwise_ci[a + "-" + b] ||
     data.pairwise_ci[b + "-" + a]?.map((v) => -v).reverse();
   byId("difference").textContent = ci
-    ? `전체 공통 ${data.common_case_count}문항에서 ${data.names[a]} − ${data.names[b]}의 평균 점수 차이는 ${(data.common_case_scores[a] - data.common_case_scores[b]).toFixed(2)}점입니다. 95% 구간은 ${ci.map((x) => x.toFixed(2)).join(" ~ ")}점이며, 300쌍 보정 후 ${(data.adjusted_p[a + "-" + b] ?? data.adjusted_p[b + "-" + a]) < 0.05 ? "차이가 관찰됩니다." : "우열을 구분하기 어렵습니다."}`
+    ? `전체 공통 ${data.common_case_count}문항에서 ${data.names[a]} − ${data.names[b]}의 원점수 차이는 ${(data.common_case_scores[a] - data.common_case_scores[b]).toFixed(2)}점입니다. 95% 구간은 ${ci.map((x) => x.toFixed(2)).join(" ~ ")}점이며, 300쌍 보정 후 ${(data.adjusted_p[a + "-" + b] ?? data.adjusted_p[b + "-" + a]) < 0.05 ? "차이가 관찰됩니다." : "우열을 구분하기 어렵습니다."}`
     : "";
 }
 async function openAnswer(event) {
   const key = event.target.closest("[data-order]")?.dataset.order;
   if (key) {
-    rankOrder = { key, flip: rankOrder.key === key ? !rankOrder.flip : false };
+    if (metricNames[key] && key !== metricKey) selectMetric(key);
+    else
+      rankOrder = {
+        key,
+        flip: rankOrder.key === key ? !rankOrder.flip : false,
+      };
     ranking();
     byId("chart")
       .querySelector('[data-order="' + key + '"]')
@@ -732,7 +859,7 @@ function statistics() {
   byId("reliability").innerHTML = table(
     [
       "모델",
-      "종합",
+      "원점수",
       "95% 구간",
       "자동 통과율",
       "채점자 차이",
@@ -1015,7 +1142,9 @@ async function start() {
   };
   byId("area-judge").innerHTML = byId("judge").innerHTML;
   byId("judge").onchange = byId("area-judge").onchange = (e) => {
-    judge = byId("judge").value = byId("area-judge").value = e.target.value;
+    const next = e.target.value;
+    if (metricKey !== "quality") selectMetric("quality");
+    judge = byId("judge").value = byId("area-judge").value = next;
     byId("mix").hidden = judge !== "custom";
     ranking();
     matrix();
@@ -1046,12 +1175,19 @@ async function start() {
     byId("vertical").add(new Option(v, k)),
   );
   byId("vertical").onchange = costMap;
-  ranking();
-  matrix();
+  if (data.metrics) {
+    byId("metrics").onclick = (e) => {
+      if (e.target.dataset.metric) selectMetric(e.target.dataset.metric);
+    };
+    selectMetric("tscore");
+  } else {
+    ranking();
+    matrix();
+    costMap();
+  }
   statistics();
   styleTable();
   costs();
-  costMap();
   if (data.judges.neon) samples = await load("samples.json");
   const comparison = compare();
   if (!data.judges.neon) styleEvidence = await load("evidence.json");
