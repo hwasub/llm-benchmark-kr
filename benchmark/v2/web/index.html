@@ -18,7 +18,7 @@
     />
     <link rel="stylesheet" href="style.css?v=dec-v2" />
     <script src="sort.js" defer></script>
-    <script src="app.js?v=dec-v2" defer></script>
+    <script src="app.js?v=dec-v2-r2" defer></script>
   </head>
   <body id="top">
     <header class="mast">
@@ -285,8 +285,10 @@
         <div class="scroll" id="judges-table"></div>
         <div class="scroll" id="pairs-table"></div>
         <p class="small">
-          순위 상관은 모델 25종의 종합 점수로, 90점 및 중대 오류 일치는 답안별로
-          계산합니다. 두 채점자가 같은 실수를 할 수도 있습니다.
+          모델 25종의 종합 점수로 순위 상관을 구했습니다. 중대 오류 일치율에는
+          두 명 모두 오류가 없다고 본 답안도 포함됩니다. 공동 지적은 한 명
+          이상이 오류를 지적한 답안 중 두 명 모두 지적한 건수입니다.
+          <a href="reliability.html">재검토 전후와 채점 순서 실험 ↗</a>
         </p>
         <details>
           <summary>채점자별 순위와 동일 제공사 제외 결과</summary>
@@ -303,7 +305,11 @@
         </details>
         <details>
           <summary>채점 순서와 표현에 따른 차이</summary>
-          <div id="lab-summary"></div>
+          <p class="small">
+            이전 판 답안 48개의 첫 채점과 비교한 평균 절대 차이입니다. 마지막 두
+            열은 안내문 6개를 길게 쓰거나 격식을 높였을 때의 평균 점수 변화입니다.
+          </p>
+          <div class="scroll" id="lab-summary"></div>
         </details>
       </section>
       <section id="compare">

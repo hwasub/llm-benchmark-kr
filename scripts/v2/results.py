@@ -9,6 +9,7 @@ from protocol import *
 from aggregate import CATEGORIES, PROFILES
 from style_results import clean, annotate, counts, RULES
 from token_cost import PRICES, costs
+from diagnostics import screen, repeated
 
 
 def usage(calls, m):
@@ -105,6 +106,20 @@ def distribution(samples):
 
 def rank(scores):
     return {m: 1 + sum(v > x + 1e-9 for v in scores.values()) for m, x in scores.items()}
+
+
+def midranks(ranks):
+    tied = Counter(ranks.values())
+    return [r + (tied[r] - 1) / 2 for r in ranks.values()]
+
+
+def critical_counts(ss, j, k, initial=False):
+    def flags(s):
+        grades = (s["initial"] if initial else None) or s["grades"]
+        return sum(bool(grades[key]["critical"]) for key in (j, k))
+
+    bins = Counter(flags(s) for s in ss)
+    return dict(neither=bins[0], one=bins[1], both=bins[2])
 
 
 def frontier(scores, usage):
@@ -249,6 +264,7 @@ def report(cases, rows, rounds=10000):
         models={m: distribution(x) for m, x in cols.items()},
         categories={c: distribution(x) for c, x in cats.items()},
         rules=RULES,
+        repeated={m: repeated(x, byid) for m, x in cols.items()},
     )
     stats = {}
     usages = {}
@@ -260,7 +276,11 @@ def report(cases, rows, rounds=10000):
             t: mean(s["combined"] for s in x if byid[s["case_id"]]["tier"] == t)
             for t in dict.fromkeys(c["tier"] for c in cases)
         }
-        stats[m]["fresh"] = mean(s["combined"] for s in x if byid[s["case_id"]]["tier"] != "기존")
+        fresh = defaultdict(list)
+        for s in x:
+            if byid[s["case_id"]]["tier"] != "기존":
+                fresh[s["category"]].append(s["combined"])
+        stats[m]["fresh"] = mean(mean(v) for v in fresh.values())
         u = usage([a for r in raw for a in r["calls"]], m)
         n = sum(s["combined"] >= 90 for s in x)
         hits = sum(s["success"] for s in x)
@@ -296,9 +316,9 @@ def report(cases, rows, rounds=10000):
     agreement = {}
     for j, k in combinations(JUDGES, 2):
         agreement[j + "-" + k] = dict(
-            rho=statistics.correlation(
-                list(panel[j]["ranks"].values()), list(panel[k]["ranks"].values())
-            ),
+            rho=statistics.correlation(midranks(panel[j]["ranks"]), midranks(panel[k]["ranks"])),
+            initial_flags=critical_counts(ss, j, k, initial=True),
+            final_flags=critical_counts(ss, j, k),
             critical=100
             * mean(bool(s["grades"][j]["critical"]) == bool(s["grades"][k]["critical"]) for s in ss),
             pass90=100
@@ -345,6 +365,7 @@ def report(cases, rows, rounds=10000):
         cost=dict(models=usages, pricing=PRICES, total=grand),
         reliability=stats,
         verification=verification,
+        numeric_screen=screen(ss, byid, read(BENCH / "v2/diagnostics.json")),
         judges=panel,
         agreement=agreement,
         questions=question,

@@ -8,7 +8,7 @@
 
 ## 개정판 예비 평가
 
-[삼중 채점 예비 평가](https://hwasub.github.io/llm-benchmark-kr/2026-12-v2-preview/) · [검토 화면](https://hwasub.github.io/llm-benchmark-kr/panel.html) · [개정판 설계](benchmark/v2/README.md) · [기존 판 보관본](https://hwasub.github.io/llm-benchmark-kr/2026-12-v1/)
+[삼중 채점 예비 평가](https://hwasub.github.io/llm-benchmark-kr/2026-12-v2-preview/) · [채점 신뢰도](https://hwasub.github.io/llm-benchmark-kr/2026-12-v2-preview/reliability.html) · [검토 화면](https://hwasub.github.io/llm-benchmark-kr/panel.html) · [개정판 설계](benchmark/v2/README.md) · [기존 판 보관본](https://hwasub.github.io/llm-benchmark-kr/2026-12-v1/)
 
 예비 문항 24개 가운데 8개 모델의 두 답안과 검토 기록이 모두 갖춰진 22개 문항을 비교합니다. 352개 예비 답안은 본 평가에 합산하지 않습니다. 아래 표는 기존 12월판 결과입니다.
 

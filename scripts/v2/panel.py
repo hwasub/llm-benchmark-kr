@@ -65,8 +65,13 @@ def assess(paths):
             assert all(type(x) == int and 0 <= x <= 5 for x in row["scores"]) and len(row["scores"]) == 5
     if ballots[0] == ballots[1]:
         raise ValueError("Duplicate file")
+    originals = {r["id"]: r["turns"] for r in data}
     report = read(DOCS / "report.json")
-    lookup = {(r["case_id"], r["model"], r["repeat"]): r for r in report["samples"]}
+    # Before release, the landing page still contains the previous edition.
+    published = (
+        report.get("verification", {}).get("cases_sha256") == read(BENCH / "v2/manifest.json")["sha256"]
+    )
+    lookup = {(r["case_id"], r["model"], r["repeat"]): r for r in report["samples"]} if published else {}
     result = {}
     for tag in ["random", "critical", "boundary", "ceiling", "style"]:
         keys = [k for k, ident in mapping.items() if ident[-1] == tag]
@@ -76,21 +81,33 @@ def assess(paths):
             agreement=sum(a["use"] == b["use"] for a, b in pair),
             critical_agreement=sum(a["critical"] == b["critical"] for a, b in pair),
         )
-        for j in JUDGES:
+        if not published:
+            result[tag] = out
+            continue
+        for j in [*JUDGES, "combined"]:
             err = []
             flag = 0
             miss = 0
+            clear = 0
+            false_alarm = 0
             for k, (a, b) in zip(keys, pair):
                 cid, m, rep, _ = mapping[k]
                 r = lookup[cid, m, rep]
-                if r["origin"] != "2026-12-v1":
+                if r["origin"] != "2026-12-v1" or r["turns"] != originals[k]:
                     raise ValueError("Unmatched text")
                 c = next(c for c in report["cases"] if c["id"] == cid)
-                err.append(abs(r["grades"][j]["total"] - mean(score(c, h, r["checks"]) for h in (a, b))))
+                prediction = r if j == "combined" else r["grades"][j]
+                total = r["combined"] if j == "combined" else prediction["total"]
+                err.append(abs(total - mean(score(c, h, {"cap": 5}) for h in (a, b))))
                 if a["critical"] == b["critical"] == "yes":
                     flag += 1
-                    miss += not r["grades"][j]["critical"]
-            out[j] = dict(mae=mean(err), critical=flag, missed=miss)
+                    miss += not prediction["critical"]
+                if a["critical"] == b["critical"] == "no":
+                    clear += 1
+                    false_alarm += bool(prediction["critical"])
+            out[j] = dict(
+                mae=mean(err), critical=flag, missed=miss, clear=clear, false_alarm=false_alarm
+            )
         result[tag] = out
     return result
 

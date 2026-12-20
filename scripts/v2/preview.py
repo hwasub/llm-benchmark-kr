@@ -41,6 +41,7 @@ def build():
         results.MODELS = models
     d["verification"].update(edition="pilot", sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest())
     d["cost"]["pricing"]["rates"] = {m: d["cost"]["pricing"]["rates"][m] for m in PILOT}
+    d["experiment"] = read(V / "experiment.json")
     n = len(subset)
     num = 2 * n
     missing = " · ".join(c["title"] for c in cases if c["id"] not in matched)

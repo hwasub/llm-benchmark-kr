@@ -43,7 +43,7 @@ def controls():
         # Rotate positions to avoid always placing one variant first.
         keys = ["P" + str(i) + "a", "P" + str(i) + "b", "P" + str(i) + "c"]
         order = keys[i % 3 :] + keys[: i % 3]
-        tasks.append((case, "variant", dict(zip(keys, [plain, long, formal])), order))
+        tasks.append((case, "variant", dict(zip(keys, [[plain], [long], [formal]])), order))
     return tasks
 
 
@@ -127,8 +127,20 @@ def summary(judges):
                 diffs["formal"].append(formal - plain)
             else:
                 name = mode.split("-")[0]
-                diffs[name].extend(abs(v["total"] - cache[key][k]["total"]) for k, v in r.items())
+                for k in order:
+                    cache[key][k][name] = r[k]["total"]
+        items = []
+        for c, mode, ans, order in tasks:
+            if mode != "base":
+                continue
+            for position, k in enumerate(order, 1):
+                result = cache[c["id"]][k]
+                points = {name: result[name] for name in ["repeat", "reverse", "single"]}
+                items.append(dict(case=c["id"], position=position, base=result["total"], **points))
+                for name, value in points.items():
+                    diffs[name].append(abs(value - result["total"]))
         out[j] = {k: dict(n=len(v), mean=mean(v), values=v) for k, v in diffs.items()}
+        out[j]["paired"] = items
     return out
 
 

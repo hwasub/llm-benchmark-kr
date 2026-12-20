@@ -8,11 +8,56 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "v2"))
 from protocol import check, reasons, score, JUDGES, read
-from results import decode
+from results import decode, midranks
+from diagnostics import repeated, screen
 from panel import sample
+from experiment import controls
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_tied_ranks(self):
+        self.assertEqual(midranks(dict(a=1, b=1, c=3, d=4)), [1.5, 1.5, 3, 4])
+
+    def test_numeric_screen(self):
+        rules = read(ROOT / "benchmark/v2/diagnostics.json")
+        key = "dialogue_7"
+
+        def find(text):
+            r = dict(case_id=key, model="test", repeat=1, turns=[{}, {}, dict(text=text)])
+            return screen([r], {key: {}}, rules)[key]["absent"]
+
+        self.assertFalse(find("총액 **4만 3천 원**, 잔액 2,000원"))
+        self.assertEqual(find("143000원 12000원")[0]["missing"], ["43,000원", "2,000원"])
+
+    def test_repeat_exclusions(self):
+        cases = {k: dict(prompt="하나 둘 셋 넷", turns=[], source_id=k // 2) for k in range(3)}
+        samples = [
+            dict(case_id=k, turns=[dict(text="하나 둘 셋 넷. 검토해 주시면 감사할 것 같습니다.")])
+            for k in cases
+        ]
+        self.assertEqual(repeated(samples[:2], cases), {})
+        self.assertEqual(
+            repeated(samples, cases), {"검토해 주시면 감사할 것": 2, "주시면 감사할 것 같습니다": 2}
+        )
+
+    def test_experiment(self):
+        for c, mode, ans, order in controls():
+            self.assertEqual(set(ans), set(order))
+            for turns in ans.values():
+                self.assertEqual(len(turns), len(c["turns"]) + 1)
+                self.assertTrue(all(isinstance(text, str) for text in turns))
+        d = read(ROOT / "benchmark/v2/experiment.json")
+        self.assertEqual(set(d), {"astra", "fable"})
+        for v in d.values():
+            self.assertEqual(len(v["paired"]), 48)
+            for name in ("repeat", "reverse", "single"):
+                values = [abs(r[name] - r["base"]) for r in v["paired"]]
+                self.assertEqual(values, v[name]["values"])
+                self.assertAlmostEqual(mean(values), v[name]["mean"])
+            for name in ("long", "formal"):
+                self.assertEqual(v[name]["n"], 6)
+                self.assertAlmostEqual(mean(v[name]["values"]), v[name]["mean"])
+
     def test_raw_json(self):
         case = {"rules": dict(fields=dict(name=4)), "length": None, "prompt": "", "turns": []}
         for t in [
@@ -69,12 +114,17 @@ class ProtocolTests(unittest.TestCase):
             self.assertEqual(decode(c[r["case_id"]], r), samples.pop(getkey(r)))
         self.assertFalse(samples)
         self.assertEqual(len(d["pairwise_ci"]), 28)
+        for v in d["agreement"].values():
+            for k in ("initial_flags", "final_flags"):
+                self.assertEqual(sum(v[k].values()), len(rows))
+            self.assertAlmostEqual(v["critical"], 100 * (1 - v["final_flags"]["one"] / len(rows)))
         for m in d["models"]:
             selected = [s for s in d["samples"] if s["model"] == m]
             avg = mean(
                 mean(s["combined"] for s in selected if s["category"] == g) for g in d["categories"]
             )
             self.assertAlmostEqual(avg, d["scores"]["overall"]["combined"][m])
+            self.assertAlmostEqual(avg, d["reliability"][m]["fresh"])
             self.assertAlmostEqual(
                 sum(s["usage"]["usd"] for s in selected), d["cost"]["models"][m]["usd"]
             )

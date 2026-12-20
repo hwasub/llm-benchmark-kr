@@ -785,6 +785,7 @@ function audit() {
       "평균 절대 차이",
       "90점 판정 일치",
       "중대 오류 일치",
+      "공동 지적 / 전체 지적",
     ],
     Object.entries(data.agreement).map(([pair, r]) => [
       pair
@@ -795,6 +796,7 @@ function audit() {
       r.mae.toFixed(2),
       pct(r.pass90),
       pct(r.critical),
+      r.final_flags.both + " / " + (r.final_flags.both + r.final_flags.one),
     ]),
   );
   display(
@@ -824,8 +826,16 @@ function audit() {
       return [c.title, c.tier, r.avg.toFixed(2), r.sd.toFixed(2), r.perfect];
     }),
   );
-  byId("lab-summary").innerHTML =
-    '<p><a href="reliability.html">검증 실험과 채점자별 비용·품질 비교 ↗</a></p>';
+  display(
+    "lab-summary",
+    ["채점자", "같은 순서", "역순", "단독 채점", "장문 − 원문", "격식체 − 원문"],
+    Object.entries(data.experiment).map(([j, trial]) => [
+      judges[j],
+      ...["repeat", "reverse", "single", "long", "formal"].map((k) =>
+        trial[k].mean.toFixed(2),
+      ),
+    ]),
+  );
   const ids = ["astra", "fable", "neon"];
   byId("sliders").innerHTML = ids
     .map(

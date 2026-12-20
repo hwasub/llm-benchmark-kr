@@ -90,6 +90,9 @@ with sync_playwright() as pw:
     assert p.locator("#answer1 details").count() == 4
     assert p.locator("#question-table tbody tr").count() == v["cases"]
     assert p.locator("#judges-table tbody tr").count() == 3
+    assert p.locator("#pairs-table tbody tr td:nth-child(6)").count() == 3
+    assert p.locator("#audit a[href='reliability.html']").count() == 1
+    assert p.locator("#lab-summary tbody tr").count() == 2
     for path in [
         "report.html",
         "reliability.html",
@@ -100,6 +103,18 @@ with sync_playwright() as pw:
         p.goto(base + path)
         if path == "report.html":
             assert p.locator("#appendix li").count() == v["cases"]
+        if path == "reliability.html":
+            assert "동일 조건 반복" in p.locator("body").inner_text()
+            assert "최초 공동" in p.locator("body").inner_text()
+            for item in d["experiment"].values():
+                assert len(item["paired"]) == 48
+            targets = p.locator('a[href^="answers/"]').evaluate_all("(a)=>a.map(x=>x.href)")
+            if preview:
+                assert targets
+            for target in targets[:1]:
+                p.goto(target)
+                assert p.locator("#" + target.split("#")[-1]).count() == 1
+                p.goto(base + path)
         if path.startswith("answers"):
             assert p.locator(".judge-rationale").count() == p.locator(".result-unit").count() * 3 > 0
         p.set_viewport_size({"width": 390, "height": 844})

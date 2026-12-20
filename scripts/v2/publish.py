@@ -124,6 +124,10 @@ def audit(d, dest):
         ],
     )
     lines += ["## 일치도", ""]
+    lines += [
+        "모델별 종합 점수의 스피어만 순위 상관을 구할 때 동점에는 평균 순위를 썼습니다. 나머지 열은 같은 답안에 대한 판단을 비교합니다.",
+        "",
+    ]
     lines += table(
         ["조합", "순위 상관", "평균 절대 차이", "통과 판정 일치", "중대 오류 일치"],
         [
@@ -137,13 +141,85 @@ def audit(d, dest):
             for pair, v in d["agreement"].items()
         ],
     )
+    lines += [
+        "## 중대 오류를 함께 발견했나요?",
+        "",
+        "모두 오류가 없다고 본 답안이 많으면 일치율이 높아집니다. 한 명 이상 오류를 지적한 답안 중 두 명 모두 지적한 건수를 비교했습니다. 같은 답안에서 서로 다른 오류를 짚었을 수도 있습니다.",
+        "",
+    ]
+    lines += table(
+        [
+            "조합",
+            "최초 공동 / 전체 지적",
+            "최종 공동 / 전체 지적",
+            "최종 한 명만 지적",
+            "최종 양쪽 모두 지적 없음",
+        ],
+        [
+            [
+                pair,
+                *[
+                    f"{f['both']} / {f['one'] + f['both']}"
+                    for f in (v["initial_flags"], v["final_flags"])
+                ],
+                v["final_flags"]["one"],
+                v["final_flags"]["neither"],
+            ]
+            for pair, v in d["agreement"].items()
+        ],
+    )
+    lines += [
+        "## 날짜와 수치 대조",
+        "",
+        "일부 문항에서 답안에 있는 날짜·시각·금액·비율 표기를 따로 확인했습니다. 값이 맞아도 다른 대상에 붙였을 수 있고, 표기법에 따라 놓칠 수 있습니다. 이 검사는 점수에 영향을 주지 않습니다.",
+        "",
+    ]
+    byid = {c["id"]: c for c in d["cases"]}
+    lines += table(
+        ["문항", "찾는 값", "모든 값이 나타난 답안", "확인할 답안"],
+        [
+            [
+                byid[cid]["title"],
+                " · ".join(row["expected"]),
+                f"{row['n'] - len(row['absent'])} / {row['n']}",
+                " · ".join(
+                    f"[{d['names'][x['model']]} {x['repeat']}회](answers/{byid[cid]['category']}.html#{cid}-{x['model']}-{x['repeat']})"
+                    for x in row["absent"]
+                )
+                or "—",
+            ]
+            for cid, row in d["numeric_screen"].items()
+        ],
+    )
+    lines += [
+        "## 여러 문항에서 반복된 표현",
+        "",
+        "요청문에 없는 네 단어가 연속해서 두 개 이상의 서로 다른 자료에 대한 답안에서 나타나는지 확인했습니다. 문장 부호와 줄바꿈에서 끊고, 같은 자료에 여러 번 나온 표현은 한 번으로 셉니다. 관용적인 표현도 포함되므로 감점하지 않습니다.",
+        "",
+    ]
+    phrases = d["style"]["repeated"]
+    if any(phrases.values()):
+        lines += table(
+            ["모델", "표현 수", "자주 나온 표현과 자료 수"],
+            [
+                [
+                    d["names"][m],
+                    len(v),
+                    " · ".join(f"{p} ({n})" for p, n in sorted(v.items(), key=lambda pair: -pair[1])[:3])
+                    or "—",
+                ]
+                for m, v in phrases.items()
+            ],
+        )
+    else:
+        lines += ["이 표본에서 조건에 맞는 반복 표현은 없었습니다.", ""]
     lines += ["## 채점자별 비용과 품질", ""]
     for j, v in d["judges"].items():
         lines += [f"**{JUDGES[j]}**　" + " · ".join(d["names"][m] for m in v["frontier"]), ""]
     lines += ["## 순서와 표현의 영향", ""]
     if d.get("experiment"):
         lines += [
-            "이전 판에서 영역마다 한 문항씩 선택해 문항당 답안 4개를 추출했습니다. 같은 채점자에게 같은 순서로 다시 제시하거나 순서를 뒤집고, 하나씩 따로 제시했습니다. 아래 값은 첫 채점 대비 평균 절대 차이입니다. 각 조건에서 48건을 비교했습니다.",
+            "이전 12월판의 각 영역 첫 문항에서 무작위로 뽑은 답안 4개씩을 Astra와 Fable에 제시했습니다. 48개 답안에 대해 처음과 같은 순서로 다시 채점하거나, 순서를 뒤집거나, 한 개씩 따로 채점했습니다. 각 열은 첫 채점과의 평균 절대 점수 차이입니다. 같은 순서에서도 점수가 바뀔 수 있어 순서를 뒤집었을 때의 변동 전체를 순서 탓으로 볼 수 없습니다.",
             "",
         ]
         lines += table(
@@ -153,6 +229,10 @@ def audit(d, dest):
                 for j, v in d["experiment"].items()
             ],
         )
+        lines += [
+            "이 실험은 별도 표본으로 진행했으며 순위에 반영하지 않습니다. [조건별 점수와 차이](https://github.com/hwasub/llm-benchmark-kr/blob/main/benchmark/v2/experiment.json)를 공개합니다.",
+            "",
+        ]
         lines += [
             "안내문 6개에 대해 평이한 표현과 장문, 격식을 높인 표현을 비교했습니다. 양수이면 해당 변형의 평균 점수가 높습니다. 문체와 길이가 독립적으로 통제되지 않아 차이만으로 편향을 확정할 수 없습니다.",
             "",
