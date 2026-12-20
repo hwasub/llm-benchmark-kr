@@ -7,7 +7,7 @@
       name="description"
       content="한국어 작문, 번역, 요약 등 12개 영역에서 25개 언어 모델의 점수와 실제 답안을 비교하세요."
     />
-    <title>한국어 LLM 비교평가 · 2026년 12월 개정판</title>
+    <title>한국어 LLM 비교평가 · 2026년 12월</title>
     <link rel="icon" href="mark.svg" />
     <link
       rel="preload"
@@ -16,9 +16,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=dec-v2-r3" />
+    <link rel="stylesheet" href="style.css?v=dec-2026-final" />
     <script src="sort.js" defer></script>
-    <script src="app.js?v=dec-v2-r3" defer></script>
+    <script src="app.js?v=dec-2026-final" defer></script>
   </head>
   <body id="top">
     <header class="mast">
@@ -40,7 +40,7 @@
     </header>
     <div class="hero">
       <div class="wrap">
-        <p class="edition">2026년 12월<span></span>개정판</p>
+        <p class="edition">2026년 12월</p>
         <h1>한국어 LLM 비교평가</h1>
         <p class="intro">
           글쓰기, 번역, 일상 대화에서<br />같은 질문에 모델마다 한국어로 어떻게
@@ -140,7 +140,7 @@
       <section id="success">
         <div class="section-head">
           <div>
-            <h2>실사용 성공률</h2>
+            <h2>기준 충족률</h2>
             <p>
               평균 90점 이상, 지시 준수 중앙값 4점 이상, 자동 검사 통과, 두 명
               이상이 지적한 중대 오류 없음. 네 조건을 모두 적용했습니다.
@@ -164,7 +164,7 @@
           </div>
           <label
             >품질 기준<select id="threshold">
-              <option value="-1">실사용 성공</option>
+              <option value="-1">기준 충족 답안</option>
               <option value="0">모든 완료 답안</option>
               <option value="80">80점 이상</option>
               <option value="90" selected>90점 이상</option>
@@ -180,7 +180,7 @@
             <h3>비용 대비 성과</h3>
             <select id="vertical" aria-label="세로축">
               <option value="quality">종합 품질</option>
-              <option value="success">실사용 성공률</option>
+              <option value="success">기준 충족률</option>
               <option value="style">문체 공통 지적률</option>
             </select>
             <p>왼쪽일수록 저렴하고 위쪽일수록 좋습니다.</p>
@@ -188,10 +188,10 @@
           <div
             id="scatter"
             role="group"
-            aria-label="총 환산 비용과 종합 품질의 관계"
+            aria-label="총 생성 비용과 종합 품질의 관계"
           ></div>
           <div class="x-title">
-            240개 답안의 총 환산 비용 · 미국 달러, 눈금마다 10배
+            240개 답안의 총 생성 비용 · 미국 달러, 눈금마다 10배
           </div>
           <div class="cost-detail">
             <select
@@ -201,7 +201,6 @@
             <div id="selected-cost" aria-live="polite"></div>
           </div>
         </figure>
-        <p class="small" id="cost-note" aria-live="polite"></p>
         <div
           class="scroll"
           id="cost-table"
@@ -227,10 +226,6 @@
             <a href="https://openrouter.ai/api/v1/models">OpenRouter</a>의 미국
             달러 가격입니다. OpenRouter는 평가 시작 시 모델 목록에 표시된 단가를
             적용했습니다. 출력 토큰에는 추론 토큰이 포함됩니다.
-          </p>
-          <p>
-            서버가 사용량을 반환한 시도만 계산한 추정치입니다. 구독 요금, 할인
-            계약, 세금과 중단 당시 응답을 받지 못한 요청은 반영하지 않았습니다.
           </p>
         </details>
       </section>
@@ -279,7 +274,6 @@
             <h2>채점 신뢰도</h2>
             <p>최종 채점 분포와 같은 답안에서 판단이 갈린 정도를 비교합니다.</p>
           </div>
-          <a href="panel.html">블라인드 검토 ↗</a>
         </div>
         <div class="totals" id="review-totals"></div>
         <div class="scroll" id="judges-table"></div>
@@ -306,8 +300,9 @@
         <details>
           <summary>채점 순서와 표현에 따른 차이</summary>
           <p class="small">
-            이전 판 답안 48개의 첫 채점과 비교한 평균 절대 차이입니다. 마지막 두
-            열은 안내문 6개를 길게 쓰거나 격식을 높였을 때의 평균 점수 변화입니다.
+            표본 답안 48개의 첫 채점과 비교한 평균 절대 차이입니다. 마지막 두
+            열은 안내문 6개를 길게 쓰거나 격식을 높였을 때의 평균 점수
+            변화입니다.
           </p>
           <div class="scroll" id="lab-summary"></div>
         </details>
@@ -344,33 +339,12 @@
         </div>
         <p id="difference"></p>
       </section>
-      <section id="history">
-        <div class="section-head">
-          <div>
-            <h2>지난 평가와 비교</h2>
-            <p>
-              이전 12월판의 36문항, 신규 84문항, 전체 120문항을 구분해 보여
-              줍니다. 문항 구성과 채점자가 달라 점수 차이를 성능 변화로 해석하기
-              어렵습니다.
-            </p>
-          </div>
-          <div class="links">
-            <a href="2026-12-v1/">기존 12월판 ↗</a
-            ><a href="2026-09/">9월판 ↗</a>
-          </div>
-        </div>
-        <div class="scroll" id="previous"></div>
-      </section>
       <section id="methods">
         <h2>평가 방법</h2>
         <div class="columns">
           <article>
             <h3>01　같은 문항, 두 번의 생성</h3>
-            <p>
-              이전 36문항의 답안을 새 기준으로 다시 채점했습니다. 84문항을
-              추가해 모델마다 240개 답안을 비교합니다. 대화는 세 턴을 이어
-              평가합니다.
-            </p>
+            <p>PILOT_NOTICE</p>
           </article>
           <article>
             <h3>02　익명 삼중 채점</h3>

@@ -6,7 +6,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--url", default="http://127.0.0.1:8765/")
+parser.add_argument("--url", default="http://127.0.0.1:8765/2026-12-v1/")
 parser.add_argument("--capture")
 opts = parser.parse_args()
 base = opts.url.rstrip("/") + "/"

@@ -13,14 +13,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from decimal import Decimal
 
 from build import decode
-from common import CASES, DOCS, MODELS, ROOT, read
+from common import CASES, ARCHIVE, MODELS, ROOT, read
 from evaluate import batches, validate
 from generate import SYSTEM, call, endpoint, generate, unpack
 from style_results import RULES
 from token_cost import PRICES, costs, tokens
 
 
-DOCS = DOCS / "2026-12-v1"
+DOCS = ARCHIVE / "2026-12-v1"
 
 
 class Report(unittest.TestCase):

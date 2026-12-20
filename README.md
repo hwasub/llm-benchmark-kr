@@ -2,15 +2,15 @@
 
 [결과 비교](https://hwasub.github.io/llm-benchmark-kr/) · [답안과 채점 근거](https://hwasub.github.io/llm-benchmark-kr/#compare) · [비용 효율](https://hwasub.github.io/llm-benchmark-kr/#cost) · [채점 신뢰도](https://hwasub.github.io/llm-benchmark-kr/reliability.html) · [AI Slop 판단 기준](https://hwasub.github.io/llm-benchmark-kr/style-guide.html)
 
-[![한국어 LLM 비교평가 2026년 12월 개정판](docs/preview.png)](https://hwasub.github.io/llm-benchmark-kr/)
+[![한국어 LLM 비교평가 2026년 12월](docs/preview.png)](https://hwasub.github.io/llm-benchmark-kr/)
 
-## 2026년 12월 개정판
+## 2026년 12월
 
-25개 모델에 한국어 작문, 번역, 요약, 대화 등 12개 영역의 120문항을 두 번씩 제시했습니다. 6,000개 답안에 담긴 7,000턴을 비교합니다. 기존 36문항은 답안 원문과 생성 기록을 그대로 가져와 다시 채점했고, 나머지 84문항은 새로 만들었습니다.
+25개 모델에 한국어 작문, 번역, 요약, 대화 등 12개 영역의 120문항을 두 번씩 제시했습니다. 6,000개 답안에 담긴 7,000턴을 비교합니다.
 
 GPT-6 Astra와 Claude Fable 5.1이 모델명을 가린 답안을 독립적으로 채점했습니다. 두 최초 점수를 같은 비중으로 평균하고 각 영역에 12분의 1씩 가중치를 주었습니다. 1위와 2위의 차이는 0.30점이며, 같은 문항을 짝지어 계산한 차이의 95% 구간은 −0.15점에서 0.76점입니다.
 
-|모델|종합|95% 구간|실사용 성공 / 240|생성비 USD|문체 공통 지적 / 138|
+|모델|종합|95% 구간|기준 충족 답안 / 240|생성비 USD|문체 공통 지적 / 138|
 |---|---:|---:|---:|---:|---:|
 |Claude Fable 5.2|99.16|98.81–99.49|235|17.1249|2|
 |GPT-6.3 Astra|98.86|98.45–99.23|231|2.5862|1|
@@ -38,7 +38,7 @@ GPT-6 Astra와 Claude Fable 5.1이 모델명을 가린 답안을 독립적으로
 |MiniMax M3.1 Flash|83.59|81.85–85.37|102|0.2397|34|
 |KT Mi:dm K 3.0 Pro|78.96|77.30–80.59|61|0.7390|30|
 
-실사용 성공은 평균 90점 이상, 지시 준수 평균 4점 이상, 자동 검사 통과, 두 채점자가 함께 지적한 중대 오류 없음이라는 네 조건을 모두 갖춘 답안입니다. 문체 표는 모든 모델의 검토 기록을 갖춘 69문항만 비교합니다. 같은 문구에서 두 검토자가 같은 문제를 짚은 답안 수를 표시합니다.
+기준 충족 답안은 평균 90점 이상, 지시 준수 평균 4점 이상, 자동 검사 통과, 두 채점자가 함께 지적한 중대 오류 없음이라는 네 조건을 모두 갖춘 답안입니다. 문체 표는 모든 모델의 검토 기록을 갖춘 69문항만 비교합니다. 같은 문구에서 두 검토자가 같은 문제를 짚은 답안 수를 표시합니다.
 
 [모델별 단가](benchmark/prices_2026-12-19.json)를 적용한 생성비에는 캐시 적중분을 한 번 포함한 전체 입력 1,744,353토큰과 추론을 포함한 출력 13,526,301토큰이 들어갑니다. 생성 재시도 중 사용량이 확인된 요청을 합산하고 채점과 예비 시험은 제외했습니다.
 
@@ -57,7 +57,7 @@ Gemini 4 Neon의 평가는 순위와 분리했습니다. 기존 2,110건에 더�
 |문항과 채점 기준|[120문항](benchmark/v2/cases.json) · [가중치](benchmark/rubric.json) · [영역별 채점 예시](benchmark/v2/anchors.json) · [문체 기준](benchmark/style.json)|
 |실험 자료|[모델 정보](benchmark/models.json) · [답안·채점·토큰 기록](data/v2/answers.jsonl) · [순서 실험](benchmark/v2/experiment.json)|
 |분석 코드|[생성](scripts/v2/produce.py) · [채점](scripts/v2/judging.py) · [검증 표본 추출](scripts/v2/selection.py) · [집계](scripts/v2/results.py) · [비용 계산](scripts/token_cost.py)|
-|이전 결과|[기존 12월판](https://hwasub.github.io/llm-benchmark-kr/2026-12-v1/) · [개정판 예비 평가](https://hwasub.github.io/llm-benchmark-kr/2026-12-v2-preview/) · [9월판](https://hwasub.github.io/llm-benchmark-kr/2026-09/)|
+|9월 결과|[2026년 9월](https://hwasub.github.io/llm-benchmark-kr/2026-09/)|
 
 ## 재현하기
 

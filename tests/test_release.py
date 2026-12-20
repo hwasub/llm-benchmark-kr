@@ -26,6 +26,33 @@ class Release(unittest.TestCase):
         cls.rows = [json.loads(line) for line in cls.raw.read_text().splitlines()]
         cls.cases = {c["id"]: c for c in cls.data["cases"]}
 
+    def test_public_pages(self):
+        for name in ("2026-12-v1", "2026-12-v2-preview", "panel.html", "panel.js", "panel.json"):
+            self.assertFalse((self.folder / name).exists(), name)
+        for path in [
+            *self.folder.glob("*.html"),
+            *self.folder.glob("answers/*.html"),
+            self.folder / "app.js",
+            self.folder / "report.md",
+            self.folder / "results.csv",
+            self.folder / "summary.json",
+        ]:
+            text = path.read_text()
+            for phrase in (
+                "2026-12-v1",
+                "2026-12-v2-preview",
+                "이전 12월",
+                "12월 개정판",
+                "블라인드 검토",
+                "panel.html",
+                "미채택 시도 비용",
+                "실사용 성공",
+                "성공 답안",
+                "비용 효율이 가장 높습니다",
+                "서버가 사용량을 반환한 시도만",
+            ):
+                self.assertFalse(phrase in text, (path, phrase))
+
     def test_coverage(self):
         d = self.data
         v = d["verification"]

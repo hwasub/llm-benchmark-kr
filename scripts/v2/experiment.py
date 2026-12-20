@@ -2,7 +2,7 @@
 
 import argparse, concurrent.futures as cf, random, time
 from protocol import *
-from common import DOCS
+from common import ARCHIVE
 from judging import grade, Pause
 from panel import sample
 from uuid import uuid4
@@ -13,7 +13,7 @@ BASE = RUN / "v2/lab"
 def controls():
     # Four answers sampled for each first question. Never select for a particular grade.
     items, keys = sample()
-    old = read(DOCS / "2026-12-v1/report.json")
+    old = read(ARCHIVE / "2026-12-v1/report.json")
     tasks = []
     rng = random.Random(20261220)
     for i, c in enumerate(old["cases"]):

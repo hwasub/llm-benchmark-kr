@@ -13,7 +13,7 @@ from aggregate import statistics_report
 from common import (
     BENCH,
     CASES,
-    DOCS,
+    ARCHIVE,
     JUDGES,
     MODELS,
     ROOT,
@@ -26,7 +26,7 @@ from style_results import RULES, annotate, clean, counts
 from token_cost import PRICES, usage_summary
 
 
-DOCS = DOCS / "2026-12-v1"
+DOCS = ARCHIVE / "2026-12-v1"
 
 
 def decode(row):

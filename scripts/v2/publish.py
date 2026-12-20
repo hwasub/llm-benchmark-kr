@@ -20,8 +20,8 @@ def dump(dest, data):
 
 
 def paper(title, body, links="", prefix=""):
-    return page(title, body, "2026년 12월 개정판", prefix, links).replace(
-        "style.css?v=20261220-25c", "style.css?v=dec-v2-r3"
+    return page(title, body, "2026년 12월", prefix, links).replace(
+        "style.css?v=20261220-25c", "style.css?v=dec-2026-final"
     )
 
 
@@ -41,19 +41,17 @@ def tables(d):
         "Astra",
         "Fable",
         "채점자 평균 절대 차이" if paired else "Neon",
-        "성공률 (%)",
+        "기준 충족률 (%)",
         "중대 오류율 (%)",
         "공통 지적률 (%)",
         "전체 입력",
         "출력",
         "일반 단가 기준 비용 USD",
-        "성공 건수",
-        "성공당 비용 USD",
-        "1달러당 성공",
+        "기준 충족 답안",
+        "충족 답안당 비용 USD",
+        "1달러당 충족 답안",
         "90점 이상",
         "1달러당 90점 이상",
-        "신규 문항",
-        "재채점한 기존 문항",
         "90점 판정 불일치 (건)" if paired else "재검토",
         "반복 차이",
         "만점률 (%)",
@@ -89,8 +87,6 @@ def tables(d):
                 round(u["success"] / u["usd"], 2),
                 u["qualifying"],
                 round(u["per_dollar"], 2),
-                round(r["fresh"], 4),
-                round(r["tiers"]["기존"], 4) if "기존" in r["tiers"] else None,
                 r["split90"] if paired else r["reviewed"],
                 round(r["repeat_mae"], 4),
                 round(r["perfect"], 4),
@@ -279,7 +275,7 @@ def audit(d, dest):
     lines += ["## 순서와 표현의 영향", ""]
     if d.get("experiment"):
         lines += [
-            "이전 12월판의 각 영역 첫 문항에서 무작위로 뽑은 답안 4개씩을 Astra와 Fable에 제시했습니다. 48개 답안에 대해 처음과 같은 순서로 다시 채점하거나, 순서를 뒤집거나, 한 개씩 따로 채점했습니다. 각 열은 첫 채점과의 평균 절대 점수 차이입니다. 같은 순서에서도 점수가 바뀔 수 있어 순서를 뒤집었을 때의 변동 전체를 순서 탓으로 볼 수 없습니다.",
+            "각 영역의 첫 문항에서 무작위로 뽑은 답안 4개씩을 Astra와 Fable에 제시했습니다. 48개 답안에 대해 처음과 같은 순서로 다시 채점하거나, 순서를 뒤집거나, 한 개씩 따로 채점했습니다. 각 열은 첫 채점과의 평균 절대 점수 차이입니다. 같은 순서에서도 점수가 바뀔 수 있어 순서를 뒤집었을 때의 변동 전체를 순서 탓으로 볼 수 없습니다.",
             "",
         ]
         lines += table(
@@ -309,7 +305,7 @@ def audit(d, dest):
     lines += [
         "## 해석 범위",
         "",
-        "채점자들의 일치 정도와 사람의 판단에 대한 정확도는 다릅니다. 동일 제공사를 뺀 결과에는 채점자의 엄격도와 모델 구성 차이도 반영됩니다. [블라인드 검토 화면](panel.html)에서 독립 검토용 자료를 확인할 수 있습니다.",
+        "채점자들의 일치 정도와 사람의 판단에 대한 정확도는 다릅니다. 동일 제공사를 뺀 결과에는 채점자의 엄격도와 모델 구성 차이도 반영됩니다.",
         "",
     ]
     body = markdown("\n".join(lines))[0]
@@ -317,7 +313,7 @@ def audit(d, dest):
         paper(
             "채점 신뢰도",
             f'<article class="section report-body">{body}</article>',
-            '<a href="./#audit">비교표 ↗</a><a href="panel.html">블라인드 검토 ↗</a>',
+            '<a href="./#audit">비교표 ↗</a>',
         )
     )
     return lines
@@ -342,13 +338,13 @@ def write_reports(d, dest):
     ]
     lines += table(h[:10], [[r[0], *[number(x) for x in r[1:10]]] for r in rows])
     lines += [
-        "## 비용과 실사용 성공",
+        "## 비용과 기준 충족 답안",
         "",
         "공식 일반 입력 단가에 모든 입력 토큰을 한 번씩 반영합니다. 추론을 포함한 출력과 사용량이 확인된 생성 재시도를 합산했습니다. 금액은 미국 달러 기준입니다.",
         "",
     ]
     lines += table(
-        ["모델", "입력", "출력", "달러", "성공 건수", "성공당 달러", "1달러당 성공"],
+        ["모델", "입력", "출력", "달러", "기준 충족 답안", "충족 답안당 달러", "1달러당 충족 답안"],
         [
             [r[0], r[10], r[11], f"{r[12]:.6f}", r[13], f"{r[14]:.7f}" if r[14] else "—", r[15]]
             for r in rows
@@ -357,11 +353,9 @@ def write_reports(d, dest):
     lines += ["## 영역별 점수", ""] + table(
         ["모델", *CATEGORIES.values()], [[r[0], *[number(x) for x in r[-12:]]] for r in rows]
     )
-    lines += ["## 반복과 문항 구성", ""] + table(
+    lines += ["## 반복과 순위 변동", ""] + table(
         [
             "모델",
-            "신규 문항",
-            "기존 문항 재채점",
             "90점 판정 불일치" if paired else "재검토 건수",
             "반복 차이",
             "만점률 (%)",
@@ -370,12 +364,10 @@ def write_reports(d, dest):
         [
             [
                 r[0],
-                number(r[18]),
-                number(r[19]) if r[19] is not None else "—",
-                r[20],
-                number(r[21]),
-                number(r[22]),
-                f"{r[24]}~{r[23]}",
+                r[18],
+                number(r[19]),
+                number(r[20]),
+                f"{r[22]}~{r[21]}",
             ]
             for r in rows
         ],
@@ -398,7 +390,8 @@ def write_reports(d, dest):
                 number(s["per_1000"]),
                 number(s["agreement"]) + "%",
             ]
-            for m, s in d["style"]["models"].items()
+            for m in sorted(names, key=d["scores"]["overall"]["combined"].get, reverse=True)
+            for s in [d["style"]["models"][m]]
         ],
     )
     lines += stats
@@ -430,7 +423,7 @@ def write_reports(d, dest):
     for s in d["samples"]:
         bycase[s["case_id"]].append(s)
     links = []
-    md = ["# 한국어 LLM 비교평가 · 2026년 12월 개정판", "", *lines, "## 문항별 답안", ""]
+    md = ["# 한국어 LLM 비교평가 · 2026년 12월", "", *lines, "## 문항별 답안", ""]
     for category, title in d["categories"].items():
         cases = [c for c in d["cases"] if c["category"] == category]
         parts = []
@@ -452,7 +445,7 @@ def write_reports(d, dest):
                 key = f"{cid}-{s['model']}-{s['repeat']}"
                 head = f"{names[s['model']]} · {s['repeat']}회 · {number(s['combined'])}점"
                 desc = (
-                    ("실사용 성공" if s["success"] else "실사용 기준 미달")
+                    ("기준 충족 답안" if s["success"] else "기준 미달")
                     + " · 자동 검사 "
                     + (" / ".join(s["checks"]["errors"]) or "통과")
                 )
@@ -574,7 +567,7 @@ def build(source, dest):
     result = report(cases, rows, paired=True)
     result["validation"] = validate({c["id"]: c for c in cases}, rows, result["samples"])
     result["verification"].update(
-        edition="2026-12-v2",
+        edition="2026-12",
         neon={k: x["n"] for k, x in result["validation"]["groups"].items()},
         style_matched=result["style"]["overall"]["completed"],
     )

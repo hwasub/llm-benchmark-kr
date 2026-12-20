@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmark"
 DOCS = ROOT / "docs"
+ARCHIVE = ROOT / "archive"
 RUN = ROOT / "runs"
 
 

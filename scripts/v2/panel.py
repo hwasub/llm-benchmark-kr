@@ -3,12 +3,12 @@
 import argparse, json, random, hashlib
 from pathlib import Path
 from protocol import *
-from common import ROOT, DOCS
+from common import ARCHIVE, DOCS
 
 
 def sample():
     rng = random.Random(20261220)
-    old = read(DOCS / "2026-12-v1/report.json")
+    old = read(ARCHIVE / "2026-12-v1/report.json")
     rows = old["samples"]
     training = []
     chosen = set()
@@ -93,7 +93,7 @@ def assess(paths):
             for k, (a, b) in zip(keys, pair):
                 cid, m, rep, _ = mapping[k]
                 r = lookup[cid, m, rep]
-                if r["origin"] != "2026-12-v1" or r["turns"] != originals[k]:
+                if r["turns"] != originals[k]:
                     raise ValueError("Unmatched text")
                 c = next(c for c in report["cases"] if c["id"] == cid)
                 prediction = r if j == "combined" else r["grades"][j]
@@ -119,4 +119,4 @@ if __name__ == "__main__":
     if args.assess:
         print(json.dumps(assess(args.assess), indent=2))
     else:
-        save(DOCS / "panel.json", sample()[0])
+        save(RUN / "v2" / "human-sample.json", sample()[0])

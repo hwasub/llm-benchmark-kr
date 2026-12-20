@@ -26,7 +26,6 @@ def usage(calls, m):
         cached_input=sum(a["cached_input"] for a in calls),
         usd=float(total(calls)),
         requests=len(calls),
-        unselected_usd=float(total([a for a in calls if not a["selected"]])),
         input_usd=float(costs((inp, 0, 0), PRICES["rates"][m])),
         output_usd=float(costs((0, 0, out), PRICES["rates"][m])),
     )
@@ -77,7 +76,6 @@ def decode(c, r, paired=False):
         category=c["category"],
         model=r["model"],
         repeat=r["repeat"],
-        origin=r["origin"],
         grades=grades,
         initial=r["first"] if why else {},
         combined=total,
@@ -240,6 +238,8 @@ def reliability(x, raw):
 
 def report(cases, rows, rounds=10000, paired=False):
     judges = LOCAL if paired else JUDGES
+    # The source manifest keeps generation cohorts. The public site groups ordinary questions together.
+    cases = [dict(c, tier="일반") if c["tier"] == "기존" else c for c in cases]
     byid = {c["id"]: c for c in cases}
     expected = {(c, m, i) for c in byid for m in MODELS for i in (1, 2)}
     assert (
@@ -295,11 +295,6 @@ def report(cases, rows, rounds=10000, paired=False):
             t: mean(s["combined"] for s in x if byid[s["case_id"]]["tier"] == t)
             for t in dict.fromkeys(c["tier"] for c in cases)
         }
-        fresh = defaultdict(list)
-        for s in x:
-            if byid[s["case_id"]]["tier"] != "기존":
-                fresh[s["category"]].append(s["combined"])
-        stats[m]["fresh"] = mean(mean(v) for v in fresh.values())
         u = usage([a for r in raw for a in r["calls"]], m)
         n = sum(s["combined"] >= 90 for s in x)
         hits = sum(s["success"] for s in x)
@@ -315,7 +310,7 @@ def report(cases, rows, rounds=10000, paired=False):
         usages[m] = u
     grand = {
         k: round(sum(u[k] for u in usages.values()), 10)
-        for k in ["input", "output", "cached_input", "usd", "requests", "unselected_usd"]
+        for k in ["input", "output", "cached_input", "usd", "requests"]
     }
     panel = {}
     for j in judges:
@@ -366,7 +361,6 @@ def report(cases, rows, rounds=10000, paired=False):
         success=sum(s["success"] for s in ss),
         critical=sum(s["critical"] for s in ss),
         checks_failed=sum(bool(s["checks"]["errors"]) for s in ss),
-        legacy=sum(r["origin"] == "2026-12-v1" for r in rows),
     )
     return dict(
         models=list(MODELS),

@@ -16,7 +16,6 @@
   "success": 299,
   "critical": 6,
   "checks_failed": 19,
-  "legacy": 0,
   "edition": "pilot",
   "sha256": "f000af724aecbffcd8cff19a7d99c66fb2964e2fbd63ad2b6333f7ef9d820e90"
 }

@@ -15,8 +15,7 @@
   "success": 4602,
   "critical": 129,
   "checks_failed": 369,
-  "legacy": 1800,
-  "edition": "2026-12-v2",
+  "edition": "2026-12",
   "neon": {
     "prior": 2110,
     "split": 697,

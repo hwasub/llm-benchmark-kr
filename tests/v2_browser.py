@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     p.on("response", lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
     p.set_default_timeout(24000)
     p.goto(base)
-    p.wait_for_selector("#previous .order")
+    p.wait_for_selector('html[data-ready="true"]')
     p.evaluate("document.fonts.ready")
     d = p.evaluate("data")
     v = d["verification"]
@@ -25,6 +25,16 @@ with sync_playwright() as pw:
     assert p.locator("#chart img").evaluate_all("(a)=>a.every(x=>x.naturalWidth>0)")
     assert p.locator("#success-table tbody tr").count() == v["models"]
     assert p.locator("#error").inner_text() == ""
+    assert not p.locator('#cost-note, #history, a[href*="panel.html"]').count()
+    assert p.locator("#rates th").count() == 5
+    quality = p.locator("#cost-table tbody td:nth-child(2)").evaluate_all(
+        "(cells) => cells.map(c => Number(c.dataset.sort))"
+    )
+    assert quality == sorted(d["scores"]["overall"]["combined"].values(), reverse=True)
+    assert p.locator("#cost-table th:nth-child(2)").get_attribute("aria-sort") == "descending"
+    if not preview:
+        assert p.locator("#cost-model").input_value() == "luna6"
+        assert p.locator('#scatter [aria-pressed="true"]').get_attribute("data-cost") == "luna6"
     if "--capture" in sys.argv:
         p.screenshot(path="docs/preview.png")
     for w in [320, 390, 768, 821, 1024, 1440]:
@@ -52,8 +62,11 @@ with sync_playwright() as pw:
     )
     p.click("#equal")
     p.select_option("#judge", "combined")
+    other = next(m for m in d["models"] if m != "luna6")
+    p.select_option("#cost-model", other)
     for k in ["success", "style", *d["categories"], "quality"]:
         p.select_option("#vertical", k)
+        assert p.locator("#cost-model").input_value() == other
         assert p.locator("#scatter polyline").evaluate(
             '(e)=>getComputedStyle(e).strokeDasharray!=="none"'
         )
@@ -84,7 +97,7 @@ with sync_playwright() as pw:
         p.select_option("#cost-model", m)
         assert p.locator(f'#scatter [data-cost="{m}"]').get_attribute("aria-pressed") == "true"
     p.select_option("#threshold", "-1")
-    assert "실사용 성공" in p.locator("#cost-note").inner_text()
+    assert "기준 충족 답안" in p.locator("#cost-table th").nth(6).inner_text()
     p.locator("#cost-table th button").nth(4).click()
     vals = [float(x[1:]) for x in p.locator("#cost-table td:nth-child(5)").all_text_contents()]
     assert vals == sorted(vals)

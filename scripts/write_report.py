@@ -1,6 +1,6 @@
 """Generate Markdown and standalone report sections from the same totals."""
 
-from common import DOCS
+from common import ARCHIVE
 from report_details import appendix_markdown
 
 
@@ -120,6 +120,6 @@ def overview(d):
 
 def write(d):
     sections = overview(d)
-    (DOCS / "2026-12-v1/report.md").write_text(
+    (ARCHIVE / "2026-12-v1/report.md").write_text(
         "\n".join(["# 한국어 LLM 비교평가 · 2026년 12월", "", *sections, appendix_markdown(d)]) + "\n"
     )

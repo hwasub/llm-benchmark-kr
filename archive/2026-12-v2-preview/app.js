@@ -343,7 +343,7 @@ function costMap() {
     key === "style"
       ? "공통 지적률"
       : key === "success"
-        ? "성공률"
+        ? "기준 충족률"
         : key === "quality"
           ? "종합"
           : data.categories[key];
@@ -444,7 +444,7 @@ function costMap() {
     const m = e.target.closest("button")?.dataset.cost;
     if (m) select(m);
   };
-  select(previous || edge[0].m);
+  select(previous || (data.models.includes("luna6") ? "luna6" : edge[0].m));
   const layout = () => arrangeCaptions(el);
   chartObserver?.disconnect();
   chartObserver = new ResizeObserver(layout);
@@ -461,21 +461,14 @@ function costs() {
     .map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`)
     .join("");
   const cutoff = Number(byId("threshold").value);
-  const rows = data.models
-    .map((m) => {
-      const r = models[m],
-        n =
-          cutoff === -1
-            ? r.success
-            : r.scores.filter((x) => x >= cutoff).length;
-      return { m, r, n, eff: n / r.usd };
-    })
-    .sort((a, b) => b.eff - a.eff || a.r.usd - b.r.usd);
-  const best = rows[0];
+  const rows = ordered(data.scores.overall.combined).map((m) => {
+    const r = models[m],
+      n =
+        cutoff === -1 ? r.success : r.scores.filter((x) => x >= cutoff).length;
+    return { m, r, n, eff: n / r.usd };
+  });
   const label =
-    cutoff === -1 ? "실사용 성공" : cutoff ? cutoff + "점 이상" : "완료";
-  byId("cost-note").textContent =
-    `${label} 답안 기준으로 ${data.names[best.m]}의 비용 효율이 가장 높습니다. ${best.n}건 ÷ ${money(best.r.usd, 6)} ≈ 1달러당 ${fixed(best.eff)}건입니다.`;
+    cutoff === -1 ? "기준 충족 답안" : cutoff ? cutoff + "점 이상" : "완료";
   byId("cost-table").innerHTML = table(
     [
       "모델",
@@ -508,26 +501,21 @@ function costs() {
       eff,
     ]),
   );
+  byId("cost-table")
+    .querySelector("th:nth-child(2)")
+    .setAttribute("aria-sort", "descending");
   byId("rates").innerHTML =
     '<p>단가는 100만 토큰당 금액입니다.</p><div class="scroll">' +
     table(
-      [
-        "모델",
-        "입력 단가",
-        "출력 단가",
-        "입력 비용",
-        "출력 비용",
-        "미채택 시도 비용",
-      ],
-      data.models.map((m) => [
+      ["모델", "입력 단가", "출력 단가", "입력 비용", "출력 비용"],
+      rows.map(({ m }) => [
         data.names[m],
         ...pricing.rates[m].map((x) => "$" + x),
         money(models[m].input_usd),
         money(models[m].output_usd),
-        money(models[m].unselected_usd),
       ]),
     ) +
-    "</div><p>미채택 비용은 본문 잘림 등으로 채택하지 못한 시도에서 발생했으며 입력과 출력 비용에 이미 포함했습니다.</p>";
+    "</div>";
 }
 
 function styleTable() {
@@ -537,7 +525,11 @@ function styleTable() {
   const all = data.style.overall;
   byId("style-overview").textContent =
     `완료 답안 ${thousands(all.completed)}개 가운데 두 검토자가 모두 문체를 지적한 답안은 ${all.both}개입니다. 그중 ${all.shared}개에서는 같은 구절에 같은 규칙을 적용했습니다.`;
-  const rows = Object.entries(data.style[mode]).map(([id, r]) => {
+  const ids = modelView
+    ? ordered(data.scores.overall.combined)
+    : Object.keys(data.categories);
+  const rows = ids.map((id) => {
+    const r = data.style[mode][id];
     const top = Object.entries(r.rules)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 2)
@@ -687,7 +679,7 @@ async function compare() {
     }
     const u = s.usage;
     el.innerHTML =
-      `<p class="small">입력 ${thousands(u.input)} · 출력 ${thousands(u.output)}토큰 · ${money(u.usd, 6)} (재시도 포함)</p><div class="judgment"><b>${fixed(s.combined)}점</b><span>${data.judges.neon ? "세" : "두"} 채점자 평균</span></div><div class="flag">${s.success ? "실사용 성공" : "실사용 기준 미달"} · ${s.critical ? "중대 오류" : "중대 오류 합의 없음"}</div><p class="small">자동 검사　${esc(s.checks.errors.join(" · ") || "통과")}　/　${s.checks.lengths.join(" · ")}자</p>` +
+      `<p class="small">입력 ${thousands(u.input)} · 출력 ${thousands(u.output)}토큰 · ${money(u.usd, 6)} (재시도 포함)</p><div class="judgment"><b>${fixed(s.combined)}점</b><span>${data.judges.neon ? "세" : "두"} 채점자 평균</span></div><div class="flag">${s.success ? "기준 충족 답안" : "기준 미달"} · ${s.critical ? "중대 오류" : "중대 오류 합의 없음"}</div><p class="small">자동 검사　${esc(s.checks.errors.join(" · ") || "통과")}　/　${s.checks.lengths.join(" · ")}자</p>` +
       s.turns
         .map(
           (t, n) =>
@@ -765,9 +757,6 @@ function statistics() {
   byId("stat-note").textContent =
     `신뢰구간은 영역별 원자료를 10,000회 재표집해 계산했습니다.`;
 }
-function historyTable(old){
- byId("previous").innerHTML=table(["모델","기존 12월판","개정판 예비 평가"],ordered(data.scores.overall.combined).map(m=>[data.names[m],old.scores.overall.combined[m].toFixed(2),data.scores.overall.combined[m].toFixed(2)]))
-}
 function audit() {
   const order = ordered(data.scores.overall.combined),
     v = data.verification;
@@ -780,13 +769,13 @@ function audit() {
     "success-table",
     [
       "모델",
-      "성공률",
-      "성공 답안",
+      "기준 충족률",
+      "기준 충족 답안",
       "중대 오류율",
       "자동 통과율",
       "만점률",
-      "성공당 비용",
-      "성공 / $1",
+      "충족 답안당 비용",
+      "충족 답안 / $1",
     ],
     order.map((m) => {
       const u = data.cost.models[m],
@@ -1063,7 +1052,6 @@ async function start() {
   styleTable();
   costs();
   costMap();
-  const history = load("../2026-12-v1/summary.json");
   if (data.judges.neon) samples = await load("samples.json");
   const comparison = compare();
   if (!data.judges.neon) styleEvidence = await load("evidence.json");
@@ -1071,7 +1059,7 @@ async function start() {
   byId("evidence").onclick = openAnswer;
   evidence();
   await comparison;
-  historyTable(await history);
+  document.documentElement.dataset.ready = "true";
   if (location.hash) byId(location.hash.slice(1))?.scrollIntoView();
 }
 start().catch((e) => {
