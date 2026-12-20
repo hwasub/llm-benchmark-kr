@@ -1,0 +1,22 @@
+{
+  "models": 8,
+  "cases": 22,
+  "answers": 352,
+  "turns": 416,
+  "reviewed": 83,
+  "initial": 1056,
+  "style": 704,
+  "judges": {
+    "astra": "gpt-6-astra",
+    "fable": "claude-fable-5-1",
+    "neon": "gemini-4-neon"
+  },
+  "unmetered": 0,
+  "rounds": 10000,
+  "success": 299,
+  "critical": 6,
+  "checks_failed": 19,
+  "legacy": 0,
+  "edition": "pilot",
+  "sha256": "f000af724aecbffcd8cff19a7d99c66fb2964e2fbd63ad2b6333f7ef9d820e90"
+}

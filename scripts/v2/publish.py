@@ -1,0 +1,403 @@
+"""Render the revised edition from validated records. Does not deploy or contact services."""
+
+import argparse, csv, hashlib, json, shutil
+from pathlib import Path
+from collections import defaultdict
+from protocol import *
+from results import report, frontier
+from common import ROOT, DOCS
+from render_report import page, markdown, esc
+from write_report import table
+from style_results import notes
+from aggregate import CATEGORIES
+
+V = BENCH / "v2"
+
+
+def dump(dest, data):
+    dest.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+
+
+def paper(title, body, links="", prefix=""):
+    return page(title, body, "2026년 12월 개정판", prefix, links).replace(
+        "style.css?v=20261220-25c", "style.css?v=dec-v2"
+    )
+
+
+def number(v):
+    return f"{v:.2f}"
+
+
+def tables(d):
+    g = d["scores"]["overall"]
+    models = sorted(d["models"], key=g["combined"].get, reverse=True)
+    headings = [
+        "모델",
+        "종합",
+        "95% 하한",
+        "95% 상한",
+        "Astra",
+        "Fable",
+        "Neon",
+        "성공률 (%)",
+        "중대 오류율 (%)",
+        "공통 지적률 (%)",
+        "전체 입력",
+        "출력",
+        "일반 단가 기준 비용 USD",
+        "성공 건수",
+        "성공당 비용 USD",
+        "1달러당 성공",
+        "90점 이상",
+        "1달러당 90점 이상",
+        "신규 문항",
+        "재채점한 기존 문항",
+        "재검토",
+        "반복 차이",
+        "만점률 (%)",
+        "문항 제외 최저 순위",
+        "문항 제외 최고 순위",
+        *CATEGORIES.values(),
+    ]
+    data = []
+    for m in models:
+        u = d["cost"]["models"][m]
+        r = d["reliability"][m]
+        data.append(
+            [
+                d["names"][m],
+                *(
+                    round(v, 4)
+                    for v in [
+                        g["combined"][m],
+                        *d["ci"][m],
+                        *[g[j][m] for j in JUDGES],
+                        r["success"],
+                        r["critical"],
+                        d["style"]["models"][m]["shared_rate"],
+                    ]
+                ),
+                u["input"],
+                u["output"],
+                u["usd"],
+                u["success"],
+                u["per_success"],
+                round(u["success"] / u["usd"], 2),
+                u["qualifying"],
+                round(u["per_dollar"], 2),
+                round(r["fresh"], 4),
+                round(r["tiers"]["기존"], 4) if "기존" in r["tiers"] else None,
+                r["reviewed"],
+                round(r["repeat_mae"], 4),
+                round(r["perfect"], 4),
+                max(r["span"]),
+                min(r["span"]),
+                *[round(v[m], 4) for v in d["category_scores"]["combined"].values()],
+            ]
+        )
+    return headings, data
+
+
+def audit(d, dest):
+    lines = ["## 채점자별 결과", ""]
+    lines += table(
+        [
+            "채점자",
+            "평균",
+            "표준편차",
+            "만점률",
+            "중대 오류율",
+            "90점 이상",
+            "다른 두 명 평균과 절대 차이",
+        ],
+        [
+            [
+                JUDGES[j],
+                number(v["avg"]),
+                number(v["sd"]),
+                number(v["perfect"]) + "%",
+                number(v["critical"]) + "%",
+                v["pass90"],
+                number(v["absolute"]),
+            ]
+            for j, v in d["judges"].items()
+        ],
+    )
+    lines += ["## 일치도", ""]
+    lines += table(
+        ["조합", "순위 상관", "평균 절대 차이", "통과 판정 일치", "중대 오류 일치"],
+        [
+            [
+                pair,
+                round(v["rho"], 3),
+                number(v["mae"]),
+                number(v["pass90"]) + "%",
+                number(v["critical"]) + "%",
+            ]
+            for pair, v in d["agreement"].items()
+        ],
+    )
+    lines += ["## 채점자별 비용과 품질", ""]
+    for j, v in d["judges"].items():
+        lines += [f"**{JUDGES[j]}**　" + " · ".join(d["names"][m] for m in v["frontier"]), ""]
+    lines += ["## 순서와 표현의 영향", ""]
+    if d.get("experiment"):
+        lines += [
+            "이전 판에서 영역마다 한 문항씩 선택해 문항당 답안 4개를 추출했습니다. 같은 채점자에게 같은 순서로 다시 제시하거나 순서를 뒤집고, 하나씩 따로 제시했습니다. 아래 값은 첫 채점 대비 평균 절대 차이입니다. 각 조건에서 48건을 비교했습니다.",
+            "",
+        ]
+        lines += table(
+            ["채점자", "동일 조건 반복", "순서 반전", "단독 채점"],
+            [
+                [JUDGES[j], *[number(v[k]["mean"]) for k in ["repeat", "reverse", "single"]]]
+                for j, v in d["experiment"].items()
+            ],
+        )
+        lines += [
+            "안내문 6개에 대해 평이한 표현과 장문, 격식을 높인 표현을 비교했습니다. 양수이면 해당 변형의 평균 점수가 높습니다. 문체와 길이가 독립적으로 통제되지 않아 차이만으로 편향을 확정할 수 없습니다.",
+            "",
+        ]
+        lines += table(
+            ["채점자", "장문 − 원문", "격식체 − 원문"],
+            [
+                [JUDGES[j], number(v["long"]["mean"]), number(v["formal"]["mean"])]
+                for j, v in d["experiment"].items()
+            ],
+        )
+    else:
+        lines += ["추가 대조 실험은 별도로 검증합니다.", ""]
+    lines += [
+        "## 해석 범위",
+        "",
+        "채점자들의 일치 정도와 사람의 판단에 대한 정확도는 다릅니다. 동일 제공사를 뺀 결과에는 채점자의 엄격도와 모델 구성 차이도 반영됩니다. [블라인드 검토 화면](panel.html)에서 독립 검토용 자료를 확인할 수 있습니다.",
+        "",
+    ]
+    body = markdown("\n".join(lines))[0]
+    (dest / "reliability.html").write_text(
+        paper(
+            "채점 신뢰도",
+            f'<article class="section report-body">{body}</article>',
+            '<a href="./#audit">비교표 ↗</a><a href="panel.html">블라인드 검토 ↗</a>',
+        )
+    )
+    return lines
+
+
+def write_reports(d, dest):
+    v = d["verification"]
+    names = d["names"]
+    h, rows = tables(d)
+    with (dest / "results.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(h)
+        writer.writerows(rows)
+    stats = audit(d, dest)
+    lines = [
+        "## 종합 결과",
+        "",
+        f"{v['models']}개 모델 · {v['cases']}문항 · {v['answers']:,}개 답안 · {v['reviewed']:,}개 재검토",
+        "",
+    ]
+    lines += table(h[:10], [[r[0], *[number(x) for x in r[1:10]]] for r in rows])
+    lines += [
+        "## 비용과 실사용 성공",
+        "",
+        "공식 일반 입력 단가에 모든 입력 토큰을 한 번씩 반영합니다. 추론을 포함한 출력과 사용량이 확인된 생성 재시도를 합산했습니다. 금액은 미국 달러 기준입니다.",
+        "",
+    ]
+    lines += table(
+        ["모델", "입력", "출력", "달러", "성공 건수", "성공당 달러", "1달러당 성공"],
+        [
+            [r[0], r[10], r[11], f"{r[12]:.6f}", r[13], f"{r[14]:.7f}" if r[14] else "—", r[15]]
+            for r in rows
+        ],
+    )
+    lines += ["## 영역별 점수", ""] + table(
+        ["모델", *CATEGORIES.values()], [[r[0], *[number(x) for x in r[-12:]]] for r in rows]
+    )
+    lines += ["## 반복과 문항 구성", ""] + table(
+        [
+            "모델",
+            "신규 문항",
+            "기존 문항 재채점",
+            "재검토 건수",
+            "반복 차이",
+            "만점률 (%)",
+            "한 문항 제외 순위",
+        ],
+        [
+            [
+                r[0],
+                number(r[18]),
+                number(r[19]) if r[19] is not None else "—",
+                r[20],
+                number(r[21]),
+                number(r[22]),
+                f"{r[24]}~{r[23]}",
+            ]
+            for r in rows
+        ],
+    )
+    lines += ["## 문체 점검", ""] + table(
+        ["모델", "Astra", "Fable", "두 검토자", "공통 지적", "1천 자당", "지적 여부 일치"],
+        [
+            [
+                names[m],
+                s["astra"],
+                s["fable"],
+                s["both"],
+                s["shared"],
+                number(s["per_1000"]),
+                number(s["agreement"]) + "%",
+            ]
+            for m, s in d["style"]["models"].items()
+        ],
+    )
+    lines += stats
+    lines += [
+        "## 모델 간 점수 차이",
+        "",
+        "쌍별 95% 구간과 Holm 보정 p값을 표시합니다. 보정은 전체 모델 쌍에 적용했습니다.",
+        "",
+    ]
+    lines += table(
+        ["앞 모델", "뒤 모델", "평균 차이", "하한", "상한", "보정 p"],
+        [
+            [
+                names[a],
+                names[b],
+                number(d["common_case_scores"][a] - d["common_case_scores"][b]),
+                *[number(x) for x in bounds],
+                round(d["adjusted_p"][pair], 5),
+            ]
+            for pair, bounds in d["pairwise_ci"].items()
+            for a, b in [pair.split("-")]
+        ],
+    )
+    body, headings = markdown("\n".join(lines))
+    contents = "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for level, t, a in headings)
+    route = dest / "answers"
+    route.mkdir(exist_ok=True)
+    bycase = defaultdict(list)
+    for s in d["samples"]:
+        bycase[s["case_id"]].append(s)
+    links = []
+    md = ["# 한국어 LLM 비교평가 · 2026년 12월 개정판", "", *lines, "## 문항별 답안", ""]
+    for category, title in d["categories"].items():
+        cases = [c for c in d["cases"] if c["category"] == category]
+        parts = []
+        for c in cases:
+            cid = c["id"]
+            links.append(
+                f'<li><a href="answers/{category}.html#{cid}">{title} · {esc(c["title"])}</a></li>'
+            )
+            parts.append(
+                f'<section id="{cid}" class="section appendix-case"><h3>{esc(c["title"])}</h3><p>{c["tier"]} 문항</p>'
+            )
+            md += ["### " + title + " · " + c["title"], ""]
+            for i, prompt in enumerate([c["prompt"], *c["turns"]], 1):
+                parts.append(f'<h4>{i}턴 요청</h4><p class="output prompt-text">{esc(prompt)}</p>')
+                md += [f"**{i}턴 요청**", "", prompt, ""]
+            parts.append("<ul>" + "".join("<li>" + esc(ch) + "</li>" for ch in c["checks"]) + "</ul>")
+            md += ["- " + ch for ch in c["checks"]] + [""]
+            for s in sorted(bycase[cid], key=lambda x: (x["model"], x["repeat"])):
+                key = f"{cid}-{s['model']}-{s['repeat']}"
+                head = f"{names[s['model']]} · {s['repeat']}회 · {number(s['combined'])}점"
+                desc = (
+                    ("실사용 성공" if s["success"] else "실사용 기준 미달")
+                    + " · 자동 검사 "
+                    + (" / ".join(s["checks"]["errors"]) or "통과")
+                )
+                parts.append(
+                    f'<article id="{key}" class="result-unit"><h4>{esc(head)}</h4><p>{esc(desc)}</p>'
+                )
+                md += ["#### " + head, "", desc, ""]
+                for t in s["turns"]:
+                    parts.append('<pre class="output answer-text">' + esc(t["text"]) + "</pre>")
+                    fence = "`" * max(
+                        3, 1 + max((len(x) for x in re.findall(r"`+", t["text"])), default=0)
+                    )
+                    md += [fence, t["text"], fence, ""]
+                for j, g in s["grades"].items():
+                    text = (
+                        f"{JUDGES[j]} · {number(g['total'])}점 · "
+                        + " / ".join(map(str, g["scores"]))
+                        + "　"
+                        + g["reason"]
+                    )
+                    if g["critical"]:
+                        text += "　중대 오류 " + g["critical"]
+                    if g["reviewed"]:
+                        text += f"　최초 {number(g['initial_total'])}점"
+                    parts.append('<p class="judge-rationale">' + esc(text) + "</p>")
+                    md += [esc(text), ""]
+                for note in notes(s):
+                    parts.append('<p class="small">' + esc(note) + "</p>")
+                    md += [esc(note), ""]
+                parts.append("</article>")
+            parts.append("</section>")
+        (route / (category + ".html")).write_text(
+            paper(
+                title, "".join(parts), '<a href="../report.html#appendix">문항 목록 ↗</a>', prefix="../"
+            )
+        )
+    (dest / "report.md").write_text("\n".join(md) + "\n")
+    html = f'<section class="section report-toc"><h2>목차</h2><ol>{contents}<li><a href="#appendix">문항별 답안</a></li></ol></section><article class="section report-body">{body}</article><section class="section" id="appendix"><h2>문항별 답안과 채점 근거</h2><ol class="case-toc">{"".join(links)}</ol></section>'
+    (dest / "report.html").write_text(
+        paper(
+            "한국어 LLM 비교평가",
+            html,
+            '<a href="#appendix">문항별 답안 ↓</a><a href="results.csv" download>CSV ↓</a><a href="report.json" download>JSON ↓</a>',
+        )
+    )
+
+
+def render(d, dest):
+    dest.mkdir(parents=True, exist_ok=True)
+    for p in (V / "web").iterdir():
+        if p.is_file():
+            shutil.copyfile(p, dest / p.name)
+    dump(dest / "report.json", d)
+    dump(dest / "summary.json", {k: v for k, v in d.items() if k != "samples"})
+    dump(dest / "samples.json", d["samples"])
+    save(dest / "verification.json", d["verification"])
+    save(dest / "cases.json", d["cases"])
+    write_reports(d, dest)
+    body = (
+        ""
+        if d["verification"].get("edition") == "pilot"
+        else markdown((V / "methodology.md").read_text())[0]
+    )
+    (dest / "methodology.html").write_text(
+        paper(
+            "평가 방법",
+            f'<article class="section report-body">{body}</article>',
+            '<a href="cases.json">문항</a><a href="rubric.json">채점표</a><a href="style-guide.html">문체 기준</a><a href="reliability.html">채점 신뢰도</a>',
+        )
+    )
+
+
+def build(source, dest):
+    if not __debug__:
+        raise RuntimeError("Validation requires assertions")
+    path = V / "cases.json"
+    manifest = read(V / "manifest.json")
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest["sha256"]
+    cases = read(path)
+    rows = [json.loads(s) for s in source.read_text().splitlines()]
+    assert len(cases) == 120 and len(rows) == 6000
+    result = report(cases, rows)
+    result["verification"].update(
+        sha256=hashlib.sha256(source.read_bytes()).hexdigest(), cases_sha256=manifest["sha256"]
+    )
+    result["experiment"] = read(V / "experiment.json")
+    render(result, dest)
+    print(result["verification"])
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--source", type=Path, default=ROOT / "data/v2/answers.jsonl")
+    p.add_argument("--dest", type=Path, default=DOCS)
+    a = p.parse_args()
+    build(a.source, a.dest)

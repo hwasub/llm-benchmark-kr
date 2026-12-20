@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>채점 신뢰도 · 한국어 LLM 비교평가</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=dec-v2"><link rel="stylesheet" href="report.css">
+<script defer src="sort.js"></script></head>
+<body id="top"><header><nav><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">LLM Benchmark <b>KR</b></a>
+<a href="./">결과 비교</a></nav>
+<div class="paper-cover"><p class="edition">2026년 12월 개정판 예비 평가</p><h1>채점 신뢰도</h1></div>
+<div class="links"><a href="./#audit">비교표 ↗</a><a href="../panel.html">블라인드 검토 ↗</a></div></header>
+<main><article class="section report-body"><h2 id="report-section-1">채점자별 결과</h2><div class="scroll"><table><thead><tr><th scope="col">채점자</th><th scope="col">평균</th><th scope="col">표준편차</th><th scope="col">만점률</th><th scope="col">중대 오류율</th><th scope="col">90점 이상</th><th scope="col">다른 두 명 평균과 절대 차이</th></tr></thead><tbody><tr><td>gpt-6-astra</td><td>98.05</td><td>4.03</td><td>73.58%</td><td>1.42%</td><td>334</td><td>2.83</td></tr><tr><td>claude-fable-5-1</td><td>94.86</td><td>9.20</td><td>55.11%</td><td>1.70%</td><td>295</td><td>2.63</td></tr><tr><td>gemini-4-neon</td><td>95.87</td><td>8.48</td><td>65.62%</td><td>1.42%</td><td>307</td><td>1.86</td></tr></tbody></table></div><h2 id="report-section-2">일치도</h2><div class="scroll"><table><thead><tr><th scope="col">조합</th><th scope="col">순위 상관</th><th scope="col">평균 절대 차이</th><th scope="col">통과 판정 일치</th><th scope="col">중대 오류 일치</th></tr></thead><tbody><tr><td>astra-fable</td><td>0.992</td><td>3.40</td><td>88.92%</td><td>99.72%</td></tr><tr><td>astra-neon</td><td>0.896</td><td>2.38</td><td>91.76%</td><td>99.43%</td></tr><tr><td>fable-neon</td><td>0.881</td><td>2.26</td><td>94.32%</td><td>99.72%</td></tr></tbody></table></div><h2 id="report-section-3">채점자별 비용과 품질</h2><p><strong>gpt-6-astra</strong>　Solar Mini 4.5 · GPT-6 Luna · MiniMax M4 · GPT-6.3 Astra</p><p><strong>claude-fable-5-1</strong>　Solar Mini 4.5 · GPT-6 Luna · MiniMax M4 · GPT-6.3 Astra</p><p><strong>gemini-4-neon</strong>　Solar Mini 4.5 · GPT-6 Luna · Mistral 5 Flash · MiniMax M4 · GPT-6.3 Astra · Claude Fable 5.2</p><h2 id="report-section-4">순서와 표현의 영향</h2><p>추가 대조 실험은 별도로 검증합니다.</p><h2 id="report-section-5">해석 범위</h2><p>채점자들의 일치 정도와 사람의 판단에 대한 정확도는 다릅니다. 동일 제공사를 뺀 결과에는 채점자의 엄격도와 모델 구성 차이도 반영됩니다. <a href="../panel.html">블라인드 검토 화면</a>에서 독립 검토용 자료를 확인할 수 있습니다.</p></article></main>
+<footer><a href="./">결과 비교</a><a href="methodology.html">평가 방법</a><a href="#top">맨 위로 ↑</a></footer></body></html>

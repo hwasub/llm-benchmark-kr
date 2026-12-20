@@ -138,7 +138,7 @@ def normalized(row):
     calls = []
     for i, turn in enumerate(row["turns"], 1):
         for n, a in enumerate(turn["attempts"]):
-            if "usage" not in a:
+            if not a.get("usage"):
                 continue
             inp, cached, output = tokens(a["usage"])
             calls.append(
