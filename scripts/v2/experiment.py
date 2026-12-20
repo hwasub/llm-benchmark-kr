@@ -7,7 +7,7 @@ from judging import grade, Pause
 from panel import sample
 from uuid import uuid4
 
-BASE = RUN / "v2/lab"
+BASE = RUN / "v2/lab-astra63"
 
 
 def controls():

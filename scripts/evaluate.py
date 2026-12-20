@@ -35,8 +35,8 @@ STYLE = """장르와 문맥을 고려해 규칙에 해당하는 뚜렷한 편집
 turn은 1부터 시작합니다. quote는 해당 턴 답안의 연속된 4~120자를 정확히 인용하세요."""
 
 
-def ask(judge, prompt):
-    model = JUDGES[judge]
+def ask(judge, prompt, *, model=None):
+    model = model or JUDGES[judge]
     if judge == "astra":
         cmd = [
             "codex",

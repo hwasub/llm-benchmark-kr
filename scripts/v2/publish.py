@@ -8,6 +8,7 @@ from protocol import *
 from results import report
 from metrics import compare_metrics
 from selection import validate
+from regrade import comparison
 from common import ROOT, DOCS
 from render_report import page, markdown, esc
 from write_report import table
@@ -23,12 +24,21 @@ def dump(dest, data):
 
 def paper(title, body, links="", prefix=""):
     return page(title, body, "2026년 12월", prefix, links).replace(
-        "style.css?v=20261220-25c", "style.css?v=dec-metrics-2"
+        "style.css?v=20261220-25c", "style.css?v=dec-astra63"
     )
 
 
 def number(v):
     return f"{v:.2f}"
+
+
+def judge_label(d, key):
+    model = d["verification"]["judges"][key]
+    return {
+        "gpt-6-astra": "GPT-6 Astra",
+        "gpt-6.3-astra": "GPT-6.3 Astra",
+        "claude-fable-5-1": "Claude Fable 5.1",
+    }.get(model, model)
 
 
 def tables(d):
@@ -40,7 +50,7 @@ def tables(d):
         "원점수" if paired else "종합",
         "95% 하한",
         "95% 상한",
-        "Astra",
+        "GPT-6.3 Astra" if paired else "Astra",
         "Fable",
         "채점자 평균 절대 차이" if paired else "Neon",
         "기준 충족률 (%)",
@@ -106,7 +116,7 @@ def tables(d):
     return headings, data
 
 
-LABELS = {"prior": "기존 검증", "split": "판정 불일치", "control": "무작위 대조군"}
+LABELS = {"prior": "기존 검증", "split": "교체 전 불일치", "control": "교체 전 일치 대조군"}
 
 
 def verification_text(d):
@@ -116,9 +126,9 @@ def verification_text(d):
     lines = [
         "## Neon으로 다시 확인한 답안",
         "",
-        "원점수는 Astra와 Fable의 최초 점수를 같은 비중으로 평균했습니다. Neon은 모델명과 기존 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
+        "원점수에는 GPT-6.3 Astra와 Claude Fable 5.1의 점수를 절반씩 반영했습니다. Neon은 모델명과 기존 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
         "",
-        "기존 검증은 먼저 채점된 2,110건입니다. 나머지 3,890건에서 90점 통과 여부나 중대 오류 판단이 서로 다른 답안을 모두 골랐습니다. 두 판단이 모두 일치한 답안은 같은 79개 문항에서 무작위로 3건씩 뽑았습니다. 표본마다 선정 방식이 달라 단순 합산한 비율을 전체에 적용할 수 없습니다.",
+        "Neon 검증 표본은 교체 전에 정했습니다. 먼저 확보한 2,110건 외에 GPT-6 Astra와 Fable의 90점 통과 여부나 중대 오류 판정이 갈린 697건과, 같은 79개 문항에서 두 판단이 일치한 답안 3건씩을 뽑았습니다. 불일치와 일치는 교체 당시의 표본 구분이며, 변화율은 GPT-6.3 Astra 기준으로 다시 계산했습니다. 표본마다 선정 방식이 달라 단순 합산한 비율을 전체에 적용할 수 없습니다.",
         "",
     ]
     lines += table(
@@ -167,7 +177,7 @@ def audit(d, dest):
         ],
         [
             [
-                JUDGES[j],
+                judge_label(d, j),
                 number(v["avg"]),
                 number(v["sd"]),
                 number(v["perfect"]) + "%",
@@ -178,6 +188,34 @@ def audit(d, dest):
             for j, v in d["judges"].items()
         ],
     )
+    if paired and d.get("regrade"):
+        change = d["regrade"]
+        lines += [
+            "## 채점자를 바꾸면 점수가 얼마나 달라지나요?",
+            "",
+            "답안과 순서, 채점 기준은 그대로 두고 GPT-6 Astra를 GPT-6.3 Astra로 교체했습니다. 아래는 Astra 단독 점수입니다. 답안 간 표준편차는 6,000개 답안에서, 모델 간 표준편차는 25개 모델의 평균 점수에서 계산했습니다.",
+            "",
+        ]
+        lines += table(
+            ["채점자", "평균", "답안 간 표준편차", "모델 간 표준편차", "만점 수", "Fable과 평균 절대차"],
+            [
+                [
+                    label,
+                    number(v["mean"]),
+                    number(v["answer_sd"]),
+                    number(v["model_sd"]),
+                    v["perfect"],
+                    number(v["fable_mae"]),
+                ]
+                for label, v in [("GPT-6 Astra", change["before"]), ("GPT-6.3 Astra", change["after"])]
+            ],
+        )
+        lines += [
+            f"점수가 달라진 답안은 {change['changed']:,}개이고 전체 답안의 평균 절대 차이는 {change['mae']:.2f}점입니다. Fable과 절반씩 합친 원점수로 90점 이상 여부가 바뀐 답안은 {change['combined_flips']:,}개입니다. 이 중 {change['fell_below_90']:,}개는 90점 미만으로 내려갔고 {change['reached_90']:,}개는 90점 이상으로 올라갔습니다. 같은 채점자를 다시 실행해도 차이가 생길 수 있습니다.",
+            "",
+            "GPT-6.3 Astra는 평가 대상에도 포함됩니다. 답안에 모델명을 표시하지 않았지만 자기 모델의 답안을 더 좋게 평가할 가능성이 있습니다. 같은 제공사의 채점자를 제외한 결과도 함께 확인하세요.",
+            "",
+        ]
     lines += ["## 일치도", ""]
     lines += [
         "모델별 종합 점수의 스피어만 순위 상관을 구할 때 동점에는 평균 순위를 썼습니다. 나머지 열은 같은 답안에 대한 판단을 비교합니다.",
@@ -279,20 +317,34 @@ def audit(d, dest):
         lines += ["이 표본에서 조건에 맞는 반복 표현은 없었습니다.", ""]
     lines += ["## 채점자별 비용과 품질", ""]
     for j, v in d["judges"].items():
-        lines += [f"**{JUDGES[j]}**　" + " · ".join(d["names"][m] for m in v["frontier"]), ""]
+        lines += [
+            f"**{judge_label(d, j)}**　" + " · ".join(d["names"][m] for m in v["frontier"]),
+            "",
+        ]
     lines += ["## 순서와 표현의 영향", ""]
     if d.get("experiment"):
         lines += [
-            "각 영역의 첫 문항에서 무작위로 뽑은 답안 4개씩을 Astra와 Fable에 제시했습니다. 48개 답안에 대해 처음과 같은 순서로 다시 채점하거나, 순서를 뒤집거나, 한 개씩 따로 채점했습니다. 각 열은 첫 채점과의 평균 절대 점수 차이입니다. 같은 순서에서도 점수가 바뀔 수 있어 순서를 뒤집었을 때의 변동 전체를 순서 탓으로 볼 수 없습니다.",
+            "각 영역의 첫 문항에서 무작위로 뽑은 답안 4개씩을 두 채점자에게 제시했습니다. 48개 답안에 대해 처음과 같은 순서로 다시 채점하거나, 순서를 뒤집거나, 한 개씩 따로 채점했습니다. 각 열은 첫 채점과의 평균 절대 점수 차이입니다. 같은 순서에서도 점수가 바뀔 수 있어 순서를 뒤집었을 때의 변동 전체를 순서 탓으로 볼 수 없습니다.",
             "",
         ]
         lines += table(
             ["채점자", "동일 조건 반복", "순서 반전", "단독 채점"],
             [
-                [JUDGES[j], *[number(v[k]["mean"]) for k in ["repeat", "reverse", "single"]]]
+                [
+                    judge_label(d, j),
+                    *[number(v[k]["mean"]) for k in ["repeat", "reverse", "single"]],
+                ]
                 for j, v in d["experiment"].items()
             ],
         )
+        if paired:
+            old = d["regrade"]["previous_experiment"]
+            current = d["experiment"]["astra"]
+            changed = [sum(gap != 0 for gap in v["repeat"]["values"]) for v in (old, current)]
+            lines += [
+                f"같은 48개 답안을 같은 순서로 두 번 채점했을 때 평균 절대 차이는 [교체 전 GPT-6 Astra](https://github.com/hwasub/llm-benchmark-kr/blob/main/benchmark/v2/experiment-pilot.json)가 {old['repeat']['mean']:.2f}점, GPT-6.3 Astra가 {current['repeat']['mean']:.2f}점이었습니다. 두 번의 점수가 달랐던 답안은 각각 {changed[0]}개와 {changed[1]}개였습니다. 이 실험은 같은 답안을 다시 읽을 때 생기는 변동을 측정합니다. 48개 표본에서 관찰한 차이가 다른 답안에서도 나타날지는 알 수 없습니다.",
+                "",
+            ]
         lines += [
             "이 실험은 별도 표본으로 진행했으며 순위에 반영하지 않습니다. [조건별 점수와 차이](https://github.com/hwasub/llm-benchmark-kr/blob/main/benchmark/v2/experiment.json)를 공개합니다.",
             "",
@@ -304,7 +356,7 @@ def audit(d, dest):
         lines += table(
             ["채점자", "장문 − 원문", "격식체 − 원문"],
             [
-                [JUDGES[j], number(v["long"]["mean"]), number(v["formal"]["mean"])]
+                [judge_label(d, j), number(v["long"]["mean"]), number(v["formal"]["mean"])]
                 for j, v in d["experiment"].items()
             ],
         )
@@ -346,7 +398,7 @@ def write_reports(d, dest):
     ]
     if paired:
         lines += [
-            "T점수는 채점자별 표준화 후 Astra 40%, Fable 60%를 적용했습니다. 상대 승률은 같은 문항에서 두 채점자의 승률을 평균합니다. 동점은 절반씩 반영합니다. 두 지표 모두 12월의 25개 모델을 기준으로 합니다.",
+            "T점수는 채점자별 표준화 후 GPT-6.3 Astra 40%, Fable 60%를 적용했습니다. 상대 승률은 같은 문항에서 두 채점자의 승률을 평균합니다. 동점은 절반씩 반영합니다. 두 지표 모두 12월의 25개 모델을 기준으로 합니다.",
             "",
         ]
         lines += table(
@@ -403,11 +455,19 @@ def write_reports(d, dest):
     lines += ["## 문체 점검", ""]
     if paired:
         lines += [
-            "모든 모델에서 두 검토자의 기록이 갖춰진 69문항만 비교했습니다. 모델당 138개 답안입니다. 문체 지적은 점수에 반영하지 않았습니다.",
+            "별도 문체 점검은 기존 GPT-6 Astra와 Claude Fable 5.1의 검토 기록이 모든 모델에 있는 69문항만 비교했습니다. 모델당 138개 답안입니다. 문체 지적은 점수에 반영하지 않았습니다.",
             "",
         ]
     lines += table(
-        ["모델", "Astra", "Fable", "두 검토자", "공통 지적", "1천 자당", "지적 여부 일치"],
+        [
+            "모델",
+            "GPT-6 Astra" if paired else "Astra",
+            "Fable",
+            "두 검토자",
+            "공통 지적",
+            "1천 자당",
+            "지적 여부 일치",
+        ],
         [
             [
                 names[m],
@@ -499,7 +559,7 @@ def write_reports(d, dest):
                     md += [fence, re.sub(r"[ \t]+$", "", t["text"], flags=re.M), fence, ""]
                 for j, g in s["grades"].items():
                     text = (
-                        f"{JUDGES[j]} · {number(g['total'])}점 · "
+                        f"{judge_label(d, j)} · {number(g['total'])}점 · "
                         + " / ".join(map(str, g["scores"]))
                         + "　"
                         + g["reason"]
@@ -519,7 +579,7 @@ def write_reports(d, dest):
                     )
                     parts.append('<p class="small">' + esc(line) + "</p>")
                     md += [esc(line), ""]
-                for note in notes(s) if s.get("style") else ["문체 미점검"]:
+                for note in notes(s, astra_label="GPT-6 Astra") if s.get("style") else ["문체 미점검"]:
                     parts.append('<p class="small">' + esc(note) + "</p>")
                     md += [esc(note), ""]
                 parts.append("</article>")
@@ -544,9 +604,11 @@ def write_score_guide(d, dest):
     body = (V / "score-guide.html").read_text()
     labels = ["한국어 자연스러움", "정확성과 충실성", "구성", "문체", "지시 준수"]
     dimensions = []
+    gaps = []
     judges = ("astra", "fable")
     for i, label in enumerate(labels):
         averages = [mean(s["grades"][j]["scores"][i] for s in d["samples"]) for j in judges]
+        gaps.append(averages[0] - averages[1])
         dimensions.append(
             f"<tr><th scope='row'>{label}</th><td>{averages[0]:.3f}</td><td>{averages[1]:.3f}</td></tr>"
         )
@@ -571,6 +633,13 @@ def write_score_guide(d, dest):
         <div><dt>합산 후 표준화</dt><dd>({weighted:.3f} − {final["mean"]:.0f}) ÷ {final["sd"]:.4f} ≈ {last_z:.4f}</dd></div>
         <div><dt>T점수</dt><dd>50 + 10 × ({last_z:.4f}) ≈ {t[m]:.2f}</dd></div>
         </dl></div>""")
+    width = max(s["sd"] for s in scale.values())
+    for judge in judges:
+        for key in ("mean", "sd"):
+            body = body.replace(f"__{judge}_{key}__", number(scale[judge][key]))
+        body = body.replace(f"__{judge}_width__", number(100 * scale[judge]["sd"] / width))
+    for i in (1, 2, 3):
+        body = body.replace(f"__gap{i}__", number(abs(gaps[i])))
     body = (
         body.replace("__DIMENSIONS__", "".join(dimensions))
         .replace("__OPTIONS__", "".join(options))
@@ -640,10 +709,14 @@ def build(source, dest):
     rows = [json.loads(s) for s in source.read_text().splitlines()]
     assert len(cases) == 120 and len(rows) == 6000
     result = report(cases, rows, paired=True)
+    result["regrade"] = comparison({c["id"]: c for c in cases}, rows, result["samples"])
     result["metrics"] = compare_metrics(result, read(V / "reference-models.json"))
     result["validation"] = validate({c["id"]: c for c in cases}, rows, result["samples"])
     result["verification"].update(
         edition="2026-12",
+        style_judges=LOCAL,
+        neon_selection_judges=LOCAL,
+        prompt_batches=831,
         neon={k: x["n"] for k, x in result["validation"]["groups"].items()},
         style_matched=result["style"]["overall"]["completed"],
     )
@@ -652,6 +725,9 @@ def build(source, dest):
         sha256=hashlib.sha256(source.read_bytes()).hexdigest(), cases_sha256=manifest["sha256"]
     )
     result["experiment"] = read(V / "experiment.json")
+    previous = read(V / "experiment-pilot.json")
+    assert previous["fable"] == result["experiment"]["fable"]
+    result["regrade"]["previous_experiment"] = previous["astra"]
     render(result, dest)
     print(result["verification"])
 

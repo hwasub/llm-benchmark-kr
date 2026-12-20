@@ -76,9 +76,9 @@ def counts(samples):
     )
 
 
-def notes(s):
+def notes(s, *, astra_label="Astra"):
     review = s["style"]
-    for j, label, index in [("astra", "Astra", 0), ("fable", "Fable", 1)]:
+    for j, label, index in [("astra", astra_label, 0), ("fable", "Fable", 1)]:
         for i, x in enumerate(review[j]):
             common = "공통 지적 · " if any(pair[index] == i for pair in review["matches"]) else ""
             yield f"{common}{label} · {x['turn']}턴 · {x['rule']} {RULES[x['rule']]} · “{x['quote']}” — {x['reason']}"

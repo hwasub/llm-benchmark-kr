@@ -137,6 +137,9 @@ with sync_playwright() as pw:
     assert p.locator("#pairs-table tbody tr td:nth-child(6)").count() == len(d["agreement"])
     if not preview and not draft:
         assert p.locator("#neon-groups article").count() == 3
+        assert p.locator("#judge option[value=astra]").inner_text() == "GPT-6.3 Astra"
+        assert p.locator("#regrade-note").is_visible()
+        assert f"{d['regrade']['after']['answer_sd']:.2f}" in p.locator("#regrade-note").inner_text()
         assert p.locator("#judge option[value=neon]").count() == 0
         p.select_option("#case", "en_1")
         p.wait_for_function('document.querySelectorAll("#answer1 .transcript").length === 1')

@@ -17,7 +17,7 @@ const labels = {
 };
 const judges = {
   neon: "Gemini Neon",
-  astra: "GPT-6 Astra",
+  astra: "GPT-6.3 Astra",
   fable: "Claude Fable 5.1",
 };
 const logos = {
@@ -635,7 +635,7 @@ function styleTable() {
     [
       modelView ? "모델" : "영역",
       "완료",
-      "Astra 지적",
+      "GPT-6 Astra 지적",
       "Fable 지적",
       "둘 다 지적",
       "공통 지적",
@@ -660,7 +660,7 @@ function citations(s, onlyShared = false, link = false) {
         ? `<button data-model="${s.model}" data-case="${s.case_id}" data-repeat="${s.repeat}">${esc(data.names[s.model])} · ${esc(source.title)} · ${s.repeat}회차 ↘</button>`
         : "";
       sections.push(
-        `<div class="citation">${button}<p><b>${common ? "공통 지적 · " : ""}${j === "astra" ? "Astra" : "Fable"} · ${item.turn}턴</b>　${item.rule} ${esc(data.style.rules[item.rule])}</p><blockquote>${esc(item.quote)}</blockquote><p>${esc(item.reason)}</p></div>`,
+        `<div class="citation">${button}<p><b>${common ? "공통 지적 · " : ""}${j === "astra" ? "GPT-6 Astra" : "Fable"} · ${item.turn}턴</b>　${item.rule} ${esc(data.style.rules[item.rule])}</p><blockquote>${esc(item.quote)}</blockquote><p>${esc(item.reason)}</p></div>`,
       );
     });
   }
@@ -707,8 +707,8 @@ function gradeHTML(s) {
 }
 const groupLabels = {
   prior: "기존 검증",
-  split: "판정 불일치",
-  control: "무작위 대조군",
+  split: "교체 전 불일치",
+  control: "교체 전 일치 대조군",
 };
 let styleEvidence = [],
   requested = 0;
@@ -935,6 +935,15 @@ function audit() {
   ]
     .map(([n, x]) => `<div>${n}<strong>${thousands(x)}건</strong></div>`)
     .join("");
+  if (data.regrade) {
+    const { before, after, combined_flips } = data.regrade;
+    const note = byId("regrade-note");
+    note.textContent =
+      `같은 답안 6,000개에 대한 Astra의 평균은 ${before.mean.toFixed(2)}점에서 ${after.mean.toFixed(2)}점으로, ` +
+      `답안 간 표준편차는 ${before.answer_sd.toFixed(2)}점에서 ${after.answer_sd.toFixed(2)}점으로 바뀌었습니다. ` +
+      `Fable과 합친 원점수에서 90점 이상 여부가 달라진 답안은 ${thousands(combined_flips)}개입니다.`;
+    note.hidden = false;
+  }
   display(
     "judges-table",
     [

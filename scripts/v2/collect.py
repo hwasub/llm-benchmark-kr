@@ -44,7 +44,7 @@ def collect(suite, phase, partial=False):
 
         def block(kind, j, expected):
             result = read(base / "grades" / kind / j / (b + ".json"))
-            assert result["judge"] == JUDGES[j]
+            assert result["judge"] == judge_model(j, kind, base)
             assert set(result["order"]) == set(result["grades"]) == set(expected)
             assert len(result["order"]) == len(expected)
             return result

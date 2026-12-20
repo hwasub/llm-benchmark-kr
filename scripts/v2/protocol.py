@@ -10,6 +10,16 @@ from common import BENCH, JUDGES as LOCAL, MODELS, RUBRIC, RUN, read, save
 JUDGES = {**LOCAL, "neon": MODELS["neon"]["request_id"]}
 
 
+# Keep the pilot and the independent style audit on their original reviewers.
+DECEMBER_JUDGES = {**LOCAL, "astra": MODELS["astra63"]["request_id"]}
+
+
+def judge_model(judge, phase, base):
+    if base.name == "pilot" or phase == "style" or judge == "neon":
+        return JUDGES[judge]
+    return DECEMBER_JUDGES[judge]
+
+
 def unique(pairs):
     if len(dict(pairs)) != len(pairs):
         raise ValueError("duplicate key")

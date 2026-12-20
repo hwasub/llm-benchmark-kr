@@ -237,7 +237,7 @@ def reliability(x, raw):
 
 
 def report(cases, rows, rounds=10000, paired=False):
-    judges = LOCAL if paired else JUDGES
+    judges = DECEMBER_JUDGES if paired else JUDGES
     # The source manifest keeps generation cohorts. The public site groups ordinary questions together.
     cases = [dict(c, tier="일반") if c["tier"] == "기존" else c for c in cases]
     byid = {c["id"]: c for c in cases}

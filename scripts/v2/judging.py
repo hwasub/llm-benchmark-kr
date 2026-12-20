@@ -95,7 +95,7 @@ def grade(case, answers, judge, phase, base, order, route="gemini"):
     output = (
         (router_neon if route == "openrouter" else neon)(prompt, base)
         if judge == "neon"
-        else ask(judge, prompt)
+        else ask(judge, prompt, model=judge_model(judge, phase, base))
     )
     if phase == "style":
         return clean(

@@ -41,7 +41,7 @@ def build():
         results.MODELS = models
     d["verification"].update(edition="pilot", sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest())
     d["cost"]["pricing"]["rates"] = {m: d["cost"]["pricing"]["rates"][m] for m in PILOT}
-    d["experiment"] = read(V / "experiment.json")
+    d["experiment"] = read(V / "experiment-pilot.json")
     n = len(subset)
     num = 2 * n
     missing = " · ".join(c["title"] for c in cases if c["id"] not in matched)
@@ -86,7 +86,7 @@ def build():
             )
         p.write_text(t)
     p = DEST / "app.js"
-    p.write_text(p.read_text().replace("300쌍", "28쌍"))
+    p.write_text(p.read_text().replace("300쌍", "28쌍").replace("GPT-6.3 Astra", "GPT-6 Astra"))
     p = DEST / "report.md"
     p.write_text(p.read_text().replace("2026년 12월", "예비 시험", 1))
     for name in ["fonts", "icons"]:

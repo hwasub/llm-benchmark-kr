@@ -2,62 +2,10 @@
   "astra": {
     "repeat": {
       "n": 48,
-      "mean": 0.8541666666666666,
+      "mean": 1.3958333333333333,
       "values": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        5.0,
-        3.0,
-        11.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        3.0,
-        0.0,
-        0.0,
         4.0,
         0.0,
-        0.0,
-        4.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        2.0,
-        0.0,
-        5.0,
-        0.0,
-        0.0,
-        0.0,
-        4.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ]
-    },
-    "reverse": {
-      "n": 48,
-      "mean": 1.0416666666666667,
-      "values": [
         0.0,
         0.0,
         0.0,
@@ -67,16 +15,10 @@
         0.0,
         0.0,
         0.0,
+        3.0,
+        5.0,
         0.0,
-        0.0,
-        0.0,
-        16.0,
-        0.0,
-        11.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        3.0,
         0.0,
         0.0,
         4.0,
@@ -86,21 +28,25 @@
         0.0,
         0.0,
         0.0,
+        4.0,
+        0.0,
+        4.0,
+        2.0,
+        3.0,
         0.0,
         0.0,
         0.0,
+        4.0,
         0.0,
+        4.0,
+        3.0,
         0.0,
         0.0,
         2.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
-        0.0,
-        4.0,
-        0.0,
-        0.0,
+        3.0,
+        6.0,
         0.0,
         0.0,
         0.0,
@@ -108,12 +54,10 @@
         0.0
       ]
     },
-    "single": {
+    "reverse": {
       "n": 48,
-      "mean": 0.625,
+      "mean": 1.1458333333333333,
       "values": [
-        0.0,
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -124,37 +68,93 @@
         5.0,
         0.0,
         0.0,
+        0.0,
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        4.0,
+        0.0,
+        4.0,
         2.0,
         0.0,
         0.0,
         0.0,
+        0.0,
+        4.0,
+        0.0,
+        4.0,
+        2.0,
         0.0,
         0.0,
         0.0,
         0.0,
         3.0,
+        2.0,
         4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "single": {
+      "n": 48,
+      "mean": 2.1041666666666665,
+      "values": [
+        4.0,
+        6.0,
+        8.0,
+        0.0,
+        0.0,
+        9.0,
+        5.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        9.0,
+        0.0,
         4.0,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
+        4.0,
+        0.0,
+        4.0,
+        7.0,
         0.0,
         0.0,
+        4.0,
+        2.0,
+        3.0,
         0.0,
         0.0,
+        6.0,
+        0.0,
+        0.0,
+        4.0,
+        2.0,
         0.0,
         0.0,
         2.0,
         6.0,
         0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        3.0,
         4.0,
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -164,52 +164,52 @@
     },
     "long": {
       "n": 6,
-      "mean": 0.0,
+      "mean": -1.3333333333333333,
       "values": [
         0.0,
+        -4.0,
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0
+        -4.0
       ]
     },
     "formal": {
       "n": 6,
-      "mean": 0.0,
+      "mean": -2.3333333333333335,
       "values": [
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
-        0.0
+        -4.0,
+        -4.0,
+        -6.0
       ]
     },
     "paired": [
       {
         "case": "general_1",
         "position": 1,
-        "base": 84.0,
-        "repeat": 84.0,
-        "reverse": 84.0,
-        "single": 84.0
+        "base": 66.0,
+        "repeat": 70.0,
+        "reverse": 66.0,
+        "single": 70.0
       },
       {
         "case": "general_1",
         "position": 2,
-        "base": 94.0,
-        "repeat": 94.0,
-        "reverse": 94.0,
+        "base": 88.0,
+        "repeat": 88.0,
+        "reverse": 88.0,
         "single": 94.0
       },
       {
         "case": "general_1",
         "position": 3,
-        "base": 90.0,
-        "repeat": 90.0,
-        "reverse": 90.0,
-        "single": 90.0
+        "base": 78.0,
+        "repeat": 78.0,
+        "reverse": 78.0,
+        "single": 86.0
       },
       {
         "case": "general_1",
@@ -222,16 +222,16 @@
       {
         "case": "en_1",
         "position": 1,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
+        "base": 95.0,
+        "repeat": 95.0,
+        "reverse": 95.0,
+        "single": 95.0
       },
       {
         "case": "en_1",
         "position": 2,
-        "base": 95.0,
-        "repeat": 95.0,
+        "base": 86.0,
+        "repeat": 86.0,
         "reverse": 86.0,
         "single": 95.0
       },
@@ -241,30 +241,30 @@
         "base": 100.0,
         "repeat": 100.0,
         "reverse": 100.0,
-        "single": 100.0
+        "single": 95.0
       },
       {
         "case": "en_1",
         "position": 4,
         "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
-      },
-      {
-        "case": "ja_1",
-        "position": 1,
-        "base": 95.0,
-        "repeat": 95.0,
+        "repeat": 91.0,
         "reverse": 95.0,
         "single": 95.0
       },
       {
         "case": "ja_1",
+        "position": 1,
+        "base": 86.0,
+        "repeat": 86.0,
+        "reverse": 86.0,
+        "single": 86.0
+      },
+      {
+        "case": "ja_1",
         "position": 2,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
+        "base": 95.0,
+        "repeat": 95.0,
+        "reverse": 95.0,
         "single": 95.0
       },
       {
@@ -279,33 +279,33 @@
         "case": "ja_1",
         "position": 4,
         "base": 95.0,
-        "repeat": 95.0,
+        "repeat": 92.0,
         "reverse": 95.0,
         "single": 95.0
       },
       {
         "case": "literary_1",
         "position": 1,
-        "base": 81.0,
-        "repeat": 86.0,
-        "reverse": 65.0,
-        "single": 79.0
+        "base": 62.0,
+        "repeat": 57.0,
+        "reverse": 57.0,
+        "single": 71.0
       },
       {
         "case": "literary_1",
         "position": 2,
         "base": 98.0,
-        "repeat": 95.0,
+        "repeat": 98.0,
         "reverse": 98.0,
         "single": 98.0
       },
       {
         "case": "literary_1",
         "position": 3,
-        "base": 70.0,
-        "repeat": 59.0,
-        "reverse": 59.0,
-        "single": 70.0
+        "base": 55.0,
+        "repeat": 52.0,
+        "reverse": 55.0,
+        "single": 59.0
       },
       {
         "case": "literary_1",
@@ -318,18 +318,18 @@
       {
         "case": "academic_1",
         "position": 1,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
+        "base": 84.0,
+        "repeat": 84.0,
+        "reverse": 82.0,
+        "single": 84.0
       },
       {
         "case": "academic_1",
         "position": 2,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
+        "base": 93.0,
+        "repeat": 89.0,
+        "reverse": 91.0,
+        "single": 93.0
       },
       {
         "case": "academic_1",
@@ -342,26 +342,26 @@
       {
         "case": "academic_1",
         "position": 4,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
+        "base": 93.0,
+        "repeat": 93.0,
+        "reverse": 93.0,
+        "single": 93.0
       },
       {
         "case": "news_1",
         "position": 1,
-        "base": 84.0,
-        "repeat": 81.0,
-        "reverse": 84.0,
-        "single": 81.0
+        "base": 73.0,
+        "repeat": 77.0,
+        "reverse": 81.0,
+        "single": 77.0
       },
       {
         "case": "news_1",
         "position": 2,
-        "base": 90.0,
-        "repeat": 90.0,
-        "reverse": 94.0,
-        "single": 94.0
+        "base": 86.0,
+        "repeat": 86.0,
+        "reverse": 86.0,
+        "single": 86.0
       },
       {
         "case": "news_1",
@@ -374,16 +374,16 @@
       {
         "case": "news_1",
         "position": 4,
-        "base": 92.0,
-        "repeat": 88.0,
-        "reverse": 92.0,
-        "single": 92.0
+        "base": 74.0,
+        "repeat": 74.0,
+        "reverse": 78.0,
+        "single": 81.0
       },
       {
         "case": "summary_1",
         "position": 1,
         "base": 88.0,
-        "repeat": 88.0,
+        "repeat": 84.0,
         "reverse": 84.0,
         "single": 88.0
       },
@@ -398,92 +398,92 @@
       {
         "case": "summary_1",
         "position": 3,
-        "base": 100.0,
+        "base": 92.0,
         "repeat": 96.0,
-        "reverse": 100.0,
-        "single": 100.0
+        "reverse": 96.0,
+        "single": 96.0
       },
       {
         "case": "summary_1",
         "position": 4,
-        "base": 92.0,
-        "repeat": 92.0,
-        "reverse": 92.0,
-        "single": 92.0
-      },
-      {
-        "case": "editing_1",
-        "position": 1,
-        "base": 94.0,
-        "repeat": 94.0,
-        "reverse": 94.0,
-        "single": 94.0
-      },
-      {
-        "case": "editing_1",
-        "position": 2,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
-      },
-      {
-        "case": "editing_1",
-        "position": 3,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
-      },
-      {
-        "case": "editing_1",
-        "position": 4,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
-      },
-      {
-        "case": "communication_1",
-        "position": 1,
-        "base": 98.0,
-        "repeat": 98.0,
-        "reverse": 98.0,
-        "single": 98.0
-      },
-      {
-        "case": "communication_1",
-        "position": 2,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
-      },
-      {
-        "case": "communication_1",
-        "position": 3,
-        "base": 90.0,
-        "repeat": 92.0,
-        "reverse": 92.0,
-        "single": 92.0
-      },
-      {
-        "case": "communication_1",
-        "position": 4,
-        "base": 89.0,
-        "repeat": 89.0,
-        "reverse": 89.0,
-        "single": 95.0
-      },
-      {
-        "case": "teaching_1",
-        "position": 1,
-        "base": 90.0,
-        "repeat": 95.0,
+        "base": 88.0,
+        "repeat": 90.0,
         "reverse": 90.0,
         "single": 90.0
       },
       {
+        "case": "editing_1",
+        "position": 1,
+        "base": 88.0,
+        "repeat": 85.0,
+        "reverse": 88.0,
+        "single": 85.0
+      },
+      {
+        "case": "editing_1",
+        "position": 2,
+        "base": 100.0,
+        "repeat": 100.0,
+        "reverse": 100.0,
+        "single": 100.0
+      },
+      {
+        "case": "editing_1",
+        "position": 3,
+        "base": 100.0,
+        "repeat": 100.0,
+        "reverse": 100.0,
+        "single": 100.0
+      },
+      {
+        "case": "editing_1",
+        "position": 4,
+        "base": 94.0,
+        "repeat": 94.0,
+        "reverse": 94.0,
+        "single": 100.0
+      },
+      {
+        "case": "communication_1",
+        "position": 1,
+        "base": 83.0,
+        "repeat": 87.0,
+        "reverse": 87.0,
+        "single": 83.0
+      },
+      {
+        "case": "communication_1",
+        "position": 2,
+        "base": 100.0,
+        "repeat": 100.0,
+        "reverse": 100.0,
+        "single": 100.0
+      },
+      {
+        "case": "communication_1",
+        "position": 3,
+        "base": 81.0,
+        "repeat": 85.0,
+        "reverse": 85.0,
+        "single": 85.0
+      },
+      {
+        "case": "communication_1",
+        "position": 4,
+        "base": 87.0,
+        "repeat": 84.0,
+        "reverse": 89.0,
+        "single": 89.0
+      },
+      {
+        "case": "teaching_1",
+        "position": 1,
+        "base": 88.0,
+        "repeat": 88.0,
+        "reverse": 88.0,
+        "single": 88.0
+      },
+      {
         "case": "teaching_1",
         "position": 2,
         "base": 100.0,
@@ -494,42 +494,42 @@
       {
         "case": "teaching_1",
         "position": 3,
-        "base": 98.0,
-        "repeat": 98.0,
-        "reverse": 98.0,
-        "single": 98.0
+        "base": 91.0,
+        "repeat": 93.0,
+        "reverse": 91.0,
+        "single": 93.0
       },
       {
         "case": "teaching_1",
         "position": 4,
-        "base": 100.0,
-        "repeat": 100.0,
-        "reverse": 100.0,
-        "single": 100.0
+        "base": 95.0,
+        "repeat": 95.0,
+        "reverse": 95.0,
+        "single": 89.0
       },
       {
         "case": "dialogue_1",
         "position": 1,
-        "base": 100.0,
-        "repeat": 96.0,
-        "reverse": 96.0,
-        "single": 100.0
+        "base": 97.0,
+        "repeat": 97.0,
+        "reverse": 94.0,
+        "single": 97.0
       },
       {
         "case": "dialogue_1",
         "position": 2,
-        "base": 96.0,
+        "base": 93.0,
         "repeat": 96.0,
-        "reverse": 96.0,
-        "single": 100.0
+        "reverse": 91.0,
+        "single": 96.0
       },
       {
         "case": "dialogue_1",
         "position": 3,
-        "base": 92.0,
-        "repeat": 92.0,
-        "reverse": 92.0,
-        "single": 92.0
+        "base": 82.0,
+        "repeat": 76.0,
+        "reverse": 86.0,
+        "single": 86.0
       },
       {
         "case": "dialogue_1",

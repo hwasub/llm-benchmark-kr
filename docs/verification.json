@@ -7,21 +7,30 @@
   "initial": 12000,
   "style": 10346,
   "judges": {
-    "astra": "gpt-6-astra",
+    "astra": "gpt-6.3-astra",
     "fable": "claude-fable-5-1"
   },
   "unmetered": 462,
   "rounds": 10000,
-  "success": 4602,
-  "critical": 129,
+  "success": 4378,
+  "critical": 160,
   "checks_failed": 369,
   "edition": "2026-12",
+  "style_judges": {
+    "astra": "gpt-6-astra",
+    "fable": "claude-fable-5-1"
+  },
+  "neon_selection_judges": {
+    "astra": "gpt-6-astra",
+    "fable": "claude-fable-5-1"
+  },
+  "prompt_batches": 831,
   "neon": {
     "prior": 2110,
     "split": 697,
     "control": 237
   },
   "style_matched": 3450,
-  "sha256": "bdd167044724dc695ad85fb699585f11046fd9a3b78eace2062b7f8a5dfdf139",
+  "sha256": "2a89fe18fe6edad52db0e189c6c61a3e8c67fcae3fca6a5241d6354d8c111b5f",
   "cases_sha256": "7743695c277a0043a7fe78abce62156919d8f445bf6911a14e051eed2b0ac6bd"
 }

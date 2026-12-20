@@ -1,25 +1,25 @@
 <article class="section report-body score-guide">
   <h2>왜 표준점수를 쓰나요?</h2>
-  <p>25개 모델 중 16개의 원점수가 95점을 넘었습니다. 상위권에 모델이 모여 있을 때, 같은 1점 차이가 두 채점자에게 어느 정도의 차이인지 살펴봤습니다.</p>
-  <p>Astra가 매긴 25개 모델의 점수는 평균 96.13점 부근에 모였고, Fable의 점수는 평균 92.13점을 중심으로 더 넓게 퍼졌습니다.</p>
+  <p>같은 1점 차이라도 채점자가 점수를 얼마나 넓게 주느냐에 따라 의미가 달라집니다. 두 채점자가 매긴 모델별 평균 점수를 비교했습니다.</p>
+  <p>25개 모델의 평균은 GPT-6.3 Astra가 __astra_mean__점, Claude Fable 5.1이 __fable_mean__점입니다.</p>
   <figure class="spread">
     <figcaption>모델 평균 점수의 표준편차</figcaption>
-    <div><b>Astra</b><span><i style="width:46%"></i></span><strong>3.68점</strong></div>
-    <div><b>Fable</b><span><i style="width:96.18%"></i></span><strong>7.69점</strong></div>
+    <div><b>Astra</b><span><i style="width:__astra_width__%"></i></span><strong>__astra_sd__점</strong></div>
+    <div><b>Fable</b><span><i style="width:__fable_width__%"></i></span><strong>__fable_sd__점</strong></div>
   </figure>
-  <p>Astra가 준 점수로는 평균보다 3.68점, Fable이 준 점수로는 평균보다 7.69점 높으면 각 채점자의 평균을 표준편차 한 개만큼 웃돕니다. 두 경우 모두 표준점수 <b>z는 1</b>입니다.</p>
+  <p>Astra가 준 점수로는 평균보다 __astra_sd__점, Fable이 준 점수로는 평균보다 __fable_sd__점 높으면 각 채점자의 평균을 표준편차 한 개만큼 웃돕니다. 두 경우 모두 표준점수 <b>z는 1</b>입니다.</p>
   <p>이렇게 채점자마다 평균과 점수의 퍼짐을 먼저 맞추면, 두 채점자의 판단을 어느 정도씩 반영할지 직접 정할 수 있습니다.</p>
 
   <h2>왜 6대 4인가요?</h2>
   <p>한국어 글쓰기에서는 정보를 정확히 옮겼더라도 문장을 다듬고 문단 순서를 고쳐야 쓸 수 있는 답안이 있습니다. 그래서 이번 평가에서는 문체와 구성의 차이에 주목했습니다.</p>
-  <p>같은 답안 6,000개를 살펴보니 두 채점자의 평균 점수 차이는 정확성과 충실성에서 0.05점, 구성에서 0.31점, 문체에서 0.35점이었습니다. 특히 구성과 문체에서 Fable이 더 많이 감점했습니다.</p>
+  <p>같은 답안 6,000개를 살펴보니 두 채점자의 평균 점수 차이는 정확성과 충실성에서 __gap1__점, 구성에서 __gap2__점, 문체에서 __gap3__점이었습니다.</p>
   <div class="scroll">
     <table>
       <thead><tr><th>항목 · 5점 만점</th><th>Astra</th><th>Fable</th></tr></thead>
       <tbody>__DIMENSIONS__</tbody>
     </table>
   </div>
-  <p>두 채점자의 판단을 절반씩 반영하는 데서 출발해, 문체와 구성에 더 엄격했던 Fable에 10%포인트를 더했습니다. 이때 <strong>6대 4는 채점자별로 표준화한 종합 점수에 적용하는 비중</strong>입니다. 영역별 채점표의 항목 배점은 그대로 유지합니다.</p>
+  <p>처음 평가에서 문체와 구성에 더 엄격했던 Fable에 60%를 배정했습니다. Astra를 교체한 뒤에도 두 버전을 비교할 수 있도록 비중을 유지했습니다. 이때 <strong>6대 4는 채점자별로 표준화한 종합 점수에 적용하는 비중</strong>입니다. 영역별 채점표의 항목 배점은 그대로 유지합니다.</p>
   <div class="weight-bar"><span>Fable 60%</span><span>Astra 40%</span></div>
   <p>두 표준점수를 합친 뒤에는 25개 모델의 평균이 50, 표준편차가 10이 되도록 환산합니다. T점수 55점은 평균보다 표준편차의 절반만큼, 60점은 한 개만큼 높은 위치입니다.</p>
 

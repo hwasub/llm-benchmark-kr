@@ -53,6 +53,65 @@ class Release(unittest.TestCase):
             ):
                 self.assertFalse(phrase in text, (path, phrase))
 
+    def test_regrade(self):
+        v = self.data["verification"]
+        self.assertEqual(v["judges"], {"astra": "gpt-6.3-astra", "fable": "claude-fable-5-1"})
+        self.assertEqual(v["neon_selection_judges"]["astra"], "gpt-6-astra")
+        self.assertEqual(v["style_judges"]["astra"], "gpt-6-astra")
+        self.assertEqual(v["prompt_batches"], 831)
+        change = self.data["regrade"]
+        previous = hashlib.sha256()
+        by_batch = defaultdict(list)
+        flips = 0
+        old, new = [], []
+        for row, sample in zip(self.rows, self.data["samples"], strict=True):
+            record = row.copy()
+            self.assertEqual(record.pop("astra_judge"), v["judges"]["astra"])
+            prior = record.pop("prior_astra")
+            self.assertEqual(prior["position"], record["first"]["astra"]["position"])
+            by_batch[row["batch"], row["round"]].append(prior["position"])
+            record["first"] = dict(record["first"], astra=prior)
+            previous.update(
+                (json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+            )
+            marks = prior["scores"].copy()
+            marks[4] = min(marks[4], sample["checks"]["cap"])
+            weights = RUBRIC["weights"][sample["category"]]
+            old.append(sum(w * x for w, x in zip(weights, marks, strict=True)) / 5)
+            new.append(sample["grades"]["astra"]["total"])
+            flips += ((old[-1] + sample["grades"]["fable"]["total"]) >= 180) != (sample["combined"] >= 90)
+        self.assertEqual(len(by_batch), 831)
+        for positions in by_batch.values():
+            self.assertEqual(sorted(positions), list(range(1, len(positions) + 1)))
+        self.assertEqual(
+            previous.hexdigest(), "bdd167044724dc695ad85fb699585f11046fd9a3b78eace2062b7f8a5dfdf139"
+        )
+        self.assertEqual(change["original_sha256"], previous.hexdigest())
+        self.assertAlmostEqual(change["before"]["answer_sd"], pstdev(old))
+        self.assertAlmostEqual(change["after"]["answer_sd"], pstdev(new))
+        self.assertAlmostEqual(
+            change["after"]["model_sd"], pstdev(self.data["scores"]["overall"]["astra"].values())
+        )
+        self.assertEqual(change["combined_flips"], flips)
+        self.assertEqual(change["fell_below_90"] + change["reached_90"], flips)
+        self.assertEqual(change["changed"], sum(a != b for a, b in zip(old, new)))
+        self.assertFalse("__astra_" in (self.folder / "score-guide.html").read_text())
+
+    def test_repeat_experiment(self):
+        old = read(ROOT / "benchmark/v2/experiment-pilot.json")
+        now = self.data["experiment"]
+        self.assertEqual(now["fable"], old["fable"])
+        self.assertEqual(self.data["regrade"]["previous_experiment"], old["astra"])
+        self.assertNotEqual(now["astra"], old["astra"])
+        for j in (now["astra"], old["astra"], now["fable"]):
+            self.assertEqual(len(j["paired"]), 48)
+            for k in ("repeat", "reverse", "single"):
+                gaps = [abs(x["base"] - x[k]) for x in j["paired"]]
+                self.assertEqual(gaps, j[k]["values"])
+                self.assertAlmostEqual(mean(gaps), j[k]["mean"])
+            for k in ("long", "formal"):
+                self.assertEqual(j[k]["n"], 6)
+
     def test_coverage(self):
         d = self.data
         v = d["verification"]
@@ -100,8 +159,7 @@ class Release(unittest.TestCase):
                 capped = g["scores"][:4] + [min(g["scores"][4], s["checks"]["cap"])]
                 total = (
                     sum(
-                        w * mark
-                        for w, mark in zip(RUBRIC["weights"][c["category"]], capped, strict=True)
+                        w * mark for w, mark in zip(RUBRIC["weights"][c["category"]], capped, strict=True)
                     )
                     / 5
                 )

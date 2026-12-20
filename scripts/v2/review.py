@@ -51,6 +51,13 @@ def run(suite, phase, route, workers, wait=True, only=None, route_limit=None):
         b, j, s = k
         return base / "grades" / s / j / (b + ".json")
 
+    # Do not silently mix an earlier judge's cached grades into a new run.
+    for judge in enabled:
+        for stage in ("initial", "review", "style"):
+            for path in (base / "grades" / stage / judge).glob("*.json"):
+                if read(path)["judge"] != judge_model(judge, stage, base):
+                    raise ValueError(f"Cached judge mismatch in {path}. Use a separate run directory.")
+
     def attempt(k):
         b, j, stage = k
         case = by_id[batches[b]["case"]]
@@ -63,7 +70,7 @@ def run(suite, phase, route, workers, wait=True, only=None, route_limit=None):
                 save(
                     output(k),
                     dict(
-                        judge=JUDGES[j],
+                        judge=judge_model(j, stage, base),
                         order=order,
                         grades=result,
                         route=route if j == "neon" else "native",

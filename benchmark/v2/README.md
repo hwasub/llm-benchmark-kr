@@ -6,6 +6,12 @@
 
 처음에는 Astra, Fable, Neon 세 점수를 평균하고 이견이 큰 사례와 무작위 표본에 재채점을 적용할 계획이었습니다. 일부 결과를 확인한 뒤 전수 채점이 완료된 Astra와 Fable의 최초 점수만 같은 비중으로 반영하기로 바꿨습니다. 원래 설계는 변경하지 않고 보관했습니다. 별도 재채점과 Neon 검증은 순위에 합산하지 않습니다. 전체 조건과 한계는 [평가 방법](../../METHODOLOGY.md)에 기록했습니다.
 
+### GPT-6.3 Astra로 교체
+
+[원래 기록](https://github.com/hwasub/llm-benchmark-kr/tree/d7eb8dca94ce3d8e478faefa93619fff05bb17c9)의 6,000개 답안을 같은 익명 순서와 기준으로 831개 묶음으로 다시 채점했습니다. Fable 채점과 점수에 들어가지 않는 문체 점검, Neon 표본 및 검증 점수는 유지했습니다. Neon의 표본 구분은 교체 전의 판정으로 재현하고, 세 채점자 점수를 합했을 때의 변화는 교체 후 점수로 다시 집계합니다. 답안별 점수와 25개 모델 평균의 표준편차를 따로 제공합니다.
+
+[재채점 코드](../../scripts/v2/regrade.py)는 교체 전 JSONL에서 묶음과 익명 번호, 제시 순서를 복원합니다. 각 결과의 채점자 ID와 입력 해시를 확인하고 모든 묶음의 결과를 모읍니다. 집계할 때는 이전 점수를 되돌려 원본 파일의 SHA-256과 대조합니다. [교체 전 반복 실험](experiment-pilot.json)과 [교체 후 반복 실험](experiment.json)은 같은 48개 답안을 사용합니다.
+
 ### 기록 읽기
 
 [답안별 JSONL](../../data/v2/answers.jsonl)은 한 줄이 답안 하나입니다. 문항 ID, 모델, 반복 번호로 각 답안을 식별합니다.
@@ -14,7 +20,8 @@
 |---|---|
 |`answers` · `calls`|턴별 답변, 요청별 토큰, 소요 시간, 채택 여부|
 |`blind_id` · `batch` · `batch_size` · `round`|익명 번호, 최초 배정, 함께 제시된 답안 수와 제시 차례|
-|`first`|두 채점자의 원점수와 근거, 중대 오류, 제시 순서|
+|`first`|GPT-6.3 Astra와 Claude Fable 5.1의 항목별 점수와 근거, 중대 오류, 제시 순서|
+|`astra_judge`, `prior_astra`|현재 Astra 모델 ID와 교체 전 GPT-6 Astra의 채점 기록|
 |`prior_neon` · `validation`|기존 검증과 추가 검증 중 해당하는 기록. 추가 검증에는 표본 구분과 순서가 포함됩니다.|
 |`calibration`|기존 Neon 채점 80건의 실행 환경 대조 실험|
 |`style`|문체 검토가 없으면 빈 객체, 검토 후 지적 사항이 없으면 검토자별 빈 배열|
@@ -27,6 +34,18 @@ python3 scripts/v2/validation_prompts.py runs/validation-prompts
 ```
 
 [보관 자료](../../archive/) 중 36문항의 [답안](../../data/answers.jsonl)은 [해당 채점 방식](../methodology-v1.md)에 따라 `python3 scripts/build.py`로 다시 집계할 수 있습니다.
+
+### 재채점 실행
+
+위 집계 명령만으로 게시된 점수를 재현할 수 있습니다. 다음은 **새로 채점할 때만** 실행합니다. Codex 구독 사용량이 발생하며 같은 조건에서도 결과가 달라질 수 있습니다. 별도 경로에서 실행하고 기존 결과를 덮어쓰지 마십시오.
+
+```bash
+mkdir -p runs/new-grades
+git show d7eb8dca94ce3d8e478faefa93619fff05bb17c9:data/v2/answers.jsonl > runs/new-grades/source.jsonl
+python3 scripts/v2/regrade.py runs/new-grades/source.jsonl runs/new-grades/packets
+python3 scripts/v2/regrade.py runs/new-grades/source.jsonl runs/new-grades/packets --merge runs/new-grades/answers.jsonl
+python3 scripts/v2/publish.py --source runs/new-grades/answers.jsonl --dest runs/new-grades/report
+```
 
 ## 예비 평가 재현
 
@@ -41,6 +60,6 @@ python3 -m unittest discover -s tests
 
 ## 채점 신뢰도 점검
 
-[채점 신뢰도 보고서](../../archive/2026-12-v2-preview/reliability.html)에서는 두 채점자가 모두 중대 오류를 지적한 답안 수와 한 명만 지적한 답안 수를 구분합니다. 모델별 순위 상관은 동점에 평균 순위를 부여해 계산했습니다.
+[채점 신뢰도 보고서](../../docs/reliability.html)에서는 두 채점자가 모두 중대 오류를 지적한 답안 수와 한 명만 지적한 답안 수를 구분합니다. 모델별 순위 상관은 동점에 평균 순위를 부여해 계산했습니다.
 
-[별도 실험](../../scripts/v2/experiment.py)에서는 12개 문항에서 답안 4개씩을 추출했습니다. Astra와 Fable이 처음과 같은 순서, 역순, 한 건씩 따로 읽는 조건에서 각각 채점했습니다. [조건별 점수](experiment.json)의 각 행은 같은 답안에 대한 네 번의 평가입니다. 별도 안내문 6개의 길이와 말투에 따른 차이도 함께 제공합니다. 이 실험과 [수치·반복 표현 대조](../../scripts/v2/diagnostics.py)는 순위에 반영하지 않습니다.
+[별도 실험](../../scripts/v2/experiment.py)에서는 12개 문항에서 답안 4개씩을 추출했습니다. GPT-6.3 Astra와 Claude Fable 5.1이 처음과 같은 순서, 역순, 한 건씩 따로 읽는 조건에서 각각 채점했습니다. [조건별 점수](experiment.json)의 각 행은 같은 답안에 대한 네 번의 평가입니다. 별도 안내문 6개의 길이와 말투에 따른 차이도 함께 제공합니다. 이 실험과 [수치·반복 표현 대조](../../scripts/v2/diagnostics.py)는 순위에 반영하지 않습니다.

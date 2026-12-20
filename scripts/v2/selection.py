@@ -14,7 +14,9 @@ def sample(cases, rows):
         cid = row["case_id"]
         c = cases[cid]
         chk = check(c, row["answers"])
-        a, f = [row["first"][j] for j in ("astra", "fable")]
+        # Neon saw a fixed sample selected BEFORE the GPT-6.3 Astra regrade.
+        a = row.get("prior_astra", row["first"]["astra"])
+        f = row["first"]["fable"]
         split = (score(c, a, chk) >= 90) != (score(c, f, chk) >= 90) or bool(a["critical"]) != bool(
             f["critical"]
         )
