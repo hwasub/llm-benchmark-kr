@@ -7,7 +7,7 @@
       name="description"
       content="한국어 작문, 번역, 요약 등 12개 영역에서 25개 언어 모델의 점수와 실제 답안을 비교하세요."
     />
-    <title>한국어 LLM 비교평가 · 2026년 12월</title>
+    <title>한국어 LLM 비교평가 · 2026년 12월 개정판</title>
     <link rel="icon" href="mark.svg" />
     <link
       rel="preload"
@@ -16,9 +16,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20261220-25c" />
+    <link rel="stylesheet" href="style.css?v=dec-v2-r3" />
     <script src="sort.js" defer></script>
-    <script src="app.js?v=20261220-25b" defer></script>
+    <script src="app.js?v=dec-v2-r3" defer></script>
   </head>
   <body id="top">
     <header class="mast">
@@ -30,7 +30,7 @@
         <div class="menu">
           <a href="#rank">모델 순위</a><a href="#areas">영역별 분석</a
           ><a href="#cost">비용 효율</a><a href="#style">문체 점검</a
-          ><a href="#compare">답안 비교</a
+          ><a href="#audit">채점 신뢰도</a><a href="#compare">답안 비교</a
           ><a href="methodology.html">평가 방법</a>
         </div>
         <a class="paper-link" href="report.html"
@@ -40,15 +40,15 @@
     </header>
     <div class="hero">
       <div class="wrap">
-        <p class="edition">2026년 12월<span></span>제2호</p>
+        <p class="edition">2026년 12월<span></span>개정판</p>
         <h1>한국어 LLM 비교평가</h1>
         <p class="intro">
           글쓰기, 번역, 일상 대화에서<br />같은 질문에 모델마다 한국어로 어떻게
           답했을까요?
         </p>
         <div class="facts">
-          <span><b>25</b>개 모델</span><span><b>36</b>개 문항</span
-          ><span><b>1,800</b>개 답안</span>
+          <span><b>25</b>개 모델</span><span><b>120</b>개 문항</span
+          ><span><b>6,000</b>개 답안</span>
         </div>
       </div>
     </div>
@@ -59,7 +59,8 @@
           <div>
             <h2>모델 순위</h2>
             <p>
-              모델 이름을 누르면 두 답안과 채점 근거를 나란히 볼 수 있습니다.
+              모델 이름을 누르면 실제 답안과 두 채점자의 근거를 나란히 볼 수
+              있습니다.
             </p>
           </div>
           <div class="selects">
@@ -68,6 +69,10 @@
                 <option value="combined">두 채점자 평균</option>
                 <option value="astra">GPT-6 Astra</option>
                 <option value="fable">Claude Fable 5.1</option>
+
+                <option value="outside">동일 제공사 제외</option>
+
+                <option value="custom">직접 비중 설정</option>
               </select></label
             >
           </div>
@@ -78,6 +83,17 @@
           role="group"
           aria-label="평가 용도"
         ></div>
+        <div id="mix" hidden>
+          <div class="mix-title">
+            <strong>채점자 비중</strong
+            ><button id="equal">균등 비중으로</button>
+          </div>
+          <div id="sliders"></div>
+          <p class="small">
+            가중치를 합계 100%로 맞춰 순위와 영역별 점수에 적용합니다. 공개
+            점수와 비용 표는 유지됩니다.
+          </p>
+        </div>
         <div id="chart" aria-live="polite"></div>
         <div class="explain">
           <p id="profile-note"></p>
@@ -107,7 +123,7 @@
         </div>
         <div class="key">
           <span>낮음</span><i></i><span>높음</span
-          ><span>· 영역마다 3문항, 문항당 2회</span>
+          ><span>· 영역마다 10문항, 문항당 2회</span>
         </div>
         <details id="statistics">
           <summary>신뢰구간과 일관성</summary>
@@ -115,11 +131,28 @@
           <div class="scroll" id="reliability"></div>
           <p id="stat-note"></p>
           <p>
-            분량 준수율은 전체 글자 수 범위가 있는 단일 턴 문항에서 계산합니다.
-            채점자 차이와 반복 차이는 평균 절대 점수 차이입니다. 응답 중앙값은
-            서버와 동시 요청 수의 영향을 받습니다.
+            자동 통과율은 문항에 설정된 기계 검사를 모두 통과한 답안의
+            비율입니다. 채점자 차이와 반복 차이는 평균 절대 점수 차이입니다.
+            응답 중앙값은 서버와 동시 요청 수의 영향을 받습니다.
           </p>
         </details>
+      </section>
+      <section id="success">
+        <div class="section-head">
+          <div>
+            <h2>실사용 성공률</h2>
+            <p>
+              두 채점자 평균 90점 이상, 지시 준수 평균 4점 이상, 자동 검사 통과,
+              두 채점자가 함께 지적한 중대 오류 없음. 네 조건을 모두
+              적용했습니다.
+            </p>
+          </div>
+        </div>
+        <div class="scroll" id="success-table"></div>
+        <p class="small">
+          이 지표는 자동 판정입니다. 사람의 선호나 실제 서비스의 성공률을 측정한
+          값과 다를 수 있습니다.
+        </p>
       </section>
       <section id="cost">
         <div class="section-head">
@@ -132,6 +165,7 @@
           </div>
           <label
             >품질 기준<select id="threshold">
+              <option value="-1">실사용 성공</option>
               <option value="0">모든 완료 답안</option>
               <option value="80">80점 이상</option>
               <option value="90" selected>90점 이상</option>
@@ -144,16 +178,21 @@
         <div class="totals" id="totals"></div>
         <figure class="cost-map">
           <figcaption>
-            <h3>비용과 품질</h3>
-            <p>왼쪽일수록 저렴하고, 위쪽일수록 품질이 높습니다.</p>
+            <h3>비용 대비 성과</h3>
+            <select id="vertical" aria-label="세로축">
+              <option value="quality">종합 품질</option>
+              <option value="success">실사용 성공률</option>
+              <option value="style">문체 공통 지적률</option>
+            </select>
+            <p>왼쪽일수록 저렴하고 위쪽일수록 좋습니다.</p>
           </figcaption>
           <div
             id="scatter"
             role="group"
-            aria-label="총 환산 비용과 종합 품질의 관계"
+            aria-label="총 생성 비용과 종합 품질의 관계"
           ></div>
           <div class="x-title">
-            72개 답안의 총 환산 비용 · 미국 달러, 눈금마다 10배
+            240개 답안의 총 생성 비용 · 미국 달러, 눈금마다 10배
           </div>
           <div class="cost-detail">
             <select
@@ -171,9 +210,9 @@
           aria-label="비용 효율 비교"
         ></div>
         <p class="small">
-          두 채점자 평균이 기준에 도달한 답안 수를 모델의 총 생성 비용으로
-          나눴습니다. 90점은 비교용 기본값입니다. 생성 재시도는 포함하고 예비
-          시험과 채점은 제외합니다.
+          선택한 기준을 충족한 답안 수를 모델의 총 생성 비용으로 나눴습니다.
+          90점은 비교용 기본값입니다. 생성 재시도는 포함하고 예비 시험과 채점은
+          제외합니다.
         </p>
         <details>
           <summary>입력·출력 단가와 계산 근거</summary>
@@ -201,8 +240,8 @@
           <div>
             <h2>문체 점검</h2>
             <p>
-              두 검토자가 상투어, 번역투, 군더더기 등 33가지 문체 문제를
-              살폈습니다.
+              모든 모델에서 두 검토자의 기록이 있는 69문항을 비교했습니다.
+              모델당 138개 답안입니다.
             </p>
           </div>
           <label
@@ -234,6 +273,72 @@
           >
         </div>
         <div id="evidence" aria-live="polite"></div>
+      </section>
+      <section id="audit">
+        <div class="section-head">
+          <div>
+            <h2>채점 신뢰도</h2>
+            <p>공식 점수에는 Astra와 Fable의 첫 채점을 절반씩 반영했습니다.</p>
+          </div>
+          <a href="panel.html">블라인드 검토 ↗</a>
+        </div>
+        <div class="totals" id="review-totals"></div>
+        <div class="scroll" id="judges-table"></div>
+        <div class="scroll" id="pairs-table"></div>
+        <p class="small">
+          모델 25종의 종합 점수로 순위 상관을 구했습니다. 중대 오류 일치율에는
+          두 명 모두 오류가 없다고 본 답안도 포함됩니다. 공동 지적은 한 명
+          이상이 오류를 지적한 답안 중 두 명 모두 지적한 건수입니다.
+        </p>
+        <section id="neon-check" hidden>
+          <h3>Neon까지 포함하면 판정이 얼마나 달라질까요?</h3>
+          <p>
+            세 점수를 같은 비중으로 평균해 90점 통과 여부가 바뀌는 답안을
+            셌습니다. 이 결과는 순위에 반영하지 않습니다.
+          </p>
+          <div id="neon-groups"></div>
+          <p class="small">
+            기존 검증에 없던 답안 중 통과 여부나 중대 오류 판정이 갈린 답안을
+            모두 골랐습니다. 두 판단이 모두 일치한 답안은 같은 문항에서 3개씩
+            무작위로 뽑았습니다. 표본마다 뽑은 방식이 달라 변화율을 전체 답안에
+            적용할 수 없습니다.
+          </p>
+          <details id="changes">
+            <summary>90점 판정이 달라진 답안 보기</summary>
+            <p>문항을 누르면 해당 모델의 답안과 세 채점자의 근거가 열립니다.</p>
+            <label
+              >표본<select id="change-scope">
+                <option value="split">판정 불일치</option>
+                <option value="control">무작위 대조군</option>
+                <option value="prior">기존 검증</option>
+              </select></label
+            >
+            <div class="scroll" id="change-list"></div>
+          </details>
+          <a href="reliability.html">영역별 표본과 검증 방법 ↗</a>
+        </section>
+        <details>
+          <summary>채점자별 순위와 동일 제공사 제외 결과</summary>
+          <div class="scroll" id="audit-ranks"></div>
+          <p class="small">
+            같은 회사의 채점자만 뺀 값입니다. 나머지 모델은 두 명의 평균을
+            그대로 사용합니다. 문항 제외 범위는 문항을 하나씩 빼고 12개 영역을
+            같은 비중으로 다시 계산한 순위입니다.
+          </p>
+        </details>
+        <details>
+          <summary>문항별 난도와 모델 간 점수 차이</summary>
+          <div class="scroll" id="question-table"></div>
+        </details>
+        <details>
+          <summary>채점 순서와 표현에 따른 차이</summary>
+          <p class="small">
+            이전 판 답안 48개의 첫 채점과 비교한 평균 절대 차이입니다. 마지막 두
+            열은 안내문 6개를 길게 쓰거나 격식을 높였을 때의 평균 점수
+            변화입니다.
+          </p>
+          <div class="scroll" id="lab-summary"></div>
+        </details>
       </section>
       <section id="compare">
         <div class="section-head">
@@ -272,11 +377,16 @@
           <div>
             <h2>지난 평가와 비교</h2>
             <p>
-              9월과 12월은 실행 환경이 달라 점수 차이를 해석할 때 주의가
-              필요합니다.
+              이전 12월판의 36문항, 신규 84문항, 전체 120문항을 구분해 보여
+              줍니다. 문항 구성과 채점 방식이 달라 점수 차이를 성능 변화로
+              해석하기 어렵습니다.
             </p>
           </div>
-          <div class="links"><a href="2026-12-v2-preview/">개정판 예비 평가 ↗</a><a href="2026-09/">9월 보고서 ↗</a></div>
+          <div class="links">
+            <a href="2026-12-v2-preview/">예비 평가 ↗</a
+            ><a href="2026-12-v1/">기존 12월판 ↗</a
+            ><a href="2026-09/">9월판 ↗</a>
+          </div>
         </div>
         <div class="scroll" id="previous"></div>
       </section>
@@ -286,28 +396,30 @@
           <article>
             <h3>01　같은 문항, 두 번의 생성</h3>
             <p>
-              12개 영역에서 세 문항씩, 각 문항을 독립적으로 두 번 실행했습니다.
-              대화 문항은 앞선 답안을 이어 세 턴으로 진행했습니다.
+              이전 36문항의 답안을 새 기준으로 다시 채점했습니다. 84문항을
+              추가해 모델마다 240개 답안을 비교합니다. 대화는 세 턴을 이어
+              평가합니다.
             </p>
           </article>
           <article>
-            <h3>02　모델명을 가린 이중 채점</h3>
+            <h3>02　익명 채점과 교차 검증</h3>
             <p>
-              GPT-6 Astra와 Claude Fable 5.1이 다섯 차원을 독립 평가했습니다.
-              10점 이상 차이가 나거나 중대 오류 판단이 엇갈리면 두 모델 모두
-              다시 검토했습니다.
+              GPT-6 Astra와 Claude Fable 5.1이 모델명을 가린 답안을 독립적으로
+              채점했습니다. Gemini Neon은 표본을 따로 검토했습니다.
             </p>
           </article>
           <article>
             <h3>03　점수 해석</h3>
             <p>
-              영역마다 같은 비중을 두고 5,000회 재표집했습니다. 작은 표본과 채점
-              모델의 계열별 선호를 고려해 점수와 실제 오류를 함께 읽어보세요.
+              영역별 비중을 같게 두고 원자료 단위로 10,000회 재표집했습니다.
+              답안 비교에서는 모델 간 차이와 다중 비교 보정 결과를 확인할 수
+              있습니다.
             </p>
           </article>
         </div>
         <div class="links">
           <a href="methodology.html">평가 방법 전문 ↗</a
+          ><a download href="results.csv">결과 CSV ↓</a
           ><a href="report.html">보고서 및 전체 부록 ↗</a
           ><a download href="report.json">데이터 JSON ↓</a
           ><a download href="report.md">보고서 Markdown ↓</a>

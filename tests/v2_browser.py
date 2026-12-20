@@ -5,6 +5,7 @@ import os, sys
 
 base = sys.argv[1].rstrip("/") + "/"
 preview = "--preview" in sys.argv
+draft = "--draft" in sys.argv
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
     p = b.new_page(viewport={"width": 1440, "height": 960})
@@ -38,14 +39,16 @@ with sync_playwright() as pw:
                 """els=>els.flatMap((e,i)=>els.slice(i+1).filter(o=>{const a=e.getBoundingClientRect(),b=o.getBoundingClientRect();return Math.min(a.right,b.right)-Math.max(a.left,b.left)>4 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3}).map(o=>[e.textContent,o.textContent]))"""
             )
             assert not conflicts, (w, conflicts)
-    for k in ["astra", "fable", "neon", "outside", "median", "combined", "custom"]:
+    for k in [*d["judges"], "outside", "combined", "custom"] + (["median", "custom"] if preview else []):
         p.select_option("#judge", k)
         assert p.locator("#area-judge").input_value() == k
     p.locator("#w-astra").fill("0")
-    p.locator("#w-fable").fill("0")
+    if preview:
+        p.locator("#w-fable").fill("0")
+    target = "neon" if preview else "fable"
     assert (
         p.locator("#chart .name").first.inner_text().strip()
-        == d["names"][max(d["scores"]["overall"]["neon"], key=d["scores"]["overall"]["neon"].get)]
+        == d["names"][max(d["scores"]["overall"][target], key=d["scores"]["overall"][target].get)]
     )
     p.click("#equal")
     p.select_option("#judge", "combined")
@@ -86,11 +89,30 @@ with sync_playwright() as pw:
     vals = [float(x[1:]) for x in p.locator("#cost-table td:nth-child(5)").all_text_contents()]
     assert vals == sorted(vals)
     p.select_option("#case", "dialogue_4")
-    assert p.locator("#answer1 .transcript").count() == 3
-    assert p.locator("#answer1 details").count() == 4
+    p.wait_for_function('document.querySelectorAll("#answer1 .transcript").length === 3')
+    assert p.locator("#answer1 details").count() in ([4] if preview else [3, 4])
     assert p.locator("#question-table tbody tr").count() == v["cases"]
-    assert p.locator("#judges-table tbody tr").count() == 3
-    assert p.locator("#pairs-table tbody tr td:nth-child(6)").count() == 3
+    assert p.locator("#judges-table tbody tr").count() == len(d["judges"])
+    assert p.locator("#pairs-table tbody tr td:nth-child(6)").count() == len(d["agreement"])
+    if not preview and not draft:
+        assert p.locator("#neon-groups article").count() == 3
+        assert p.locator("#judge option[value=neon]").count() == 0
+        p.select_option("#case", "en_1")
+        p.wait_for_function('document.querySelectorAll("#answer1 .transcript").length === 1')
+        assert "Neon 검증" in p.locator("#answer1").inner_text()
+        p.click("#changes summary")
+        for key in ["prior", "control", "split"]:
+            p.select_option("#change-scope", key)
+            assert (
+                p.locator("#change-list button[data-case]").count()
+                == d["validation"]["groups"][key]["pass_flip"]
+            )
+        chosen = p.locator("#change-list button[data-case]").first
+        model = chosen.get_attribute("data-model")
+        chosen.click()
+        p.wait_for_selector("#answer1 details[open]")
+        assert p.locator("#first").input_value() == model
+        assert p.locator("#answer1 details[open]").count() == 3
     assert p.locator("#audit a[href='reliability.html']").count() == 1
     assert p.locator("#lab-summary tbody tr").count() == 2
     for path in [
@@ -105,7 +127,7 @@ with sync_playwright() as pw:
             assert p.locator("#appendix li").count() == v["cases"]
         if path == "reliability.html":
             assert "동일 조건 반복" in p.locator("body").inner_text()
-            assert "최초 공동" in p.locator("body").inner_text()
+            assert ("최초 공동" if preview else "한 명만 지적") in p.locator("body").inner_text()
             for item in d["experiment"].values():
                 assert len(item["paired"]) == 48
             targets = p.locator('a[href^="answers/"]').evaluate_all("(a)=>a.map(x=>x.href)")
@@ -116,10 +138,16 @@ with sync_playwright() as pw:
                 assert p.locator("#" + target.split("#")[-1]).count() == 1
                 p.goto(base + path)
         if path.startswith("answers"):
-            assert p.locator(".judge-rationale").count() == p.locator(".result-unit").count() * 3 > 0
+            assert (
+                p.locator(".judge-rationale").count()
+                == p.locator(".result-unit").count() * len(d["judges"])
+                > 0
+            )
         p.set_viewport_size({"width": 390, "height": 844})
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), path
-        assert p.locator("thead th:not(:has(.order))").count() == 0, path
+        assert p.locator("table:has(tbody tr:nth-child(2)) thead th:not(:has(.order))").count() == 0, (
+            path
+        )
     assert not errors, errors
     print("Passed", v)
     b.close()

@@ -26,6 +26,9 @@ from style_results import RULES, annotate, clean, counts
 from token_cost import PRICES, usage_summary
 
 
+DOCS = DOCS / "2026-12-v1"
+
+
 def decode(row):
     key = row["case_id"], row["model"], row["repeat"]
     case = CASES[key[0]]
@@ -168,7 +171,7 @@ def build(source):
     write_report.write(d)
     render_report.render(d)
     render_report.render(old, archive=True)
-    render_methodology.main()
+    render_methodology.main(DOCS, BENCH / "methodology-v1.md")
     print(d["verification"], total)
 
 

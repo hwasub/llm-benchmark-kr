@@ -1,106 +1,74 @@
 # 한국어 LLM 비교평가
 
-[대화형 보고서](https://hwasub.github.io/llm-benchmark-kr/) · [실제 답안 비교](https://hwasub.github.io/llm-benchmark-kr/#compare) · [비용과 품질](https://hwasub.github.io/llm-benchmark-kr/#cost) · [AI Slop 판단 기준](https://hwasub.github.io/llm-benchmark-kr/style-guide.html)
+[결과 비교](https://hwasub.github.io/llm-benchmark-kr/) · [답안과 채점 근거](https://hwasub.github.io/llm-benchmark-kr/#compare) · [비용 효율](https://hwasub.github.io/llm-benchmark-kr/#cost) · [채점 신뢰도](https://hwasub.github.io/llm-benchmark-kr/reliability.html) · [AI Slop 판단 기준](https://hwasub.github.io/llm-benchmark-kr/style-guide.html)
 
-[![한국어 LLM 비교평가, 2026년 12월](docs/preview.png)](https://hwasub.github.io/llm-benchmark-kr/)
+[![한국어 LLM 비교평가 2026년 12월 개정판](docs/preview.png)](https://hwasub.github.io/llm-benchmark-kr/)
 
-같은 자료를 바탕으로 한국어로 글을 쓰고, 번역하고, 대화하는 능력을 비교했습니다. 2026년 12월에는 25개 모델에 같은 36개 문항을 두 번씩 제시했습니다. 1,800개 답안을 GPT-6 Astra와 Claude Fable 5.1이 모델명을 가린 채 독립적으로 채점했습니다.
+## 2026년 12월 개정판
 
-## 개정판 예비 평가
+25개 모델에 한국어 작문, 번역, 요약, 대화 등 12개 영역의 120문항을 두 번씩 제시했습니다. 6,000개 답안에 담긴 7,000턴을 비교합니다. 기존 36문항은 답안 원문과 생성 기록을 그대로 가져와 다시 채점했고, 나머지 84문항은 새로 만들었습니다.
 
-[삼중 채점 예비 평가](https://hwasub.github.io/llm-benchmark-kr/2026-12-v2-preview/) · [채점 신뢰도](https://hwasub.github.io/llm-benchmark-kr/2026-12-v2-preview/reliability.html) · [검토 화면](https://hwasub.github.io/llm-benchmark-kr/panel.html) · [개정판 설계](benchmark/v2/README.md) · [기존 판 보관본](https://hwasub.github.io/llm-benchmark-kr/2026-12-v1/)
+GPT-6 Astra와 Claude Fable 5.1이 모델명을 가린 답안을 독립적으로 채점했습니다. 두 최초 점수를 같은 비중으로 평균하고 각 영역에 12분의 1씩 가중치를 주었습니다. 1위와 2위의 차이는 0.30점이며, 같은 문항을 짝지어 계산한 차이의 95% 구간은 −0.15점에서 0.76점입니다.
 
-예비 문항 24개 가운데 8개 모델의 두 답안과 검토 기록이 모두 갖춰진 22개 문항을 비교합니다. 352개 예비 답안은 본 평가에 합산하지 않습니다. 아래 표는 기존 12월판 결과입니다.
+|모델|종합|95% 구간|실사용 성공 / 240|생성비 USD|문체 공통 지적 / 138|
+|---|---:|---:|---:|---:|---:|
+|Claude Fable 5.2|99.16|98.81–99.49|235|17.1249|2|
+|GPT-6.3 Astra|98.86|98.45–99.23|231|2.5862|1|
+|GPT-6.2 Sol|98.74|98.35–99.11|232|0.5668|2|
+|Claude Opus 5.5|98.69|98.37–98.99|222|5.8542|2|
+|Gemini 4 Neon|98.52|98.07–98.96|233|17.3517|10|
+|Gemini Helium|98.45|98.03–98.84|233|9.3277|6|
+|Gemini 4 Hydrogen|98.17|97.67–98.67|230|8.9640|11|
+|Claude Sonnet 5.5|98.15|97.71–98.58|226|3.6141|3|
+|GPT-6.1 Terra|97.94|97.46–98.42|223|0.2693|4|
+|Kimi K3.1 Pro|97.74|97.25–98.22|225|5.2915|10|
+|Gemini 4 Carbon|97.66|97.20–98.11|229|16.5441|12|
+|GPT-6 Luna|96.72|96.06–97.36|200|0.0397|6|
+|GLM-5.4|96.72|96.17–97.25|211|5.6332|9|
+|Mistral 5 Flash|95.76|94.89–96.55|201|0.1382|8|
+|MiniMax M4|95.66|94.77–96.50|199|1.9067|11|
+|DeepSeek V4.1 Flash 1214|95.51|94.83–96.18|200|0.2758|11|
+|Claude Haiku 5.5|94.26|92.67–95.49|172|0.1787|10|
+|Inkling 2 Small|94.16|93.42–94.93|186|0.5110|15|
+|Mistral 5 Nano|92.29|91.36–93.24|165|0.0878|12|
+|Gemma 4 31B IT|91.30|90.20–92.36|128|0.0272|18|
+|Solar Mini 4.5|86.55|85.16–87.96|89|0.0045|16|
+|Solar Pro 4|84.81|83.50–86.14|76|0.0239|22|
+|Motif 3|84.79|83.40–86.26|93|2.3078|36|
+|MiniMax M3.1 Flash|83.59|81.85–85.37|102|0.2397|34|
+|KT Mi:dm K 3.0 Pro|78.96|77.30–80.59|61|0.7390|30|
 
-## 12월 결과
+실사용 성공은 평균 90점 이상, 지시 준수 평균 4점 이상, 자동 검사 통과, 두 채점자가 함께 지적한 중대 오류 없음이라는 네 조건을 모두 갖춘 답안입니다. 문체 표는 모든 모델의 검토 기록을 갖춘 69문항만 비교합니다. 같은 문구에서 두 검토자가 같은 문제를 짚은 답안 수를 표시합니다.
 
-|모델|종합 점수|72건 환산 비용|90점 이상|문체 공통 지적|
-|---|---:|---:|---:|---:|
-|Claude Fable 5.2|99.26|$7.3082|72건|4건|
-|GPT-6.3 Astra|98.28|$1.1066|71건|4건|
-|Gemini 4 Neon|98.24|$6.3352|68건|12건|
-|Claude Opus 5.5|98.22|$2.2764|72건|0건|
-|GPT-6.2 Sol|98.14|$0.2365|71건|1건|
-|Gemini Helium|97.97|$3.4276|68건|6건|
-|Gemini 4 Hydrogen|97.57|$3.2992|68건|10건|
-|Claude Sonnet 5.5|97.38|$1.3426|69건|3건|
-|Kimi K3.1 Pro|97.03|$2.0932|69건|5건|
-|GPT-6.1 Terra|96.96|$0.1084|69건|5건|
-|Gemini 4 Carbon|96.73|$5.8771|65건|15건|
-|Mistral 5 Flash|96.09|$0.0536|64건|3건|
-|GLM-5.4|95.92|$2.3423|66건|11건|
-|GPT-6 Luna|95.18|$0.0141|64건|6건|
-|Claude Haiku 5.5|95.06|$0.0588|63건|12건|
-|MiniMax M4|94.72|$0.7858|60건|10건|
-|DeepSeek V4.1 Flash 1214|94.10|$0.1267|60건|7건|
-|Gemma 4 31B IT|93.69|$0.0113|59건|15건|
-|Inkling 2 Small|92.26|$0.1597|54건|8건|
-|Mistral 5 Nano|91.11|$0.0347|46건|8건|
-|Solar Mini 4.5|89.60|$0.0019|42건|14건|
-|Solar Pro 4|88.65|$0.0097|39건|10건|
-|Motif 3|82.56|$0.8704|24건|21건|
-|MiniMax M3.1 Flash|81.00|$0.0766|21건|14건|
-|KT Mi:dm K 3.0 Pro|80.16|$0.2381|20건|12건|
+[모델별 단가](benchmark/prices_2026-12-19.json)를 적용한 생성비에는 캐시 적중분을 한 번 포함한 전체 입력 1,744,353토큰과 추론을 포함한 출력 13,526,301토큰이 들어갑니다. 생성 재시도 중 사용량이 확인된 요청을 합산하고 채점과 예비 시험은 제외했습니다.
 
-종합 점수는 12개 영역에 같은 비중을 둔 100점 만점 평균입니다. 문체 공통 지적은 두 검토자가 같은 구절에 같은 규칙을 적용한 답안 수입니다. 품질 점수에 중복 반영하지 않았습니다. 상세 보고서에서 각 점수의 신뢰구간, 원문과 채점 근거를 확인할 수 있습니다.
+## 제3의 채점자를 추가하면 어떻게 달라질까요?
 
-[비용과 품질 차트](https://hwasub.github.io/llm-benchmark-kr/#cost)에서 기준 점수를 바꿔 1달러당 몇 개의 답안이 기준을 충족하는지 비교할 수 있습니다.
+Gemini 4 Neon의 평가는 순위와 분리했습니다. 기존 2,110건에 더해 90점 통과 여부 또는 중대 오류 판정이 갈린 697건을 모두 검토했습니다. 같은 79개 문항에서 두 판단이 일치한 답안도 3개씩 무작위로 뽑았습니다.
 
-총 입력 581,857토큰, 출력 5,107,239토큰을 [공식 API 단가](benchmark/prices_2026-12-19.json)로 환산하면 약 38.19달러입니다. 캐시 적중분도 일반 입력 단가로 계산했으며, 답안 생성과 재시도만 포함했습니다.
+세 점수를 평균한다고 가정하면 90점 판정이 달라진 사례는 불일치 표본 697건 중 92건(13.2%), 무작위 대조군 237건 중 1건(0.4%)입니다. 이 변화가 정확도 향상을 뜻하지는 않습니다. [신뢰도 보고서](https://hwasub.github.io/llm-benchmark-kr/reliability.html)에서 영역별 검증 건수와 제시 순서에 따른 점수 차이를 볼 수 있습니다.
 
 ## 자료와 코드
 
-|목적|파일|
+|내용|링크|
 |---|---|
-|결과를 스프레드시트에서 비교|[모델별 CSV](docs/results.csv)|
-|채점 근거와 실제 답안 확인|[전체 보고서](https://hwasub.github.io/llm-benchmark-kr/report.html) · [Markdown](docs/report.md) · [JSON](docs/report.json)|
-|문항과 점수 산정 방식 확인|[평가 방법](METHODOLOGY.md) · [36개 문항](benchmark/cases.json) · [채점표](benchmark/rubric.json) · [채점 예시](benchmark/calibration.md)|
-|문체 검토|[33개 기준](benchmark/style.json) · [인용 검증과 일치 판정](scripts/style_results.py)|
-|실험 재집계|[답안별 기록](data/answers.jsonl) · [집계](scripts/aggregate.py) · [토큰 환산](scripts/token_cost.py) · [검증 기록](docs/verification.json)|
-|새 실험|[모델 ID](benchmark/models.json) · [생성](scripts/generate.py) · [익명 채점](scripts/evaluate.py)|
-|이전 결과|[2026년 9월 보고서](https://hwasub.github.io/llm-benchmark-kr/2026-09/) · [9월 데이터](docs/2026-09/report.json)|
+|비교표와 전체 보고서|[CSV](docs/results.csv) · [HTML](https://hwasub.github.io/llm-benchmark-kr/report.html) · [Markdown](docs/report.md) · [JSON](docs/report.json)|
+|설계와 한계|[평가 방법](METHODOLOGY.md) · [사전 설계와 변경 사항](benchmark/v2/README.md) · [검산 결과](docs/verification.json)|
+|문항과 채점 기준|[120문항](benchmark/v2/cases.json) · [가중치](benchmark/rubric.json) · [영역별 채점 예시](benchmark/v2/anchors.json) · [문체 기준](benchmark/style.json)|
+|실험 자료|[모델 정보](benchmark/models.json) · [답안·채점·토큰 기록](data/v2/answers.jsonl) · [순서 실험](benchmark/v2/experiment.json)|
+|분석 코드|[생성](scripts/v2/produce.py) · [채점](scripts/v2/judging.py) · [검증 표본 추출](scripts/v2/selection.py) · [집계](scripts/v2/results.py) · [비용 계산](scripts/token_cost.py)|
+|이전 결과|[기존 12월판](https://hwasub.github.io/llm-benchmark-kr/2026-12-v1/) · [개정판 예비 평가](https://hwasub.github.io/llm-benchmark-kr/2026-12-v2-preview/) · [9월판](https://hwasub.github.io/llm-benchmark-kr/2026-09/)|
 
-[답안별 기록](data/answers.jsonl)은 한 줄에 한 평가 단위를 담습니다. `case_id`, `model`, `repeat`가 한 답안을 식별합니다. `answers`는 턴별 본문, `grades`는 두 채점자의 점수와 근거, `style`은 문체 지적, `calls`는 요청별 토큰과 응답 시간입니다. 원문은 [문항 파일](benchmark/cases.json)에서 같은 ID로 찾을 수 있습니다.
+## 재현하기
 
-## 보고서 재현
-
-Python 3.11 이상에서 표준 라이브러리로 집계합니다. 저장된 답안을 다시 계산할 때는 모델 호출이나 로그인이 필요 없습니다.
+Python 3.11 이상에서 저장된 자료를 사용합니다. 집계와 검증에는 서비스 연결이나 모델 호출이 필요 없습니다.
 
 ```bash
-python3 scripts/build.py
+python3 scripts/v2/publish.py
 python3 -m unittest discover -s tests
 python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-브라우저에서 [로컬 보고서](http://127.0.0.1:8765/)를 열고 확인을 마치면 Ctrl+C로 종료합니다. Python Playwright와 Chromium을 설치한 환경에서는 서버가 실행되는 동안 다른 터미널에서 `python3 tests/browser.py`로 화면과 상호작용을 검사할 수 있습니다.
+[로컬 보고서](http://127.0.0.1:8765/)를 연 뒤 확인을 마치면 Ctrl+C로 서버를 종료합니다. Playwright 및 Chromium이 있으면 서버 실행 중에 `python3 tests/v2_browser.py http://127.0.0.1:8765/`로 상호작용을 검사할 수 있습니다.
 
-## 새 답안 생성과 채점
-
-생성과 채점에는 서비스 사용 권한과 사용량이 필요합니다. 생성기는 `BENCH_ANTHROPIC_BASE_URL`, `BENCH_OAI_BASE_URL`, `BENCH_OLLAMA_BASE_URL`에서 각 서비스의 HTTPS API 기본 주소를 읽습니다. 주소는 버전 경로까지 지정합니다. 각 주소에 `messages`, `responses`, `chat/completions`를 각각 붙입니다. Gemini는 `BENCH_GEMINI_BASE_URL`에 `v1beta`까지 지정합니다. 생성기가 모델 ID와 `generateContent` 경로를 붙이고 최대 출력 65,536토큰을 요청합니다. OpenRouter는 `BENCH_OPENROUTER_BASE_URL`에 `api/v1`까지 지정합니다. 서비스가 허용하는 모델 ID를 [모델 설정](benchmark/models.json)에서 확인하세요.
-
-채점은 로컬 Codex와 Claude CLI의 기존 구독 로그인을 사용합니다. 실행 결과는 Git에서 제외한 `runs/`에 문항별로 저장합니다. 다른 조건으로 다시 실행할 때는 새 체크아웃을 사용하세요.
-
-```bash
-python3 scripts/generate.py --models haiku55 sonnet55 opus55 fable52
-python3 scripts/generate.py --models astra63 sol62 terra61 luna6
-python3 scripts/generate.py --models ds1214 glm54 kimi31 minimax31 inkling2
-python3 scripts/generate.py --models glm54 --extend-truncated
-python3 scripts/generate.py --models carbon neon hydrogen helium
-python3 scripts/generate.py --models solar4 solarmini45 motif3 midm3 gemma4 nano5 flash5 minimax4
-python3 scripts/evaluate.py
-python3 scripts/build.py --source runs/answers.jsonl
-```
-
-마지막 명령은 새 실험 결과로 `docs/`를 다시 만듭니다. OpenRouter 모델 8개만 다시 평가할 때는 다음과 같이 기존 17개 모델의 공개 기록을 포함할 수 있습니다.
-
-```bash
-python3 scripts/generate.py --models solar4 solarmini45 motif3 midm3 gemma4 nano5 flash5 minimax4
-python3 scripts/evaluate.py --models solar4 motif3 midm3 gemma4 nano5 flash5 --models minimax4 --models solarmini45 --include-published
-python3 scripts/build.py --source runs/answers.jsonl
-```
-
-채점 명령에서 `--models`를 반복하면 각 묶음을 독립적으로 채점합니다. 세 번째 시도까지 출력 한도에 걸린 답안만 추가 요청할 때 `--extend-truncated`를 씁니다. OpenRouter 모델의 추가 요청 한도는 [모델 설정](benchmark/models.json)의 `extended_max_tokens`로 지정하며, 이 값이 없으면 기본 한도를 유지합니다. 공개용 문항 설명은 평가 후 읽기 쉽게 다듬었으므로 새 채점 결과에는 문구와 배치 차이가 영향을 줄 수 있습니다. 실험 환경의 모델 변경과 표본 규모도 고려해 주세요.
-
-## 사이트 구성
-
-GitHub Pages는 `main` 브랜치의 `docs/`를 게시합니다. 그래프와 정렬은 별도 프레임워크 없이 동작합니다. [모델 아이콘 출처](docs/icons/README.md), [Pretendard](docs/fonts/Pretendard-LICENSE.txt), [Noto Serif KR](docs/fonts/NotoSerifKR-LICENSE.txt) 라이선스를 함께 제공합니다. 표지 산수화는 이미지 생성 도구로 제작했습니다.
+GitHub Pages는 `main` 브랜치의 `docs/`를 게시합니다. [모델 아이콘 출처](docs/icons/README.md), [Pretendard](docs/fonts/Pretendard-LICENSE.txt), [Noto Serif KR](docs/fonts/NotoSerifKR-LICENSE.txt) 라이선스를 함께 제공합니다. 표지 산수화는 이미지 생성 도구로 제작했습니다.

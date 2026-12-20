@@ -54,7 +54,7 @@ def neon(prompt, base):
     )
 
 
-def grade(case, answers, judge, phase, base, order, route="gemini"):
+def prompt_for(case, answers, phase, base, order):
     ids = list(order)
     batch = []
     for k in ids:
@@ -86,6 +86,12 @@ def grade(case, answers, judge, phase, base, order, route="gemini"):
             )
         if phase == "review":
             prompt += "\n독립 재검토입니다. 원문과 조건을 다시 대조하고 명시된 근거로만 판정하세요."
+    return prompt
+
+
+def grade(case, answers, judge, phase, base, order, route="gemini"):
+    ids = list(order)
+    prompt = prompt_for(case, answers, phase, base, ids)
     output = (
         (router_neon if route == "openrouter" else neon)(prompt, base)
         if judge == "neon"

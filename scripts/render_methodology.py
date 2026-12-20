@@ -6,10 +6,10 @@ from common import BENCH, DOCS, ROOT, read
 from render_report import esc, markdown, page
 
 
-def main():
-    body, _ = markdown((ROOT / "METHODOLOGY.md").read_text())
+def main(destination=DOCS, source=ROOT / "METHODOLOGY.md"):
+    body, _ = markdown(source.read_text())
     links = '<a href="cases.json">문항</a><a href="rubric.json">채점표</a><a href="style-guide.html">AI Slop 판단 기준</a><a href="https://github.com/hwasub/llm-benchmark-kr">소스 코드 ↗</a>'
-    (DOCS / "methodology.html").write_text(
+    (destination / "methodology.html").write_text(
         page("평가 방법", f'<article class="section report-body">{body}</article>', links=links)
     )
     intro = """<section class="section"><h2>어떤 문장을 살펴보나요?</h2>
@@ -29,6 +29,6 @@ def main():
         )
         groups.append(f'<section id="group-{i}" class="section"><h2>{esc(name)}</h2>{entries}</section>')
     links = '<a href="./#style">모델별 문체 점검 ↗</a><a href="style.json" download>33개 기준 JSON ↓</a>'
-    (DOCS / "style-guide.html").write_text(
+    (destination / "style-guide.html").write_text(
         page("AI Slop 판단 기준", intro + "".join(groups), links=links)
     )

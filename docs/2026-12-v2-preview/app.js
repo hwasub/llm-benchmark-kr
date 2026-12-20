@@ -119,7 +119,13 @@ function ranking() {
   byId("chart").innerHTML = html;
   byId("profile-note").textContent =
     `${data.profiles[profile].description} · 100점 만점 · 점수축 ${min}~100점${showCI ? " · 가로선은 95% 신뢰구간입니다." : ""}`;
-  byId("conclusion").textContent = "순위는 반올림 전 점수로 계산했습니다.";
+  const [first, second] = order;
+  const key = first + "-" + second;
+  const limits = data.pairwise_ci[key];
+  byId("conclusion").textContent =
+    showCI && limits
+      ? `1위와 2위의 차이는 ${(scores[first] - scores[second]).toFixed(2)}점입니다. 차이의 95% 구간은 ${limits.map((x) => x.toFixed(2)).join(" ~ ")}점입니다.${data.adjusted_p[key] >= 0.05 ? " 여러 모델을 함께 비교하면 두 모델의 우열을 구분하기 어렵습니다." : ""}`
+      : "순위는 반올림 전 점수로 계산했습니다.";
   byId("profiles")
     .querySelectorAll("button")
     .forEach((el) =>
@@ -283,6 +289,28 @@ function arrangeCaptions(plot) {
         break;
       }
     }
+    // In dense clusters a clear leader may not exist. Prefer the nearest free caption.
+    if (!best) {
+      for (let radius = 22; radius < area.width && !best; radius += 6) {
+        for (let turn = 0; turn < 40; turn++) {
+          const angle = (Math.PI * turn) / 20;
+          const x = p.x + Math.cos(angle) * radius;
+          const y = p.y + Math.sin(angle) * radius;
+          if (
+            x < half ||
+            x > area.width - half ||
+            y < -18 ||
+            y > area.height - 6
+          )
+            continue;
+          const candidate = { x, y, width: p.width, height: p.height };
+          if (!occupied.some((o) => overlaps(candidate, o))) {
+            best = candidate;
+            break;
+          }
+        }
+      }
+    }
     if (!best) continue;
     occupied.push(best);
     const dx = best.x - p.x,
@@ -428,7 +456,7 @@ function costs() {
   byId("totals").innerHTML = [
     ["입력 토큰", thousands(total.input)],
     ["출력 토큰", thousands(total.output)],
-    ["총 환산 비용", money(total.usd, 2)],
+    ["총 생성 비용", money(total.usd, 2)],
   ]
     .map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`)
     .join("");
@@ -454,7 +482,7 @@ function costs() {
       "품질",
       "전체 입력",
       "출력",
-      "환산 비용",
+      "생성 비용",
       "완료 건당",
       label,
       "1달러당",
@@ -546,6 +574,7 @@ function styleTable() {
 }
 function citations(s, onlyShared = false, link = false) {
   const review = s.style;
+  if (!review) return "<p>이 답안은 문체 점검을 받지 않았습니다.</p>";
   const sections = [];
   for (const [i, j] of ["astra", "fable"].entries()) {
     review[j].forEach((item, index) => {
@@ -565,7 +594,7 @@ function citations(s, onlyShared = false, link = false) {
 function evidence() {
   const model = byId("style-model").value;
   const common = byId("style-scope").value === "shared";
-  const list = samples
+  const list = (data.judges.neon ? samples : styleEvidence)
     .filter(
       (s) =>
         (!model || s.model === model) &&
@@ -585,6 +614,7 @@ function evidence() {
 function gradeHTML(s) {
   return (
     Object.entries(judges)
+      .filter(([j]) => s.grades[j])
       .map(([j, name]) => {
         const g = s.grades[j];
         return `<details><summary>${name}　${fixed(g.total)}점${g.reviewed ? " · 재검토" : ""}</summary>
@@ -594,15 +624,48 @@ function gradeHTML(s) {
     ${g.reviewed ? "<p>최초 점수　" + s.initial[j].scores.join(" / ") + "</p><p>" + esc(s.initial[j].reason) + "</p>" : ""}</details>`;
       })
       .join("") +
+    (s.neon
+      ? `<details><summary>Neon 검증 · ${fixed(s.neon.total)}점</summary><p>공식 점수 미반영 · ${groupLabels[s.neon.cohort]}</p><p>${esc(s.neon.reason)}</p><p>중대 오류　${esc(s.neon.critical || "없음")}</p></details>`
+      : "") +
     `<details><summary>문체 점검</summary>${citations(s) || "<p>두 검토자 모두 지적 없음</p>"}</details>`
   );
 }
-function compare() {
+const groupLabels = {
+  prior: "기존 검증",
+  split: "판정 불일치",
+  control: "무작위 대조군",
+};
+let styleEvidence = [],
+  requested = 0;
+const cache = new Map();
+async function compare() {
   const c = data.cases.find((x) => x.id === byId("case").value);
   const repeat = Number(byId("repeat").value);
   const [a, b] = ["first", "second"].map((id) => byId(id).value);
   byId("prompt").innerHTML =
     `<p class="small">${esc(c.tier)} 문항</p><p>${esc(c.prompt)}</p><details><summary>평가 조건 보기</summary><ul>${c.checks.map((check) => "<li>" + esc(check) + "</li>").join("")}</ul></details>`;
+  const ticket = ++requested;
+  if (!data.judges.neon) {
+    const cat = c.category;
+    if (!cache.has(cat)) {
+      for (const key of ["answer1", "answer2"])
+        byId(key).textContent = "답안을 불러오는 중입니다.";
+      byId("difference").textContent = "";
+      cache.set(cat, load("answers/" + cat + ".json"));
+    }
+    try {
+      const block = await cache.get(cat);
+      if (ticket !== requested) return;
+      samples = block;
+    } catch {
+      cache.delete(cat);
+      if (ticket === requested)
+        for (const key of ["answer1", "answer2"])
+          byId(key).textContent =
+            "답안 로드에 실패했습니다. 전체 부록에서 확인해 주세요.";
+      return;
+    }
+  }
   [a, b].forEach((m, i) => {
     const el = byId("answer" + (i + 1));
     if (!samples) {
@@ -624,7 +687,7 @@ function compare() {
     }
     const u = s.usage;
     el.innerHTML =
-      `<p class="small">입력 ${thousands(u.input)} · 출력 ${thousands(u.output)}토큰 · ${money(u.usd, 6)} (재시도 포함)</p><div class="judgment"><b>${fixed(s.combined)}점</b><span>세 채점자 평균</span></div><div class="flag">${s.success ? "실사용 성공" : "실사용 기준 미달"} · ${s.critical ? "중대 오류" : "중대 오류 합의 없음"}</div><p class="small">자동 검사　${esc(s.checks.errors.join(" · ") || "통과")}　/　${s.checks.lengths.join(" · ")}자</p>` +
+      `<p class="small">입력 ${thousands(u.input)} · 출력 ${thousands(u.output)}토큰 · ${money(u.usd, 6)} (재시도 포함)</p><div class="judgment"><b>${fixed(s.combined)}점</b><span>${data.judges.neon ? "세" : "두"} 채점자 평균</span></div><div class="flag">${s.success ? "실사용 성공" : "실사용 기준 미달"} · ${s.critical ? "중대 오류" : "중대 오류 합의 없음"}</div><p class="small">자동 검사　${esc(s.checks.errors.join(" · ") || "통과")}　/　${s.checks.lengths.join(" · ")}자</p>` +
       s.turns
         .map(
           (t, n) =>
@@ -639,10 +702,10 @@ function compare() {
     data.pairwise_ci[a + "-" + b] ||
     data.pairwise_ci[b + "-" + a]?.map((v) => -v).reverse();
   byId("difference").textContent = ci
-    ? `전체 공통 ${data.common_case_count}문항에서 ${data.names[a]} − ${data.names[b]}의 평균 점수 차이는 ${fixed(data.common_case_scores[a] - data.common_case_scores[b])}점입니다. 95% 구간은 ${ci.map(fixed).join(" ~ ")}점이며, 28쌍 보정 후 ${(data.adjusted_p[a + "-" + b] ?? data.adjusted_p[b + "-" + a]) < 0.05 ? "차이가 관찰됩니다." : "우열을 구분하기 어렵습니다."}`
+    ? `전체 공통 ${data.common_case_count}문항에서 ${data.names[a]} − ${data.names[b]}의 평균 점수 차이는 ${(data.common_case_scores[a] - data.common_case_scores[b]).toFixed(2)}점입니다. 95% 구간은 ${ci.map((x) => x.toFixed(2)).join(" ~ ")}점이며, 28쌍 보정 후 ${(data.adjusted_p[a + "-" + b] ?? data.adjusted_p[b + "-" + a]) < 0.05 ? "차이가 관찰됩니다." : "우열을 구분하기 어렵습니다."}`
     : "";
 }
-function openAnswer(event) {
+async function openAnswer(event) {
   const key = event.target.closest("[data-order]")?.dataset.order;
   if (key) {
     rankOrder = { key, flip: rankOrder.key === key ? !rankOrder.flip : false };
@@ -669,7 +732,7 @@ function openAnswer(event) {
     byId("case").value = data.cases.find((c) =>
       data.profiles[profile].categories.includes(c.category),
     ).id;
-  compare();
+  await compare();
   location.hash = "compare";
   byId("compare").scrollIntoView();
 }
@@ -742,7 +805,12 @@ function audit() {
   );
   byId("review-totals").innerHTML = [
     ["최초 채점", v.initial],
-    ["재검토 답안", v.reviewed],
+    data.judges.neon
+      ? ["재검토 답안", v.reviewed]
+      : [
+          "Neon 별도 검증",
+          Object.values(v.neon || {}).reduce((a, b) => a + b, 0),
+        ],
     ["문체 점검", v.style],
   ]
     .map(([n, x]) => `<div>${n}<strong>${thousands(x)}건</strong></div>`)
@@ -756,7 +824,7 @@ function audit() {
       "만점률",
       "중대 오류율",
       "90점 이상",
-      "다른 두 명과 차이",
+      data.judges.neon ? "다른 두 명과 차이" : "상대와 평균 절대 차이",
     ],
     Object.entries(data.judges).map(([j, r]) => [
       judges[j],
@@ -797,14 +865,14 @@ function audit() {
       "종합",
       "Astra",
       "Fable",
-      "Neon",
+      ...(data.judges.neon ? ["Neon"] : []),
       "동일 제공사 제외",
       "문항 제외 범위",
     ],
     order.map((m) => [
       data.names[m],
       rank(data.scores.overall.combined, m),
-      ...["astra", "fable", "neon"].map((j) => data.judges[j].ranks[m]),
+      ...Object.keys(data.judges).map((j) => data.judges[j].ranks[m]),
       rank(data.scores.overall.outside, m),
       data.reliability[m].span.join("–"),
     ]),
@@ -819,7 +887,14 @@ function audit() {
   );
   display(
     "lab-summary",
-    ["채점자", "같은 순서", "역순", "단독 채점", "장문 − 원문", "격식체 − 원문"],
+    [
+      "채점자",
+      "같은 순서",
+      "역순",
+      "단독 채점",
+      "장문 − 원문",
+      "격식체 − 원문",
+    ],
     Object.entries(data.experiment).map(([j, trial]) => [
       judges[j],
       ...["repeat", "reverse", "single", "long", "formal"].map((k) =>
@@ -827,7 +902,71 @@ function audit() {
       ),
     ]),
   );
-  const ids = ["astra", "fable", "neon"];
+  if (data.validation) {
+    byId("neon-check").hidden = false;
+    const changes = byId("change-list");
+    function listChanges() {
+      const group = byId("change-scope").value;
+      const changed = data.validation.changes.filter((x) => x.cohort === group);
+      if (!changed.length) {
+        changes.textContent = "이 표본에서는 판정이 바뀐 답안이 없습니다.";
+        return;
+      }
+      display(
+        "change-list",
+        [
+          "문항",
+          "모델",
+          "회차",
+          "Astra",
+          "Fable",
+          "Neon",
+          "공식 평균",
+          "세 점수 평균",
+        ],
+        changed.map((x) => {
+          const title = data.cases.find((c) => c.id === x.case_id).title;
+          return [
+            title,
+            data.names[x.model],
+            x.repeat,
+            x.astra,
+            x.fable,
+            x.neon,
+            x.official.toFixed(2),
+            x.trio.toFixed(2),
+          ];
+        }),
+      );
+      changes.querySelectorAll("tbody td:first-child").forEach((td, i) => {
+        const x = changed[i],
+          link = document.createElement("button");
+        Object.assign(link.dataset, {
+          case: x.case_id,
+          model: x.model,
+          repeat: x.repeat,
+        });
+        link.textContent = td.textContent + " ↘";
+        td.replaceChildren(link);
+      });
+    }
+    byId("change-scope").onchange = listChanges;
+    changes.onclick = async (e) => {
+      if (!e.target.closest("[data-model]")) return;
+      await openAnswer(e);
+      byId("answer1")
+        .querySelectorAll("details")
+        .forEach((node, i) => (node.open = i < 3));
+    };
+    listChanges();
+    byId("neon-groups").innerHTML = Object.entries(data.validation.groups)
+      .map(([key, g]) => {
+        const change = (100 * g.pass_flip) / g.n;
+        return `<article><strong>${groupLabels[key]}</strong><b>${pct(change)}</b><div class="gauge" aria-hidden="true"><i style="width:${change}%"></i></div><span>${thousands(g.n)}건 중 ${thousands(g.pass_flip)}건 변화</span></article>`;
+      })
+      .join("");
+  }
+  const ids = Object.keys(data.judges);
   byId("sliders").innerHTML = ids
     .map(
       (j) =>
@@ -837,7 +976,7 @@ function audit() {
   function mix() {
     let weights = ids.map((j) => Number(byId("w-" + j).value));
     if (!weights.some(Boolean)) {
-      weights = [1, 1, 1];
+      weights = ids.map(() => 1);
       ids.forEach((j) => (byId("w-" + j).value = 50));
     }
     const total = weights.reduce((a, b) => a + b);
@@ -924,13 +1063,15 @@ async function start() {
   styleTable();
   costs();
   costMap();
-  compare();
-  samples = await load("samples.json");
-  compare();
+  const history = load("../2026-12-v1/summary.json");
+  if (data.judges.neon) samples = await load("samples.json");
+  const comparison = compare();
+  if (!data.judges.neon) styleEvidence = await load("evidence.json");
   byId("style-model").onchange = byId("style-scope").onchange = evidence;
   byId("evidence").onclick = openAnswer;
   evidence();
-  historyTable(await load("../2026-12-v1/summary.json"));
+  await comparison;
+  historyTable(await history);
   if (location.hash) byId(location.hash.slice(1))?.scrollIntoView();
 }
 start().catch((e) => {

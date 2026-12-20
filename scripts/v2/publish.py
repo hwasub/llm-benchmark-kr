@@ -4,7 +4,8 @@ import argparse, csv, hashlib, json, shutil
 from pathlib import Path
 from collections import defaultdict
 from protocol import *
-from results import report, frontier
+from results import report
+from selection import validate
 from common import ROOT, DOCS
 from render_report import page, markdown, esc
 from write_report import table
@@ -20,7 +21,7 @@ def dump(dest, data):
 
 def paper(title, body, links="", prefix=""):
     return page(title, body, "2026년 12월 개정판", prefix, links).replace(
-        "style.css?v=20261220-25c", "style.css?v=dec-v2"
+        "style.css?v=20261220-25c", "style.css?v=dec-v2-r3"
     )
 
 
@@ -31,6 +32,7 @@ def number(v):
 def tables(d):
     g = d["scores"]["overall"]
     models = sorted(d["models"], key=g["combined"].get, reverse=True)
+    paired = len(d["judges"]) == 2
     headings = [
         "모델",
         "종합",
@@ -38,7 +40,7 @@ def tables(d):
         "95% 상한",
         "Astra",
         "Fable",
-        "Neon",
+        "채점자 평균 절대 차이" if paired else "Neon",
         "성공률 (%)",
         "중대 오류율 (%)",
         "공통 지적률 (%)",
@@ -52,7 +54,7 @@ def tables(d):
         "1달러당 90점 이상",
         "신규 문항",
         "재채점한 기존 문항",
-        "재검토",
+        "90점 판정 불일치 (건)" if paired else "재검토",
         "반복 차이",
         "만점률 (%)",
         "문항 제외 최저 순위",
@@ -71,7 +73,9 @@ def tables(d):
                     for v in [
                         g["combined"][m],
                         *d["ci"][m],
-                        *[g[j][m] for j in JUDGES],
+                        g["astra"][m],
+                        g["fable"][m],
+                        r["judge_mae"] if paired else g["neon"][m],
                         r["success"],
                         r["critical"],
                         d["style"]["models"][m]["shared_rate"],
@@ -87,7 +91,7 @@ def tables(d):
                 round(u["per_dollar"], 2),
                 round(r["fresh"], 4),
                 round(r["tiers"]["기존"], 4) if "기존" in r["tiers"] else None,
-                r["reviewed"],
+                r["split90"] if paired else r["reviewed"],
                 round(r["repeat_mae"], 4),
                 round(r["perfect"], 4),
                 max(r["span"]),
@@ -98,7 +102,54 @@ def tables(d):
     return headings, data
 
 
+LABELS = {"prior": "기존 검증", "split": "판정 불일치", "control": "무작위 대조군"}
+
+
+def verification_text(d):
+    v = d["validation"]
+    groups = v["groups"]
+    cal = v["calibration"]
+    lines = [
+        "## Neon으로 다시 확인한 답안",
+        "",
+        "공식 점수는 Astra와 Fable의 최초 점수를 같은 비중으로 평균했습니다. Neon은 모델명과 기존 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
+        "",
+        "기존 검증은 먼저 채점된 2,110건입니다. 나머지 3,890건에서 90점 통과 여부나 중대 오류 판단이 서로 다른 답안을 모두 골랐습니다. 두 판단이 모두 일치한 답안은 같은 79개 문항에서 무작위로 3건씩 뽑았습니다. 표본마다 선정 방식이 달라 단순 합산한 비율을 전체에 적용할 수 없습니다.",
+        "",
+    ]
+    lines += table(
+        ["표본", "답안", "평균 점수 변화", "90점 판정 변화", "변화율", "중대 오류 판정 변화"],
+        [
+            [
+                LABELS[k],
+                g["n"],
+                f"{g['shift']:+.2f}",
+                g["pass_flip"],
+                f"{100 * g['pass_flip'] / g['n']:.2f}%",
+                g["critical_flip"],
+            ]
+            for k, g in groups.items()
+        ],
+    )
+    lines += [
+        "점수가 달라진 사례만으로 어느 쪽이 더 정확한지 알 수 없습니다. 두 채점자가 같은 오류를 놓칠 가능성이 있어 일치한 답안도 따로 살폈습니다.",
+        "",
+    ]
+    lines += table(
+        ["영역", *LABELS.values()],
+        [[d["categories"][key], *[v["domains"][key][k] for k in LABELS]] for key in d["categories"]],
+    )
+    lines += [
+        "## 같은 모델의 실행 환경 비교",
+        "",
+        f"기존 Neon API 채점과 구독 환경의 차이를 확인하기 위해 8개 영역에서 이미 공개한 답안 {cal['n']}개를 같은 순서로 다시 평가했습니다. 총점이 같았던 답안은 {cal['same']}개, 90점 판정이 바뀐 답안은 {cal['flips']}개입니다. 구독 환경에서 평균 {cal['delta']:+.2f}점의 변화가 있었고, 답안별 절대 차이의 평균은 {cal['mae']:.2f}점입니다. 반복 채점 자체에서 생기는 변동도 포함됩니다.",
+        "",
+    ]
+    return lines
+
+
 def audit(d, dest):
+    paired = len(d["judges"]) == 2
     lines = ["## 채점자별 결과", ""]
     lines += table(
         [
@@ -108,7 +159,7 @@ def audit(d, dest):
             "만점률",
             "중대 오류율",
             "90점 이상",
-            "다른 두 명 평균과 절대 차이",
+            "상대와 평균 절대 차이" if paired else "다른 두 명 평균과 절대 차이",
         ],
         [
             [
@@ -147,27 +198,36 @@ def audit(d, dest):
         "모두 오류가 없다고 본 답안이 많으면 일치율이 높아집니다. 한 명 이상 오류를 지적한 답안 중 두 명 모두 지적한 건수를 비교했습니다. 같은 답안에서 서로 다른 오류를 짚었을 수도 있습니다.",
         "",
     ]
-    lines += table(
-        [
-            "조합",
-            "최초 공동 / 전체 지적",
-            "최종 공동 / 전체 지적",
-            "최종 한 명만 지적",
-            "최종 양쪽 모두 지적 없음",
-        ],
-        [
+    if paired:
+        flags = d["agreement"]["astra-fable"]["final_flags"]
+        lines += [
+            f"두 채점자 중 한 명 이상 중대 오류를 지적한 답안은 {flags['both'] + flags['one']:,}건입니다. 둘 다 지적한 답안은 {flags['both']:,}건, 한 명만 지적한 답안은 {flags['one']:,}건입니다.",
+            "",
+        ]
+        if d.get("validation"):
+            lines += verification_text(d)
+    else:
+        lines += table(
             [
-                pair,
-                *[
-                    f"{f['both']} / {f['one'] + f['both']}"
-                    for f in (v["initial_flags"], v["final_flags"])
-                ],
-                v["final_flags"]["one"],
-                v["final_flags"]["neither"],
-            ]
-            for pair, v in d["agreement"].items()
-        ],
-    )
+                "조합",
+                "최초 공동 / 전체 지적",
+                "최종 공동 / 전체 지적",
+                "최종 한 명만 지적",
+                "최종 양쪽 모두 지적 없음",
+            ],
+            [
+                [
+                    pair,
+                    *[
+                        f"{f['both']} / {f['one'] + f['both']}"
+                        for f in (v["initial_flags"], v["final_flags"])
+                    ],
+                    v["final_flags"]["one"],
+                    v["final_flags"]["neither"],
+                ]
+                for pair, v in d["agreement"].items()
+            ],
+        )
     lines += [
         "## 날짜와 수치 대조",
         "",
@@ -267,6 +327,7 @@ def write_reports(d, dest):
     v = d["verification"]
     names = d["names"]
     h, rows = tables(d)
+    paired = len(d["judges"]) == 2
     with (dest / "results.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(h)
@@ -275,7 +336,8 @@ def write_reports(d, dest):
     lines = [
         "## 종합 결과",
         "",
-        f"{v['models']}개 모델 · {v['cases']}문항 · {v['answers']:,}개 답안 · {v['reviewed']:,}개 재검토",
+        f"{v['models']}개 모델 · {v['cases']}문항 · {v['answers']:,}개 답안"
+        + (" · 두 채점자의 최초 점수 평균" if paired else f" · {v['reviewed']:,}개 재검토"),
         "",
     ]
     lines += table(h[:10], [[r[0], *[number(x) for x in r[1:10]]] for r in rows])
@@ -300,7 +362,7 @@ def write_reports(d, dest):
             "모델",
             "신규 문항",
             "기존 문항 재채점",
-            "재검토 건수",
+            "90점 판정 불일치" if paired else "재검토 건수",
             "반복 차이",
             "만점률 (%)",
             "한 문항 제외 순위",
@@ -318,7 +380,13 @@ def write_reports(d, dest):
             for r in rows
         ],
     )
-    lines += ["## 문체 점검", ""] + table(
+    lines += ["## 문체 점검", ""]
+    if paired:
+        lines += [
+            "모든 모델에서 두 검토자의 기록이 갖춰진 69문항만 비교했습니다. 모델당 138개 답안입니다. 문체 지적은 점수에 반영하지 않았습니다.",
+            "",
+        ]
+    lines += table(
         ["모델", "Astra", "Fable", "두 검토자", "공통 지적", "1천 자당", "지적 여부 일치"],
         [
             [
@@ -393,11 +461,21 @@ def write_reports(d, dest):
                 )
                 md += ["#### " + head, "", desc, ""]
                 for t in s["turns"]:
-                    parts.append('<pre class="output answer-text">' + esc(t["text"]) + "</pre>")
+                    parts.append(
+                        '<pre class="output answer-text">'
+                        + re.sub(
+                            r"[ \t]+$",
+                            lambda m: "".join(f"&#{ord(x)};" for x in m[0]),
+                            esc(t["text"]),
+                            flags=re.M,
+                        )
+                        + "</pre>"
+                    )
                     fence = "`" * max(
                         3, 1 + max((len(x) for x in re.findall(r"`+", t["text"])), default=0)
                     )
-                    md += [fence, t["text"], fence, ""]
+                    # Trim trailing blanks in the Markdown view only. HTML and JSON retain the original text.
+                    md += [fence, re.sub(r"[ \t]+$", "", t["text"], flags=re.M), fence, ""]
                 for j, g in s["grades"].items():
                     text = (
                         f"{JUDGES[j]} · {number(g['total'])}점 · "
@@ -411,7 +489,16 @@ def write_reports(d, dest):
                         text += f"　최초 {number(g['initial_total'])}점"
                     parts.append('<p class="judge-rationale">' + esc(text) + "</p>")
                     md += [esc(text), ""]
-                for note in notes(s):
+                if s.get("neon"):
+                    n = s["neon"]
+                    line = (
+                        f"Neon 독립 검증 · {LABELS[n['cohort']]} · {n['total']:.2f}점　"
+                        + n["reason"]
+                        + ("　중대 오류 " + n["critical"] if n["critical"] else "")
+                    )
+                    parts.append('<p class="small">' + esc(line) + "</p>")
+                    md += [esc(line), ""]
+                for note in notes(s) if s.get("style") else ["문체 미점검"]:
                     parts.append('<p class="small">' + esc(note) + "</p>")
                     md += [esc(note), ""]
                 parts.append("</article>")
@@ -439,14 +526,32 @@ def render(d, dest):
             shutil.copyfile(p, dest / p.name)
     dump(dest / "report.json", d)
     dump(dest / "summary.json", {k: v for k, v in d.items() if k != "samples"})
-    dump(dest / "samples.json", d["samples"])
+    if d["verification"].get("edition") == "pilot":
+        shutil.copyfile(V / "pilot-template.html", dest / "index.html")
+        dump(dest / "samples.json", d["samples"])
+    else:
+        (dest / "answers").mkdir(exist_ok=True)
+        for cat in d["categories"]:
+            dump(dest / "answers" / (cat + ".json"), [s for s in d["samples"] if s["category"] == cat])
+        dump(
+            dest / "evidence.json",
+            [
+                {k: s[k] for k in ("case_id", "model", "repeat", "style")}
+                for s in d["samples"]
+                if s.get("matched_style") and (s["style"]["astra"] or s["style"]["fable"])
+            ],
+        )
     save(dest / "verification.json", d["verification"])
     save(dest / "cases.json", d["cases"])
     write_reports(d, dest)
     body = (
         ""
         if d["verification"].get("edition") == "pilot"
-        else markdown((V / "methodology.md").read_text())[0]
+        else markdown(
+            (ROOT / "METHODOLOGY.md")
+            .read_text()
+            .replace("](https://hwasub.github.io/llm-benchmark-kr/", "](")
+        )[0]
     )
     (dest / "methodology.html").write_text(
         paper(
@@ -466,7 +571,14 @@ def build(source, dest):
     cases = read(path)
     rows = [json.loads(s) for s in source.read_text().splitlines()]
     assert len(cases) == 120 and len(rows) == 6000
-    result = report(cases, rows)
+    result = report(cases, rows, paired=True)
+    result["validation"] = validate({c["id"]: c for c in cases}, rows, result["samples"])
+    result["verification"].update(
+        edition="2026-12-v2",
+        neon={k: x["n"] for k, x in result["validation"]["groups"].items()},
+        style_matched=result["style"]["overall"]["completed"],
+    )
+    assert result["verification"]["turns"] == 7000 and result["verification"]["style_matched"] == 3450
     result["verification"].update(
         sha256=hashlib.sha256(source.read_bytes()).hexdigest(), cases_sha256=manifest["sha256"]
     )

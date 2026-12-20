@@ -1496,3 +1496,117 @@ th[aria-sort="descending"] .order:after,
     min-width: 118px;
   }
 }
+#neon-check {
+  background: #f1f5f8;
+  margin: 28px 0;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 32px);
+}
+#neon-check h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.6vw, 30px);
+}
+#neon-check p {
+  margin: 10px 0 16px;
+  max-width: 840px;
+}
+#neon-groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 25px 0;
+}
+#neon-groups article {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  color: var(--blue);
+}
+#neon-groups b {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+#neon-groups span,
+.gauge {
+  grid-column: 1/-1;
+}
+#neon-groups span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.gauge {
+  height: 7px;
+  border-radius: 5px;
+  background: #dbe4ed;
+  overflow: hidden;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  background: #246197;
+  border-radius: 5px;
+}
+#neon-groups article:nth-child(2) i {
+  background: #c25c2b;
+}
+#neon-groups article:nth-child(2) b {
+  color: #a54319;
+}
+#sliders:has(> label:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 820px) {
+  #neon-groups,
+  #sliders:has(> label:nth-child(2):last-child) {
+    grid-template-columns: 1fr;
+  }
+  #neon-groups {
+    gap: 16px;
+  }
+  #neon-groups article {
+    gap: 3px;
+  }
+}
+@media (min-width: 821px) and (max-width: 1199px) {
+  .mast .menu {
+    gap: clamp(10px, calc(7vw - 49px), 26px);
+    font-size: clamp(13px, 1.48vw, 15px);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 821px) and (max-width: 960px) {
+  .mast .brand {
+    font-size: 17px;
+  }
+  .mast .paper-link {
+    padding: 6px 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .mast nav {
+    gap: 8px;
+  }
+}
+#neon-check #changes {
+  background: white;
+  padding: 12px 18px;
+  margin: 16px 0;
+  border-radius: 12px;
+}
+#change-list {
+  max-height: 380px;
+  margin: 12px 0;
+}
+#change-list thead th {
+  position: sticky;
+  top: 0;
+  background: #f4f6f7;
+  z-index: 1;
+}
+#change-list button[data-case] {
+  color: var(--blue);
+  font-weight: 650;
+  text-align: left;
+}

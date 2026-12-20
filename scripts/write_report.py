@@ -120,6 +120,6 @@ def overview(d):
 
 def write(d):
     sections = overview(d)
-    (DOCS / "report.md").write_text(
+    (DOCS / "2026-12-v1/report.md").write_text(
         "\n".join(["# 한국어 LLM 비교평가 · 2026년 12월", "", *sections, appendix_markdown(d)]) + "\n"
     )

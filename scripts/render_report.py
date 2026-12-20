@@ -228,7 +228,7 @@ def render(d, archive=False):
     links = '<a href="#appendix">문항별 답안 ↓</a><a download href="report.json">데이터 JSON ↓</a>'
     if archive:
         doc = page("9월 평가 결과", body, "2026년 9월", "../", links)
-        folder = ROOT / "docs/2026-09"
+        folder = ROOT / "docs/2026-12-v1/2026-09"
         (folder / "report.html").write_text(doc)
         (folder / "index.html").write_text(
             '<!doctype html><html lang="ko"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=report.html"><title>9월 평가</title><a href="report.html">9월 평가 보기</a></html>\n'
@@ -237,4 +237,4 @@ def render(d, archive=False):
         links += (
             '<a download href="report.md">Markdown ↓</a><a download href="results.csv">결과 CSV ↓</a>'
         )
-        (ROOT / "docs/report.html").write_text(page("전체 보고서", body, links=links))
+        (ROOT / "docs/2026-12-v1/report.html").write_text(page("전체 보고서", body, links=links))

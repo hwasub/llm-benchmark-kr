@@ -1,12 +1,28 @@
 {
   "models": 25,
-  "cases": 36,
-  "answers": 1800,
-  "turns": 2100,
-  "reviewed": 353,
+  "cases": 120,
+  "answers": 6000,
+  "turns": 7000,
+  "reviewed": 0,
+  "initial": 12000,
+  "style": 10346,
   "judges": {
     "astra": "gpt-6-astra",
     "fable": "claude-fable-5-1"
   },
-  "sha256": "cb4c2601d47e7393e43d6c4351c896e2f05e37b4266bdea40c96c698dacaeee6"
+  "unmetered": 462,
+  "rounds": 10000,
+  "success": 4602,
+  "critical": 129,
+  "checks_failed": 369,
+  "legacy": 1800,
+  "edition": "2026-12-v2",
+  "neon": {
+    "prior": 2110,
+    "split": 697,
+    "control": 237
+  },
+  "style_matched": 3450,
+  "sha256": "bdd167044724dc695ad85fb699585f11046fd9a3b78eace2062b7f8a5dfdf139",
+  "cases_sha256": "7743695c277a0043a7fe78abce62156919d8f445bf6911a14e051eed2b0ac6bd"
 }

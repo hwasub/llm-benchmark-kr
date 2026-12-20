@@ -32,7 +32,7 @@ def usage(calls, m):
     )
 
 
-def decode(c, r):
+def decode(c, r, paired=False):
     sid = r["blind_id"]
     checks = check(c, r["answers"])
     turns = [
@@ -45,8 +45,12 @@ def decode(c, r):
         assert selected == [False] * (len(selected) - 1) + [True]
     for a in r["calls"]:
         assert 0 <= a["cached_input"] <= a["input"] and a["output"] >= 0 and a["seconds"] >= 0
-    assert set(r["first"]) == set(JUDGES) and set(r["style"]) == set(LOCAL)
-    why = reasons(c, list(r["first"].values()), checks, sid)
+    if paired:
+        assert set(r["first"]) == set(LOCAL) and not r["review"]
+        assert not r["style"] or set(r["style"]) == set(LOCAL)
+    else:
+        assert set(r["first"]) == set(JUDGES) and set(r["style"]) == set(LOCAL)
+    why = [] if paired else reasons(c, list(r["first"].values()), checks, sid)
     assert set(r["review"]) == (set(JUDGES) if why else set())
     grades = {}
     for j, g in (r["review"] or r["first"]).items():
@@ -66,7 +70,7 @@ def decode(c, r):
     # A usable answer may need small edits, but cannot fail a checked requirement.
     success = not checks["errors"] and not critical and instruction >= 4 and total >= 90
     packet = dict(samples=[dict(sample_id=sid, turns=[dict(assistant=t) for t in r["answers"]])])
-    style = {j: clean({sid: r["style"][j]}, packet)[sid] for j in LOCAL}
+    style = {j: clean({sid: r["style"][j]}, packet)[sid] for j in LOCAL if r["style"]}
     sample = dict(
         sample_id=sid,
         case_id=c["id"],
@@ -85,7 +89,12 @@ def decode(c, r):
         usage=usage(r["calls"], r["model"]),
         unmetered=r["unmetered"],
     )
-    annotate([sample], {sid: style})
+    if style:
+        annotate([sample], {sid: style})
+    else:
+        sample["style"] = None
+    if paired:
+        sample["batch_size"] = r["batch_size"]
     del sample["sample_id"]
     return sample
 
@@ -217,10 +226,11 @@ def reliability(x, raw):
         perfect=100 * mean(s["combined"] == 100 for s in x),
         checked=100 * mean(not s["checks"]["errors"] for s in x),
         reviewed=sum(bool(s["review_reasons"]) for s in x),
+        split90=sum(len({g["total"] >= 90 for g in s["grades"].values()}) > 1 for s in x),
         judge_mae=mean(
             abs(s["grades"][j]["total"] - s["grades"][k]["total"])
             for s in x
-            for j, k in combinations(JUDGES, 2)
+            for j, k in combinations(s["grades"], 2)
         ),
         repeat_mae=mean(abs(a - b) for a, b in repeats.values()),
         retries=sum(len(r["calls"]) + r["unmetered"] - len(r["answers"]) for r in raw),
@@ -228,14 +238,15 @@ def reliability(x, raw):
     )
 
 
-def report(cases, rows, rounds=10000):
+def report(cases, rows, rounds=10000, paired=False):
+    judges = LOCAL if paired else JUDGES
     byid = {c["id"]: c for c in cases}
     expected = {(c, m, i) for c in byid for m in MODELS for i in (1, 2)}
     assert (
         len(rows) == len(expected)
         and {(r["case_id"], r["model"], r["repeat"]) for r in rows} == expected
     )
-    ss = [decode(byid[r["case_id"]], r) for r in rows]
+    ss = [decode(byid[r["case_id"]], r, paired) for r in rows]
     cols = {m: [s for s in ss if s["model"] == m] for m in MODELS}
     cats = {c: [s for s in ss if s["category"] == c] for c in CATEGORIES}
     cells = defaultdict(list)
@@ -246,7 +257,7 @@ def report(cases, rows, rounds=10000):
             c: {m: mean(combined(s, j) for s in cats[c] if s["model"] == m) for m in MODELS}
             for c in cats
         }
-        for j in [*JUDGES, "combined", "median", "outside"]
+        for j in [*judges, "combined", "median", "outside"]
     }
     scores = {
         p: {
@@ -259,10 +270,18 @@ def report(cases, rows, rounds=10000):
     models = sorted(MODELS, key=overall["combined"].get, reverse=True)
     values = {cid: [mean(s["combined"] for s in cells[cid, m]) for m in models] for cid in byid}
     ci, pairs, adj, span = inference(cases, models, values, rounds)
+    coverage = Counter(s["case_id"] for s in ss if s["style"] is not None)
+    if paired:
+        for s in ss:
+            s["matched_style"] = coverage[s["case_id"]] == len(models) * 2
+
+    def matched(ss):
+        return [s for s in ss if coverage[s["case_id"]] == len(models) * 2]
+
     style = dict(
-        overall=distribution(ss),
-        models={m: distribution(x) for m, x in cols.items()},
-        categories={c: distribution(x) for c, x in cats.items()},
+        overall=distribution(matched(ss)),
+        models={m: distribution(matched(x)) for m, x in cols.items()},
+        categories={c: distribution(matched(x)) for c, x in cats.items()},
         rules=RULES,
         repeated={m: repeated(x, byid) for m, x in cols.items()},
     )
@@ -299,7 +318,7 @@ def report(cases, rows, rounds=10000):
         for k in ["input", "output", "cached_input", "usd", "requests", "unselected_usd"]
     }
     panel = {}
-    for j in JUDGES:
+    for j in judges:
         panel[j] = dict(
             avg=mean(s["grades"][j]["total"] for s in ss),
             sd=statistics.pstdev(s["grades"][j]["total"] for s in ss),
@@ -314,7 +333,7 @@ def report(cases, rows, rounds=10000):
             ),
         )
     agreement = {}
-    for j, k in combinations(JUDGES, 2):
+    for j, k in combinations(judges, 2):
         agreement[j + "-" + k] = dict(
             rho=statistics.correlation(midranks(panel[j]["ranks"]), midranks(panel[k]["ranks"])),
             initial_flags=critical_counts(ss, j, k, initial=True),
@@ -339,9 +358,9 @@ def report(cases, rows, rounds=10000):
         answers=len(ss),
         turns=sum(len(s["turns"]) for s in ss),
         reviewed=sum(bool(s["review_reasons"]) for s in ss),
-        initial=len(ss) * 3,
-        style=len(ss) * 2,
-        judges=JUDGES,
+        initial=len(ss) * len(judges),
+        style=sum(coverage.values()) * 2,
+        judges=judges,
         unmetered=sum(r["unmetered"] for r in rows),
         rounds=rounds,
         success=sum(s["success"] for s in ss),

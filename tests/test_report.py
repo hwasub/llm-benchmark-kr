@@ -20,6 +20,9 @@ from style_results import RULES
 from token_cost import PRICES, costs, tokens
 
 
+DOCS = DOCS / "2026-12-v1"
+
+
 class Report(unittest.TestCase):
     def test_models_cases(self):
         self.assertEqual(len(MODELS), 25)

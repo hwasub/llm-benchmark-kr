@@ -84,7 +84,7 @@ def assess(paths):
         if not published:
             result[tag] = out
             continue
-        for j in [*JUDGES, "combined"]:
+        for j in [*LOCAL, "combined"]:
             err = []
             flag = 0
             miss = 0
