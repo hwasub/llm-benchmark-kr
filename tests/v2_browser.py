@@ -189,6 +189,20 @@ with sync_playwright() as pw:
         assert p.locator("table:has(tbody tr:nth-child(2)) thead th:not(:has(.order))").count() == 0, (
             path
         )
+    if not preview:
+        p.goto(base + "score-guide.html")
+        assert p.locator("#worked-model").input_value() == "luna6"
+        assert p.locator("#worked-model option").count() == v["models"]
+        for m, x in d["metrics"]["tscore"]["scores"].items():
+            p.select_option("#worked-model", m)
+            assert p.locator("#worked-example > div:visible").count() == 1
+            assert p.locator("#worked-example > div:visible dd").last.inner_text().endswith(f"{x:.2f}")
+        p.select_option("#worked-model", "luna6")
+        for w in (320, 390, 1024):
+            p.set_viewport_size({"width": w, "height": 844})
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            if "--capture" in sys.argv and w == 390:
+                p.screenshot(path="runs/v2/snapshots/guide.png", full_page=True)
     assert not errors, errors
     print("Passed", v)
     b.close()

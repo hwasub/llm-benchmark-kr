@@ -1662,10 +1662,9 @@ th[aria-sort="descending"] .order:after,
   white-space: nowrap;
 }
 .comparison .line {
-  grid-template-columns: 60px minmax(205px, 1.1fr) minmax(
-      170px,
-      2fr
-    ) 83px 98px 83px;
+  grid-template-columns:
+    60px minmax(205px, 1.1fr) minmax(170px, 2fr)
+    83px 98px 83px;
   gap: 10px;
 }
 .comparison .measure {
@@ -1772,5 +1771,107 @@ th[aria-sort="descending"] .order:after,
   }
   .comparison .name .symbol {
     display: none;
+  }
+}
+.score-guide {
+  max-width: 810px;
+  margin: auto;
+  line-height: 1.85;
+}
+.score-guide .spread,
+.score-example {
+  margin: 24px 0;
+  background: #f0f5f9;
+  padding: 22px 26px;
+  border-radius: 14px;
+}
+.spread figcaption {
+  font-weight: 650;
+  margin-bottom: 13px;
+}
+.spread div {
+  display: grid;
+  grid-template-columns: 48px 1fr 54px;
+  gap: 16px;
+  align-items: center;
+  margin-top: 8px;
+}
+.spread strong {
+  text-align: right;
+}
+.spread span,
+.spread i {
+  height: 11px;
+  border-radius: 10px;
+  background: #dce6ee;
+  display: block;
+}
+.spread i,
+.weight-bar span {
+  background: #1b5486;
+}
+.spread div:last-child i,
+.weight-bar span:first-child {
+  background: #167269;
+}
+.weight-bar {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  margin: 18px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  gap: 2px;
+  font-weight: 650;
+}
+.weight-bar span {
+  padding: 9px 0;
+}
+.score-guide .scroll table {
+  width: 100%;
+  min-width: 0;
+}
+.score-guide .scroll table :is(th, td) {
+  padding: 10px 8px;
+  min-width: 0;
+}
+.score-example label {
+  max-width: 330px;
+}
+.score-example dl {
+  margin: 20px 0 0;
+}
+.score-example dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 12px 0;
+  border-top: 1px solid #d0dce6;
+}
+.score-example dt {
+  font-weight: 650;
+}
+.score-example dd {
+  margin: 0;
+}
+.score-example dl div:last-child {
+  color: #134e83;
+  font-weight: 700;
+  font-size: 1.08em;
+}
+@media (max-width: 640px) {
+  .score-guide .spread,
+  .score-example {
+    padding: 16px;
+    font-size: 14px;
+  }
+  .score-guide .scroll table :is(th, td) {
+    font-size: 13px;
+    padding: 9px 5px;
+  }
+  .score-example dl div {
+    flex-direction: column;
   }
 }

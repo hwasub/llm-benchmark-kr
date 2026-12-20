@@ -3,6 +3,7 @@
 import argparse, csv, hashlib, json, shutil
 from pathlib import Path
 from collections import defaultdict
+from statistics import mean
 from protocol import *
 from results import report
 from metrics import compare_metrics
@@ -22,7 +23,7 @@ def dump(dest, data):
 
 def paper(title, body, links="", prefix=""):
     return page(title, body, "2026년 12월", prefix, links).replace(
-        "style.css?v=20261220-25c", "style.css?v=dec-metrics-1"
+        "style.css?v=20261220-25c", "style.css?v=dec-metrics-2"
     )
 
 
@@ -539,6 +540,51 @@ def write_reports(d, dest):
     )
 
 
+def write_score_guide(d, dest):
+    body = (V / "score-guide.html").read_text()
+    labels = ["한국어 자연스러움", "정확성과 충실성", "구성", "문체", "지시 준수"]
+    dimensions = []
+    judges = ("astra", "fable")
+    for i, label in enumerate(labels):
+        averages = [mean(s["grades"][j]["scores"][i] for s in d["samples"]) for j in judges]
+        dimensions.append(
+            f"<tr><th scope='row'>{label}</th><td>{averages[0]:.3f}</td><td>{averages[1]:.3f}</td></tr>"
+        )
+    metric = d["metrics"]
+    calibration = metric["calibration"]
+    scale = calibration["judges"]
+    final = calibration["combined"]
+    t = metric["tscore"]["scores"]
+    options, examples = [], []
+    for m in sorted(d["models"], key=t.get, reverse=True):
+        x = {j: d["scores"]["overall"][j][m] for j in judges}
+        z = {j: (x[j] - scale[j]["mean"]) / scale[j]["sd"] for j in judges}
+        weighted = sum(calibration["weights"][j] * z[j] for j in judges)
+        last_z = (weighted - final["mean"]) / final["sd"]
+        options.append(
+            f'<option value="{esc(m)}"{" selected" if m == "luna6" else ""}>{esc(d["names"][m])}</option>'
+        )
+        examples.append(f"""<div data-example="{esc(m)}"{" hidden" if m != "luna6" else ""}><dl>
+        <div><dt>Astra 표준점수</dt><dd>({x["astra"]:.4f} − {scale["astra"]["mean"]:.4f}) ÷ {scale["astra"]["sd"]:.4f} ≈ {z["astra"]:.3f}</dd></div>
+        <div><dt>Fable 표준점수</dt><dd>({x["fable"]:.4f} − {scale["fable"]["mean"]:.4f}) ÷ {scale["fable"]["sd"]:.4f} ≈ {z["fable"]:.3f}</dd></div>
+        <div><dt>가중 평균</dt><dd>0.6 × ({z["fable"]:.3f}) + 0.4 × ({z["astra"]:.3f}) ≈ {weighted:.3f}</dd></div>
+        <div><dt>합산 후 표준화</dt><dd>({weighted:.3f} − {final["mean"]:.0f}) ÷ {final["sd"]:.4f} ≈ {last_z:.4f}</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × ({last_z:.4f}) ≈ {t[m]:.2f}</dd></div>
+        </dl></div>""")
+    body = (
+        body.replace("__DIMENSIONS__", "".join(dimensions))
+        .replace("__OPTIONS__", "".join(options))
+        .replace("__EXAMPLES__", "".join(examples))
+    )
+    (dest / "score-guide.html").write_text(
+        paper(
+            "T점수와 채점 비중",
+            body,
+            '<a href="./#rank">모델 순위 ↗</a><a href="#worked-model">계산 예시 ↓</a>',
+        )
+    )
+
+
 def render(d, dest):
     dest.mkdir(parents=True, exist_ok=True)
     for p in (V / "web").iterdir():
@@ -564,6 +610,8 @@ def render(d, dest):
     save(dest / "verification.json", d["verification"])
     save(dest / "cases.json", d["cases"])
     write_reports(d, dest)
+    if "metrics" in d:
+        write_score_guide(d, dest)
     body = (
         ""
         if d["verification"].get("edition") == "pilot"

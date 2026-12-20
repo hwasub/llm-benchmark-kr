@@ -86,6 +86,10 @@ function selectMetric(key) {
   byId("mix").hidden = true;
   byId("raw-tools").hidden = key !== "quality";
   byId("metric-description").textContent = descriptions[key];
+  const link = byId("metric-link");
+  link.href =
+    key === "tscore" ? "score-guide.html" : "methodology.html#report-section-1";
+  link.textContent = key === "tscore" ? "T점수와 채점 비중 ↗" : "계산 방법 ↗";
   byId("metrics")
     .querySelectorAll("button")
     .forEach((btn) =>
