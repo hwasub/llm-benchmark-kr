@@ -119,6 +119,17 @@ with sync_playwright() as pw:
         page.goto(base + path)
         if path == "style-guide.html":
             assert page.locator(".rule").count() == 33
+            # A missing subset silently falls back even when the computed family is correct.
+            page.evaluate("document.fonts.ready")
+            cdp = page.context.new_cdp_session(page)
+            cdp.send("DOM.enable")
+            cdp.send("CSS.enable")
+            root = cdp.send("DOM.getDocument")["root"]["nodeId"]
+            headings = cdp.send("DOM.querySelectorAll", {"nodeId": root, "selector": "h1,h2"})
+            for node in headings["nodeIds"]:
+                fonts = cdp.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+                assert fonts and all(f["familyName"].startswith("Noto Serif KR") for f in fonts), fonts
+            cdp.detach()
         if "report" in path:
             assert page.locator(".result-unit").count() == (288 if path.startswith("2026-09") else 1800)
             if path == "report.html":

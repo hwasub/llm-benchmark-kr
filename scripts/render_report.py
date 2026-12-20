@@ -203,7 +203,7 @@ def page(title, body, edition="2026년 12월", prefix="", links=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · 한국어 LLM 비교평가</title>
 <link rel="icon" href="{prefix}mark.svg">
-<link rel="stylesheet" href="{prefix}style.css"><link rel="stylesheet" href="{prefix}report.css">
+<link rel="stylesheet" href="{prefix}style.css?v=20261220-25c"><link rel="stylesheet" href="{prefix}report.css">
 <script defer src="{prefix}sort.js"></script></head>
 <body id="top"><header><nav><a class="brand" href="{prefix}./"><img src="{prefix}mark.svg" width="36" height="36" alt="">LLM Benchmark <b>KR</b></a>
 <a href="{prefix}./">결과 비교</a></nav>

@@ -1,4 +1,4 @@
-@import url("fonts/serif.css");
+@import url("fonts/serif.css?v=110");
 @font-face {
   font-family: Pretendard;
   src: url(fonts/PretendardVariable.woff2) format("woff2");
