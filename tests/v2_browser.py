@@ -140,8 +140,10 @@ with sync_playwright() as pw:
     if not preview and not draft:
         assert p.locator("#neon-groups article").count() == 3
         assert p.locator("#judge option[value=astra]").inner_text() == "GPT-6.3 Astra"
-        assert p.locator("#regrade-note").is_visible()
-        assert f"{d['regrade']['after']['answer_sd']:.2f}" in p.locator("#regrade-note").inner_text()
+        note = p.locator("#agreement-note").inner_text()
+        pair = d["agreement"]["astra-fable"]
+        assert f"{pair['mae']:.2f}점" in note and f"{pair['pass90']:.2f}%" in note
+        assert "GPT-6.3 Astra와 Claude Fable 5.1" in p.locator("#audit").inner_text()
         assert p.locator("#judge option[value=neon]").count() == 0
         p.select_option("#case", "en_1")
         p.wait_for_function('document.querySelectorAll("#answer1 .transcript").length === 1')

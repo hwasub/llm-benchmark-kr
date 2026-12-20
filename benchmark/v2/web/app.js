@@ -706,9 +706,9 @@ function gradeHTML(s) {
   );
 }
 const groupLabels = {
-  prior: "기존 검증",
-  split: "교체 전 불일치",
-  control: "교체 전 일치 대조군",
+  prior: "기본 표본",
+  split: "선별 표본",
+  control: "무작위 대조군",
 };
 let styleEvidence = [],
   requested = 0;
@@ -935,13 +935,12 @@ function audit() {
   ]
     .map(([n, x]) => `<div>${n}<strong>${thousands(x)}건</strong></div>`)
     .join("");
-  if (data.regrade) {
-    const { before, after, combined_flips } = data.regrade;
-    const note = byId("regrade-note");
+  const note = byId("agreement-note");
+  const pair = data.agreement["astra-fable"];
+  if (note && pair) {
     note.textContent =
-      `같은 답안 6,000개에 대한 Astra의 평균은 ${before.mean.toFixed(2)}점에서 ${after.mean.toFixed(2)}점으로, ` +
-      `답안 간 표준편차는 ${before.answer_sd.toFixed(2)}점에서 ${after.answer_sd.toFixed(2)}점으로 바뀌었습니다. ` +
-      `Fable과 합친 원점수에서 90점 이상 여부가 달라진 답안은 ${thousands(combined_flips)}개입니다.`;
+      `두 채점자의 점수 차이는 평균 ${pair.mae.toFixed(2)}점입니다. ` +
+      `각자 준 점수가 90점 이상인지 비교했을 때 전체 답안의 ${pair.pass90.toFixed(2)}%에서 판단이 일치했습니다.`;
     note.hidden = false;
   }
   display(

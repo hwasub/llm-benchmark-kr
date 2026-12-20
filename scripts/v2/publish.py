@@ -117,7 +117,7 @@ def tables(d):
     return headings, data
 
 
-LABELS = {"prior": "기존 검증", "split": "교체 전 불일치", "control": "교체 전 일치 대조군"}
+LABELS = {"prior": "기본 표본", "split": "선별 표본", "control": "무작위 대조군"}
 
 
 def verification_text(d):
@@ -125,11 +125,11 @@ def verification_text(d):
     groups = v["groups"]
     cal = v["calibration"]
     lines = [
-        "## Neon으로 다시 확인한 답안",
+        "## Gemini 4 Neon을 활용한 별도 검증",
         "",
-        "원점수에는 GPT-6.3 Astra와 Claude Fable 5.1의 점수를 절반씩 반영했습니다. Neon은 모델명과 기존 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
+        "원점수에는 GPT-6.3 Astra와 Claude Fable 5.1의 점수를 절반씩 반영했습니다. Neon은 모델명과 두 채점자의 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
         "",
-        "Neon 검증 표본은 교체 전에 정했습니다. 먼저 확보한 2,110건 외에 GPT-6 Astra와 Fable의 90점 통과 여부나 중대 오류 판정이 갈린 697건과, 같은 79개 문항에서 두 판단이 일치한 답안 3건씩을 뽑았습니다. 불일치와 일치는 교체 당시의 표본 구분이며, 변화율은 GPT-6.3 Astra 기준으로 다시 계산했습니다. 표본마다 선정 방식이 달라 단순 합산한 비율을 전체에 적용할 수 없습니다.",
+        "기본 표본은 먼저 확보한 답안 2,110개입니다. 나머지 답안에서 별도의 선별 절차로 697개를 고르고, 같은 79개 문항에서 대조군을 3개씩 무작위로 뽑았습니다. [표본 선정 기준](https://hwasub.github.io/llm-benchmark-kr/methodology.html)에 따라 각 집단의 구성이 달라 세 집단의 변화율을 합쳐 전체에 적용할 수 없습니다.",
         "",
     ]
     lines += table(
@@ -147,7 +147,7 @@ def verification_text(d):
         ],
     )
     lines += [
-        "점수가 달라진 사례만으로 어느 쪽이 더 정확한지 알 수 없습니다. 두 채점자가 같은 오류를 놓칠 가능성이 있어 일치한 답안도 따로 살폈습니다.",
+        "점수가 달라진 사례만으로 어느 쪽이 더 정확한지 알 수 없습니다. 아래 표는 영역별로 각 집단에 포함된 답안 수를 보여 줍니다.",
         "",
     ]
     lines += table(
@@ -157,7 +157,7 @@ def verification_text(d):
     lines += [
         "## 같은 모델의 실행 환경 비교",
         "",
-        f"기존 Neon API 채점과 구독 환경의 차이를 확인하기 위해 8개 영역에서 이미 공개한 답안 {cal['n']}개를 같은 순서로 다시 평가했습니다. 총점이 같았던 답안은 {cal['same']}개, 90점 판정이 바뀐 답안은 {cal['flips']}개입니다. 구독 환경에서 평균 {cal['delta']:+.2f}점의 변화가 있었고, 답안별 절대 차이의 평균은 {cal['mae']:.2f}점입니다. 반복 채점 자체에서 생기는 변동도 포함됩니다.",
+        f"Neon의 실행 환경에 따른 차이를 확인하기 위해 8개 영역의 답안 {cal['n']}개를 API와 구독 환경에 같은 순서로 제시했습니다. 총점이 같았던 답안은 {cal['same']}개, 90점 판정이 바뀐 답안은 {cal['flips']}개입니다. 구독 환경에서 평균 {cal['delta']:+.2f}점의 변화가 있었고, 답안별 절대 차이의 평균은 {cal['mae']:.2f}점입니다. 반복 채점 자체에서 생기는 변동도 포함됩니다.",
         "",
     ]
     return lines
@@ -189,31 +189,8 @@ def audit(d, dest):
             for j, v in d["judges"].items()
         ],
     )
-    if paired and d.get("regrade"):
-        change = d["regrade"]
+    if paired:
         lines += [
-            "## 채점자를 바꾸면 점수가 얼마나 달라지나요?",
-            "",
-            "답안과 순서, 채점 기준은 그대로 두고 GPT-6 Astra를 GPT-6.3 Astra로 교체했습니다. 아래는 Astra 단독 점수입니다. 답안 간 표준편차는 6,000개 답안에서, 모델 간 표준편차는 25개 모델의 평균 점수에서 계산했습니다.",
-            "",
-        ]
-        lines += table(
-            ["채점자", "평균", "답안 간 표준편차", "모델 간 표준편차", "만점 수", "Fable과 평균 절대차"],
-            [
-                [
-                    label,
-                    number(v["mean"]),
-                    number(v["answer_sd"]),
-                    number(v["model_sd"]),
-                    v["perfect"],
-                    number(v["fable_mae"]),
-                ]
-                for label, v in [("GPT-6 Astra", change["before"]), ("GPT-6.3 Astra", change["after"])]
-            ],
-        )
-        lines += [
-            f"점수가 달라진 답안은 {change['changed']:,}개이고 전체 답안의 평균 절대 차이는 {change['mae']:.2f}점입니다. Fable과 절반씩 합친 원점수로 90점 이상 여부가 바뀐 답안은 {change['combined_flips']:,}개입니다. 이 중 {change['fell_below_90']:,}개는 90점 미만으로 내려갔고 {change['reached_90']:,}개는 90점 이상으로 올라갔습니다. 같은 채점자를 다시 실행해도 차이가 생길 수 있습니다.",
-            "",
             "GPT-6.3 Astra는 평가 대상에도 포함됩니다. 답안에 모델명을 표시하지 않았지만 자기 모델의 답안을 더 좋게 평가할 가능성이 있습니다. 같은 제공사의 채점자를 제외한 결과도 함께 확인하세요.",
             "",
         ]
@@ -325,7 +302,7 @@ def audit(d, dest):
     lines += ["## 순서와 표현의 영향", ""]
     if d.get("experiment"):
         lines += [
-            "각 영역의 첫 문항에서 무작위로 뽑은 답안 4개씩을 두 채점자에게 제시했습니다. 48개 답안에 대해 처음과 같은 순서로 다시 채점하거나, 순서를 뒤집거나, 한 개씩 따로 채점했습니다. 각 열은 첫 채점과의 평균 절대 점수 차이입니다. 같은 순서에서도 점수가 바뀔 수 있어 순서를 뒤집었을 때의 변동 전체를 순서 탓으로 볼 수 없습니다.",
+            "각 영역의 첫 문항에서 무작위로 뽑은 답안 4개씩, 총 48개로 제시 순서의 영향을 살폈습니다. 같은 순서로 두 번 제시한 경우, 순서를 뒤집은 경우, 한 개씩 따로 제시한 경우를 비교했습니다. 각 열은 첫 채점과의 평균 절대 점수 차이입니다. 같은 순서에서도 점수가 달라질 수 있어 변동 전체를 순서 탓으로 볼 수 없습니다.",
             "",
         ]
         lines += table(
@@ -338,14 +315,6 @@ def audit(d, dest):
                 for j, v in d["experiment"].items()
             ],
         )
-        if paired:
-            old = d["regrade"]["previous_experiment"]
-            current = d["experiment"]["astra"]
-            changed = [sum(gap != 0 for gap in v["repeat"]["values"]) for v in (old, current)]
-            lines += [
-                f"같은 48개 답안을 같은 순서로 두 번 채점했을 때 평균 절대 차이는 [교체 전 GPT-6 Astra](https://github.com/hwasub/llm-benchmark-kr/blob/main/benchmark/v2/experiment-pilot.json)가 {old['repeat']['mean']:.2f}점, GPT-6.3 Astra가 {current['repeat']['mean']:.2f}점이었습니다. 두 번의 점수가 달랐던 답안은 각각 {changed[0]}개와 {changed[1]}개였습니다. 이 실험은 같은 답안을 다시 읽을 때 생기는 변동을 측정합니다. 48개 표본에서 관찰한 차이가 다른 답안에서도 나타날지는 알 수 없습니다.",
-                "",
-            ]
         lines += [
             "이 실험은 별도 표본으로 진행했으며 순위에 반영하지 않습니다. [조건별 점수와 차이](https://github.com/hwasub/llm-benchmark-kr/blob/main/benchmark/v2/experiment.json)를 공개합니다.",
             "",
@@ -458,7 +427,7 @@ def write_reports(d, dest):
     lines += ["## 문체 점검", ""]
     if paired:
         lines += [
-            "별도 문체 점검은 기존 GPT-6 Astra와 Claude Fable 5.1의 검토 기록이 모든 모델에 있는 69문항만 비교했습니다. 모델당 138개 답안입니다. 문체 지적은 점수에 반영하지 않았습니다.",
+            "별도 문체 점검에서는 GPT-6 Astra와 Claude Fable 5.1이 모든 모델의 답안을 검토한 69문항만 비교했습니다. 모델당 138개 답안입니다. 문체 지적은 점수에 반영하지 않았습니다.",
             "",
         ]
     lines += table(

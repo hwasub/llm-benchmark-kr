@@ -18,7 +18,7 @@
     />
     <link rel="stylesheet" href="style.css?v=dec-equal" />
     <script src="sort.js" defer></script>
-    <script src="app.js?v=dec-equal63" defer></script>
+    <script src="app.js?v=dec-pair" defer></script>
   </head>
   <body id="top">
     <header class="mast">
@@ -244,7 +244,7 @@
           <div>
             <h2>문체 점검</h2>
             <p>
-              별도 문체 점검에는 기존 GPT-6 Astra와 Claude Fable 5.1이 검토한 공통 69문항을 사용했습니다.
+              별도 문체 점검에는 GPT-6 Astra와 Claude Fable 5.1이 모든 모델의 답안을 검토한 69문항을 사용했습니다.
               모델당 138개 답안입니다.
             </p>
           </div>
@@ -282,11 +282,11 @@
         <div class="section-head">
           <div>
             <h2>채점 신뢰도</h2>
-            <p>GPT-6.3 Astra로 6,000개 답안을 다시 채점했습니다. 원점수에는 Astra와 Fable의 점수를 절반씩 반영했습니다.</p>
+            <p>GPT-6.3 Astra와 Claude Fable 5.1이 모델명을 가린 답안 6,000개를 독립적으로 채점했습니다. 두 점수의 평균이 원점수입니다.</p>
           </div>
         </div>
         <div class="totals" id="review-totals"></div>
-        <p id="regrade-note" class="note" hidden></p>
+        <p id="agreement-note" class="note" hidden></p>
         <div class="scroll" id="judges-table"></div>
         <div class="scroll" id="pairs-table"></div>
         <p class="small">
@@ -302,8 +302,7 @@
           </p>
           <div id="neon-groups"></div>
           <p class="small">
-            표본 구분은 교체 전 GPT-6 Astra와 Fable의 90점 및 중대 오류 판정을 따릅니다.
-            같은 표본에서 GPT-6.3 Astra를 적용해 변화율을 다시 계산했습니다.
+            별도 검토에서 90점 판정이나 중대 오류 여부에 의견이 갈린 답안을 골랐습니다. 대조군은 같은 문항에서 두 판단이 모두 일치한 답안 중 무작위로 뽑았습니다.
             표본마다 선정 방식이 달라 전체 답안의 오류율로 볼 수 없습니다.
           </p>
           <details id="changes">
@@ -311,14 +310,14 @@
             <p>문항을 누르면 해당 모델의 답안과 세 채점자의 근거가 열립니다.</p>
             <label
               >표본<select id="change-scope">
-                <option value="split">교체 전 불일치</option>
-                <option value="control">교체 전 일치 대조군</option>
-                <option value="prior">기존 검증</option>
+                <option value="split">선별 표본</option>
+                <option value="control">무작위 대조군</option>
+                <option value="prior">기본 표본</option>
               </select></label
             >
             <div class="scroll" id="change-list"></div>
           </details>
-          <a href="reliability.html">채점자 교체 전후와 검증 방법 ↗</a>
+          <a href="reliability.html">채점자 간 일치도와 검증 방법 ↗</a>
         </section>
         <details>
           <summary>채점자별 순위와 동일 제공사 제외 결과</summary>
