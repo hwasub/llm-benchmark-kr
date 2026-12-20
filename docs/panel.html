@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>블라인드 검토 · 한국어 LLM 비교평가</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css?v=v2" />
+    <style>
+      main {
+        padding: 32px 0 60px;
+      }
+      h1 {
+        font-size: clamp(26px, 4vw, 40px);
+        margin-bottom: 10px;
+      }
+      .tools,
+      nav,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      nav {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+        justify-content: space-between;
+      }
+      .tools {
+        margin: 26px 0 8px;
+      }
+      .tools select {
+        width: auto;
+      }
+      button,
+      .action {
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 10px;
+        padding: 9px 14px;
+        background: #eaf0f6;
+        color: var(--blue);
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      #next,
+      #export {
+        background: #174a87;
+        color: #fff;
+      }
+      .paper {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 36px;
+        margin: 18px 0;
+      }
+      .paper > * {
+        min-width: 0;
+      }
+      .prompt,
+      .answer {
+        padding: 18px;
+        border-radius: 12px;
+        margin: 10px 0 24px;
+        white-space: pre-wrap;
+        background: #f3f5f8;
+        overflow-wrap: anywhere;
+      }
+      .answer {
+        background: white;
+        border: 1px solid #ccdbe7;
+      }
+      label {
+        display: block;
+        margin-bottom: 10px;
+      }
+      label select,
+      textarea {
+        width: 100%;
+        font-size: 16px;
+      }
+      textarea {
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 10px;
+        resize: vertical;
+      }
+      progress {
+        width: 100%;
+        accent-color: #174a87;
+      }
+      .help {
+        padding: 18px 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      summary {
+        color: #174a87;
+        cursor: pointer;
+      }
+      #status {
+        margin-left: auto;
+      }
+      #name {
+        color: var(--blue);
+        font-weight: 700;
+      }
+      h3 {
+        margin-top: 12px;
+      }
+      .score {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .score select {
+        max-width: 108px;
+      }
+      #notice {
+        color: #9b3800;
+      }
+      @media (max-width: 800px) {
+        .paper {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .tools {
+          gap: 6px;
+        }
+        button {
+          padding: 8px 10px;
+        }
+        #status {
+          width: 100%;
+        }
+      }
+    </style>
+    <script src="panel.js" defer></script>
+  </head>
+  <body>
+    <nav class="wrap">
+      <a href="./" class="brand"
+        ><img src="mark.svg" width="35" alt="" /> LLM Benchmark KR</a
+      ><a href="methodology.html">평가 방법</a>
+    </nav>
+    <main class="wrap">
+      <h1>블라인드 검토</h1>
+      <p>
+        모델 이름과 기존 점수를 가린 192개 답안입니다. 다른 평가자와 상의하기
+        전에 각자 별도 기기나 브라우저 프로필에서 작성하세요. 응답은 이
+        브라우저에만 저장됩니다.
+      </p>
+      <details>
+        <summary>점수 기준과 검토 요령</summary>
+        <p>
+          5점은 수정 없이 사용 가능, 4점은 작은 수정, 3점은 눈에 띄는 수정,
+          2점은 상당한 재작성, 1점은 목적 달성 곤란, 0점은 과제 미수행입니다.
+          하나의 오류는 한 항목에서만 감점하세요. 여러 턴이 있으면 전체 대화를
+          봅니다.
+        </p>
+        <p>
+          충실성은 사실·의미·설정의 보존을, 지시 준수는 길이와 형식 등을 봅니다.
+          중대 오류는 의미 반전이나 핵심 사실 창작처럼 사용 목적에 영향을 주는
+          경우입니다. 확인할 수 없는 언어나 문항은 건너뛰고 적합한 검토자가
+          확인한 뒤 완료하세요.
+        </p>
+      </details>
+      <div class="tools">
+        <button id="prev">이전</button
+        ><select id="pick" aria-label="답안 선택"></select
+        ><button id="next">다음</button><button id="skip">미완료 찾기</button
+        ><span id="status"></span>
+      </div>
+      <progress max="192" value="0" id="meter"></progress>
+      <div class="paper">
+        <section>
+          <div id="name"></div>
+          <div id="texts"></div>
+          <details open>
+            <summary>평가 조건</summary>
+            <ul id="criteria"></ul>
+          </details>
+        </section>
+        <section>
+          <h3>항목별 점수</h3>
+          <div id="scores"></div>
+          <label
+            >이 답안을 실제로 쓸 수 있나요?<select id="use">
+              <option value="">선택</option>
+              <option value="yes">그대로 사용 가능</option>
+              <option value="minor">약간 고쳐서 사용 가능</option>
+              <option value="no">재작성 필요</option>
+            </select></label
+          >
+          <label
+            >중대 오류가 있나요?<select id="critical">
+              <option value="">선택</option>
+              <option value="yes">있음</option>
+              <option value="no">없음</option>
+            </select></label
+          >
+          <label
+            >판단 근거 또는 고칠 구절<textarea
+              rows="4"
+              id="note"
+              placeholder="개인 정보는 입력하지 마세요."
+            ></textarea>
+          </label>
+          <div class="actions">
+            <button id="export">검토 결과 저장 ↓</button
+            ><button id="import">이어서 작성</button
+            ><input hidden type="file" id="file" accept=".json" />
+          </div>
+          <p id="notice" role="status"></p>
+          <p class="help">
+            중간 결과도 JSON으로 보관할 수 있습니다. 파일을 불러오면 같은 답안
+            번호의 기록이 교체됩니다. 사이트는 파일이나 검토 결과를 전송하지
+            않습니다.
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

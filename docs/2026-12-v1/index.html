@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="한국어 작문, 번역, 요약 등 12개 영역에서 25개 언어 모델의 점수와 실제 답안을 비교하세요."
+    />
+    <title>한국어 LLM 비교평가 · 2026년 12월</title>
+    <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="fonts/PretendardVariable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css?v=20261220-25c" />
+    <script src="sort.js" defer></script>
+    <script src="app.js?v=20261220-25b" defer></script>
+  </head>
+  <body id="top">
+    <header class="mast">
+      <nav class="wrap" aria-label="주요 메뉴">
+        <a class="brand" href="#top"
+          ><img src="mark.svg" width="36" height="36" alt="" />LLM Benchmark
+          <b>KR</b></a
+        >
+        <div class="menu">
+          <a href="#rank">모델 순위</a><a href="#areas">영역별 분석</a
+          ><a href="#cost">비용 효율</a><a href="#style">문체 점검</a
+          ><a href="#compare">답안 비교</a
+          ><a href="methodology.html">평가 방법</a>
+        </div>
+        <a class="paper-link" href="report.html"
+          >전체 보고서 <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <div class="hero">
+      <div class="wrap">
+        <p class="edition">2026년 12월<span></span>제2호</p>
+        <h1>한국어 LLM 비교평가</h1>
+        <p class="intro">
+          글쓰기, 번역, 일상 대화에서<br />같은 질문에 모델마다 한국어로 어떻게
+          답했을까요?
+        </p>
+        <div class="facts">
+          <span><b>25</b>개 모델</span><span><b>36</b>개 문항</span
+          ><span><b>1,800</b>개 답안</span>
+        </div>
+      </div>
+    </div>
+    <main class="wrap dashboard">
+      <p id="error" role="alert"></p>
+      <section id="rank">
+        <div class="section-head">
+          <div>
+            <h2>모델 순위</h2>
+            <p>
+              모델 이름을 누르면 두 답안과 채점 근거를 나란히 볼 수 있습니다.
+            </p>
+          </div>
+          <div class="selects">
+            <label
+              >채점자<select id="judge">
+                <option value="combined">두 채점자 평균</option>
+                <option value="astra">GPT-6 Astra</option>
+                <option value="fable">Claude Fable 5.1</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div
+          class="profiles"
+          id="profiles"
+          role="group"
+          aria-label="평가 용도"
+        ></div>
+        <div id="chart" aria-live="polite"></div>
+        <div class="explain">
+          <p id="profile-note"></p>
+          <p id="conclusion"></p>
+        </div>
+      </section>
+      <section id="areas">
+        <div class="section-head">
+          <div>
+            <h2>영역별 분석</h2>
+            <p>
+              색이 진할수록 평균 점수가 높습니다. 점수를 누르면 해당 영역의
+              답안이 열립니다.
+            </p>
+          </div>
+          <label
+            >채점자<select id="area-judge" aria-label="영역별 채점자"></select
+          ></label>
+        </div>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="영역별 점수표"
+        >
+          <table id="matrix"></table>
+        </div>
+        <div class="key">
+          <span>낮음</span><i></i><span>높음</span
+          ><span>· 영역마다 3문항, 문항당 2회</span>
+        </div>
+        <details id="statistics">
+          <summary>신뢰구간과 일관성</summary>
+
+          <div class="scroll" id="reliability"></div>
+          <p id="stat-note"></p>
+          <p>
+            분량 준수율은 전체 글자 수 범위가 있는 단일 턴 문항에서 계산합니다.
+            채점자 차이와 반복 차이는 평균 절대 점수 차이입니다. 응답 중앙값은
+            서버와 동시 요청 수의 영향을 받습니다.
+          </p>
+        </details>
+      </section>
+      <section id="cost">
+        <div class="section-head">
+          <div>
+            <h2>토큰과 비용 효율</h2>
+            <p>
+              캐시 적중분을 포함한 모든 입력에 각 모델의 일반 입력 단가를
+              적용했습니다.
+            </p>
+          </div>
+          <label
+            >품질 기준<select id="threshold">
+              <option value="0">모든 완료 답안</option>
+              <option value="80">80점 이상</option>
+              <option value="90" selected>90점 이상</option>
+              <option value="95">95점 이상</option>
+              <option value="98">98점 이상</option>
+              <option value="100">100점</option>
+            </select></label
+          >
+        </div>
+        <div class="totals" id="totals"></div>
+        <figure class="cost-map">
+          <figcaption>
+            <h3>비용과 품질</h3>
+            <p>왼쪽일수록 저렴하고, 위쪽일수록 품질이 높습니다.</p>
+          </figcaption>
+          <div
+            id="scatter"
+            role="group"
+            aria-label="총 환산 비용과 종합 품질의 관계"
+          ></div>
+          <div class="x-title">
+            72개 답안의 총 환산 비용 · 미국 달러, 눈금마다 10배
+          </div>
+          <div class="cost-detail">
+            <select
+              id="cost-model"
+              aria-label="비용과 품질을 확인할 모델"
+            ></select>
+            <div id="selected-cost" aria-live="polite"></div>
+          </div>
+        </figure>
+        <p class="small" id="cost-note" aria-live="polite"></p>
+        <div
+          class="scroll"
+          id="cost-table"
+          tabindex="0"
+          aria-label="비용 효율 비교"
+        ></div>
+        <p class="small">
+          두 채점자 평균이 기준에 도달한 답안 수를 모델의 총 생성 비용으로
+          나눴습니다. 90점은 비교용 기본값입니다. 생성 재시도는 포함하고 예비
+          시험과 채점은 제외합니다.
+        </p>
+        <details>
+          <summary>입력·출력 단가와 계산 근거</summary>
+          <div id="rates"></div>
+          <p>
+            2026년 12월 19~20일 기준
+            <a href="https://platform.claude.com/docs/en/about-claude/pricing"
+              >Anthropic</a
+            >,
+            <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a>,
+            <a href="https://aistudio.google.com/docs/pricing">Google</a>,
+            <a href="https://ollama.com/pricing">Ollama Cloud</a>,
+            <a href="https://openrouter.ai/api/v1/models">OpenRouter</a>의 미국
+            달러 가격입니다. OpenRouter는 평가 시작 시 모델 목록에 표시된 단가를
+            적용했습니다. 출력 토큰에는 추론 토큰이 포함됩니다.
+          </p>
+          <p>
+            서버가 사용량을 반환한 시도만 계산한 추정치입니다. 구독 요금, 할인
+            계약, 세금과 중단 당시 응답을 받지 못한 요청은 반영하지 않았습니다.
+          </p>
+        </details>
+      </section>
+      <section id="style">
+        <div class="section-head">
+          <div>
+            <h2>문체 점검</h2>
+            <p>
+              두 검토자가 상투어, 번역투, 군더더기 등 33가지 문체 문제를
+              살폈습니다.
+            </p>
+          </div>
+          <label
+            >집계 기준<select id="style-view">
+              <option value="models">모델별</option>
+              <option value="categories">영역별</option>
+            </select></label
+          >
+        </div>
+        <p id="style-overview" class="note"></p>
+        <div class="scroll" id="style-table"></div>
+        <p class="small">
+          각 열은 지적이 있는 답안 수입니다. 같은 답안의 여러 지적은 한 번만
+          셉니다. ‘둘 다 지적’은 각자 한 건 이상 지적한 답안, ‘공통 지적’은 같은
+          턴에서 규칙과 인용 구간까지 겹친 답안입니다.
+        </p>
+        <p class="small">
+          문체 점검은 품질 점수에 반영하지 않습니다.
+          <a href="style-guide.html">AI Slop 판단 기준 ↗</a>
+        </p>
+        <div class="evidence-head">
+          <h3>원문에서 확인하기</h3>
+          <label>모델<select id="style-model"></select></label
+          ><label
+            >지적 범위<select id="style-scope">
+              <option value="shared">공통 지적</option>
+              <option value="all">전체 지적</option>
+            </select></label
+          >
+        </div>
+        <div id="evidence" aria-live="polite"></div>
+      </section>
+      <section id="compare">
+        <div class="section-head">
+          <div>
+            <h2>답안 비교</h2>
+            <p>
+              같은 문항에 대한 두 모델의 원문과 채점 근거를 나란히 읽어보세요.
+            </p>
+          </div>
+          <a href="report.html#appendix">모든 답안 보기 ↗</a>
+        </div>
+        <div class="questions">
+          <label>문항<select id="case"></select></label
+          ><label
+            >반복<select id="repeat">
+              <option value="1">1회차</option>
+              <option value="2">2회차</option>
+            </select></label
+          >
+        </div>
+        <div id="prompt"></div>
+        <div class="pair">
+          <article>
+            <label>첫 번째 모델<select id="first"></select></label>
+            <div id="answer1"></div>
+          </article>
+          <article>
+            <label>두 번째 모델<select id="second"></select></label>
+            <div id="answer2"></div>
+          </article>
+        </div>
+        <p id="difference"></p>
+      </section>
+      <section id="history">
+        <div class="section-head">
+          <div>
+            <h2>지난 평가와 비교</h2>
+            <p>
+              9월과 12월은 실행 환경이 달라 점수 차이를 해석할 때 주의가
+              필요합니다.
+            </p>
+          </div>
+          <a href="2026-09/">9월 보고서 ↗</a>
+        </div>
+        <div class="scroll" id="previous"></div>
+      </section>
+      <section id="methods">
+        <h2>평가 방법</h2>
+        <div class="columns">
+          <article>
+            <h3>01　같은 문항, 두 번의 생성</h3>
+            <p>
+              12개 영역에서 세 문항씩, 각 문항을 독립적으로 두 번 실행했습니다.
+              대화 문항은 앞선 답안을 이어 세 턴으로 진행했습니다.
+            </p>
+          </article>
+          <article>
+            <h3>02　모델명을 가린 이중 채점</h3>
+            <p>
+              GPT-6 Astra와 Claude Fable 5.1이 다섯 차원을 독립 평가했습니다.
+              10점 이상 차이가 나거나 중대 오류 판단이 엇갈리면 두 모델 모두
+              다시 검토했습니다.
+            </p>
+          </article>
+          <article>
+            <h3>03　점수 해석</h3>
+            <p>
+              영역마다 같은 비중을 두고 5,000회 재표집했습니다. 작은 표본과 채점
+              모델의 계열별 선호를 고려해 점수와 실제 오류를 함께 읽어보세요.
+            </p>
+          </article>
+        </div>
+        <div class="links">
+          <a href="methodology.html">평가 방법 전문 ↗</a
+          ><a href="report.html">보고서 및 전체 부록 ↗</a
+          ><a download href="report.json">데이터 JSON ↓</a
+          ><a download href="report.md">보고서 Markdown ↓</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="https://github.com/hwasub/llm-benchmark-kr">GitHub ↗</a
+      ><a href="style-guide.html">AI Slop 판단 기준</a
+      ><a href="#top">맨 위로 ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "edition": "2026-12-v2",
+  "case_count": 120,
+  "previous": 36,
+  "regular": 36,
+  "challenging": 24,
+  "held_out": 24,
+  "repeats": 2,
+  "models": 25,
+  "sha256": "7743695c277a0043a7fe78abce62156919d8f445bf6911a14e051eed2b0ac6bd",
+  "judges": [
+    "gpt-6-astra",
+    "claude-fable-5-1",
+    "gemini-4-neon"
+  ],
+  "weights": [
+    1,
+    1,
+    1
+  ],
+  "bootstrap": 10000
+}
