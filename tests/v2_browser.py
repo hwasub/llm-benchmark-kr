@@ -22,6 +22,7 @@ with sync_playwright() as pw:
         assert (v["models"], v["answers"], v["cases"], v["turns"]) == (25, 6000, 120, 7000)
     assert p.locator("#chart .name").count() == v["models"]
     assert p.locator("#matrix tbody td").count() == v["models"] * 12
+    p.wait_for_function("Array.from(document.querySelectorAll('#chart img')).every(img => img.complete)")
     assert p.locator("#chart img").evaluate_all("(a)=>a.every(x=>x.naturalWidth>0)")
     assert p.locator("#success-table tbody tr").count() == v["models"]
     assert p.locator("#error").inner_text() == ""
@@ -33,6 +34,7 @@ with sync_playwright() as pw:
     assert quality == sorted(d["scores"]["overall"]["combined"].values(), reverse=True)
     assert p.locator("#cost-table th:nth-child(2)").get_attribute("aria-sort") == "descending"
     if not preview:
+        assert "50%씩" in p.locator("#metric-description").inner_text()
         assert p.locator("#cost-model").input_value() == "luna6"
         assert p.locator('#scatter [aria-pressed="true"]').get_attribute("data-cost") == "luna6"
     if "--capture" in sys.argv:
@@ -194,6 +196,8 @@ with sync_playwright() as pw:
         )
     if not preview:
         p.goto(base + "score-guide.html")
+        assert "GPT-6.3 Astra" in p.locator(".score-guide").inner_text()
+        assert "왜 5대 5" in p.locator(".score-guide").inner_text()
         assert p.locator(".weight-bar span").all_text_contents() == ["Astra 50%", "Fable 50%"]
         widths = p.locator(".weight-bar span").evaluate_all("(els) => els.map(el => el.offsetWidth)")
         assert abs(widths[0] - widths[1]) <= 1
@@ -202,7 +206,13 @@ with sync_playwright() as pw:
         for m, x in d["metrics"]["tscore"]["scores"].items():
             p.select_option("#worked-model", m)
             assert p.locator("#worked-example > div:visible").count() == 1
-            assert p.locator("#worked-example > div:visible dd").last.inner_text().endswith(f"{x:.2f}")
+            steps = p.locator("#worked-example > div:visible dd").all_text_contents()
+            scores = d["scores"]["overall"]
+            assert steps[0].endswith(f"{scores['combined'][m]:.2f}")
+            for i, judge in enumerate(("astra", "fable"), 1):
+                assert steps[i].startswith(f"({scores[judge][m]:.4f} ")
+            assert "÷ 2" in steps[3]
+            assert steps[-1].endswith(f"{x:.2f}")
         p.select_option("#worked-model", "luna6")
         for w in (320, 390, 1024):
             p.set_viewport_size({"width": w, "height": 844})

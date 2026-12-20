@@ -51,7 +51,7 @@ def tables(d):
         "원점수" if paired else "종합",
         "95% 하한",
         "95% 상한",
-        "GPT-6.3 Astra" if paired else "Astra",
+        judge_label(d, "astra") if paired else "Astra",
         "Fable",
         "채점자 평균 절대 차이" if paired else "Neon",
         "기준 충족률 (%)",
@@ -394,12 +394,14 @@ def write_reports(d, dest):
         "## 종합 결과",
         "",
         f"{v['models']}개 모델 · {v['cases']}문항 · {v['answers']:,}개 답안"
-        + (" · 두 채점자의 최초 점수 평균" if paired else f" · {v['reviewed']:,}개 재검토"),
+        + ("" if paired else f" · {v['reviewed']:,}개 재검토"),
         "",
     ]
     if paired:
         lines += [
-            "T점수는 GPT-6.3 Astra와 Claude Fable 5.1의 모델별 평균을 각각 표준화해 50%씩 반영한 뒤 다시 표준화했습니다. 상대 승률은 같은 문항에서 두 채점자의 승률을 평균합니다. 동점은 절반씩 반영합니다. 두 지표 모두 12월의 25개 모델을 기준으로 합니다.",
+            f'{judge_label(d, "astra")}와 {judge_label(d, "fable")}이 모든 답안을 채점했습니다. 원점수는 두 점수를 그대로 평균하고, T점수는 채점자별로 표준화한 점수를 50%씩 반영해 평균 50, 표준편차 10으로 환산합니다. [T점수 계산 예시](https://hwasub.github.io/llm-benchmark-kr/score-guide.html)',
+            "",
+            "상대 승률은 같은 문항에서 다른 24개 모델의 답안과 비교한 결과입니다. 동점을 0.5승으로 계산하고 두 채점자의 승률을 평균합니다.",
             "",
         ]
         lines += table(
@@ -613,6 +615,7 @@ def write_score_guide(d, dest):
         )
     metric = d["metrics"]
     calibration = metric["calibration"]
+    assert calibration["weights"] == {"astra": 0.5, "fable": 0.5}
     scale = calibration["judges"]
     final = calibration["combined"]
     t = metric["tscore"]["scores"]
@@ -626,6 +629,7 @@ def write_score_guide(d, dest):
             f'<option value="{esc(m)}"{" selected" if m == "luna6" else ""}>{esc(d["names"][m])}</option>'
         )
         examples.append(f"""<div data-example="{esc(m)}"{" hidden" if m != "luna6" else ""}><dl>
+        <div><dt>원점수</dt><dd>({x["astra"]:.4f} + {x["fable"]:.4f}) ÷ 2 ≈ {d["scores"]["overall"]["combined"][m]:.2f}</dd></div>
         <div><dt>Astra 표준점수</dt><dd>({x["astra"]:.4f} − {scale["astra"]["mean"]:.4f}) ÷ {scale["astra"]["sd"]:.4f} ≈ {z["astra"]:.3f}</dd></div>
         <div><dt>Fable 표준점수</dt><dd>({x["fable"]:.4f} − {scale["fable"]["mean"]:.4f}) ÷ {scale["fable"]["sd"]:.4f} ≈ {z["fable"]:.3f}</dd></div>
         <div><dt>두 표준점수의 평균</dt><dd>(({z["astra"]:.3f}) + ({z["fable"]:.3f})) ÷ 2 ≈ {weighted:.3f}</dd></div>
@@ -634,6 +638,7 @@ def write_score_guide(d, dest):
         </dl></div>""")
     width = max(s["sd"] for s in scale.values())
     for judge in judges:
+        body = body.replace(f"__{judge}_weight__", f'{calibration["weights"][judge]:.0%}')
         for key in ("mean", "sd"):
             body = body.replace(f"__{judge}_{key}__", number(scale[judge][key]))
         body = body.replace(f"__{judge}_width__", number(100 * scale[judge]["sd"] / width))
