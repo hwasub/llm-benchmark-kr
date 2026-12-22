@@ -5,7 +5,8 @@ from pathlib import Path
 from collections import defaultdict
 from statistics import mean
 from protocol import *
-from results import report
+from results import report, EXTENSION
+from extend import validate_extension
 from metrics import compare_metrics
 from selection import validate
 from regrade import comparison
@@ -129,7 +130,7 @@ def verification_text(d):
         "",
         "원점수에는 GPT-6.3 Astra와 Claude Fable 5.1의 점수를 절반씩 반영했습니다. Neon은 모델명과 두 채점자의 점수를 가린 상태에서 별도로 채점했습니다. 아래 표는 Neon까지 세 점수를 평균한다고 가정했을 때 90점 통과 여부가 달라지는 답안 수를 보여 줍니다. 중대 오류는 세 명 중 두 명 이상이 지적하는 경우로 다시 계산했습니다.",
         "",
-        "기본 표본은 먼저 확보한 답안 2,110개입니다. 나머지 답안에서 별도의 선별 절차로 697개를 고르고, 같은 79개 문항에서 대조군을 3개씩 무작위로 뽑았습니다. [표본 선정 기준](https://hwasub.github.io/llm-benchmark-kr/methodology.html)에 따라 각 집단의 구성이 달라 세 집단의 변화율을 합쳐 전체에 적용할 수 없습니다.",
+        "Neon 검증은 Opus 5.6 추가 전 25개 모델로 한정했습니다. 기본 표본은 먼저 확보한 답안 2,110개입니다. 나머지 답안에서 별도의 선별 절차로 697개를 고르고, 같은 79개 문항에서 대조군을 3개씩 무작위로 뽑았습니다. [표본 선정 기준](https://hwasub.github.io/llm-benchmark-kr/methodology.html)에 따라 각 집단의 구성이 달라 세 집단의 변화율을 합쳐 전체에 적용할 수 없습니다.",
         "",
     ]
     lines += table(
@@ -368,9 +369,9 @@ def write_reports(d, dest):
     ]
     if paired:
         lines += [
-            f'{judge_label(d, "astra")}와 {judge_label(d, "fable")}이 모든 답안을 채점했습니다. 원점수는 두 점수를 그대로 평균하고, T점수는 채점자별로 표준화한 점수를 50%씩 반영해 평균 50, 표준편차 10으로 환산합니다. [T점수 계산 예시](https://hwasub.github.io/llm-benchmark-kr/score-guide.html)',
+            f"{judge_label(d, 'astra')}와 {judge_label(d, 'fable')}이 모든 답안을 채점했습니다. 원점수는 두 점수를 그대로 평균하고, T점수는 채점자별로 표준화한 점수를 50%씩 반영해 기준 집단 25개의 평균이 50, 표준편차가 10이 되도록 환산합니다. [T점수 계산 예시](https://hwasub.github.io/llm-benchmark-kr/score-guide.html)",
             "",
-            "상대 승률은 같은 문항에서 다른 24개 모델의 답안과 비교한 결과입니다. 동점을 0.5승으로 계산하고 두 채점자의 승률을 평균합니다.",
+            "상대 승률을 구할 때 Opus 5.6은 기준 집단 25개 모델과, 기존 모델은 자신을 제외한 24개 모델과 비교합니다. 동점을 0.5승으로 계산하고 두 채점자의 승률을 평균합니다.",
             "",
         ]
         lines += table(
@@ -607,7 +608,7 @@ def write_score_guide(d, dest):
         </dl></div>""")
     width = max(s["sd"] for s in scale.values())
     for judge in judges:
-        body = body.replace(f"__{judge}_weight__", f'{calibration["weights"][judge]:.0%}')
+        body = body.replace(f"__{judge}_weight__", f"{calibration['weights'][judge]:.0%}")
         for key in ("mean", "sd"):
             body = body.replace(f"__{judge}_{key}__", number(scale[judge][key]))
         body = body.replace(f"__{judge}_width__", number(100 * scale[judge]["sd"] / width))
@@ -679,21 +680,38 @@ def build(source, dest):
     cases = read(path)
     rows = [json.loads(s) for s in source.read_text().splitlines()]
     assert len(cases) == 120 and len(rows) == 6000
-    result = report(cases, rows, paired=True)
-    result["regrade"] = comparison({c["id"]: c for c in cases}, rows, result["samples"])
+    source_digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if (
+        source.resolve() == (ROOT / "data/v2/answers.jsonl").resolve()
+        or dest.resolve() == DOCS.resolve()
+    ):
+        assert source_digest == EXTENSION["base_sha256"]
+    assert manifest["sha256"] == EXTENSION["cases_sha256"]
+    addition = ROOT / "data/v2/opus56.jsonl"
+    extra = [json.loads(s) for s in addition.read_text().splitlines()]
+    validate_extension(cases, rows, extra)
+    result = report(cases, rows + extra, paired=True)
+    reference_samples = result["samples"][: len(rows)]
+    by_id = {c["id"]: c for c in cases}
+    result["regrade"] = comparison(by_id, rows, reference_samples)
     result["metrics"] = compare_metrics(result, read(V / "reference-models.json"))
-    result["validation"] = validate({c["id"]: c for c in cases}, rows, result["samples"])
+    result["validation"] = validate(by_id, rows, reference_samples)
     result["verification"].update(
         edition="2026-12",
         style_judges=LOCAL,
         neon_selection_judges=LOCAL,
-        prompt_batches=831,
+        prompt_batches=951,
+        reference_batches=831,
+        extension_batches=120,
         neon={k: x["n"] for k, x in result["validation"]["groups"].items()},
         style_matched=result["style"]["overall"]["completed"],
     )
-    assert result["verification"]["turns"] == 7000 and result["verification"]["style_matched"] == 3450
+    assert result["verification"]["turns"] == 7280 and result["verification"]["style_matched"] == 3588
     result["verification"].update(
-        sha256=hashlib.sha256(source.read_bytes()).hexdigest(), cases_sha256=manifest["sha256"]
+        sha256=hashlib.sha256(source.read_bytes() + addition.read_bytes()).hexdigest(),
+        reference_sha256=source_digest,
+        extension_sha256=hashlib.sha256(addition.read_bytes()).hexdigest(),
+        cases_sha256=manifest["sha256"],
     )
     result["experiment"] = read(V / "experiment.json")
     previous = read(V / "experiment-pilot.json")

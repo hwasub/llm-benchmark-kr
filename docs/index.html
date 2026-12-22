@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="한국어 작문, 번역, 요약 등 12개 영역에서 25개 언어 모델의 점수와 실제 답안을 비교하세요."
+      content="한국어 작문, 번역, 요약 등 12개 영역에서 26개 언어 모델의 점수와 실제 답안을 비교하세요."
     />
     <title>한국어 LLM 비교평가 · 2026년 12월</title>
     <link rel="icon" href="mark.svg" />
@@ -18,7 +18,7 @@
     />
     <link rel="stylesheet" href="style.css?v=dec-equal" />
     <script src="sort.js" defer></script>
-    <script src="app.js?v=dec-pair" defer></script>
+    <script src="app.js?v=dec-opus56" defer></script>
   </head>
   <body id="top">
     <header class="mast">
@@ -47,8 +47,8 @@
           답했을까요?
         </p>
         <div class="facts">
-          <span><b>25</b>개 모델</span><span><b>120</b>개 문항</span
-          ><span><b>6,000</b>개 답안</span>
+          <span><b>26</b>개 모델</span><span><b>120</b>개 문항</span
+          ><span><b>6,240</b>개 답안</span>
         </div>
       </div>
     </div>
@@ -226,7 +226,7 @@
           <summary>입력·출력 단가와 계산 근거</summary>
           <div id="rates"></div>
           <p>
-            2026년 12월 19~20일 기준
+            2026년 12월 19~20일 기준(Claude Opus 5.6은 22일)
             <a href="https://platform.claude.com/docs/en/about-claude/pricing"
               >Anthropic</a
             >,
@@ -282,7 +282,7 @@
         <div class="section-head">
           <div>
             <h2>채점 신뢰도</h2>
-            <p>GPT-6.3 Astra와 Claude Fable 5.1이 모델명을 가린 답안 6,000개를 독립적으로 채점했습니다. 두 점수의 평균이 원점수입니다.</p>
+            <p>GPT-6.3 Astra와 Claude Fable 5.1이 모델명을 가린 답안 6,240개를 독립적으로 채점했습니다. 두 점수의 평균이 원점수입니다.</p>
           </div>
         </div>
         <div class="totals" id="review-totals"></div>
@@ -290,14 +290,14 @@
         <div class="scroll" id="judges-table"></div>
         <div class="scroll" id="pairs-table"></div>
         <p class="small">
-          모델 25종의 종합 점수로 순위 상관을 구했습니다. 중대 오류 일치율에는
+          모델 26종의 종합 점수로 순위 상관을 구했습니다. 중대 오류 일치율에는
           두 명 모두 오류가 없다고 본 답안도 포함됩니다. 공동 지적은 한 명
           이상이 오류를 지적한 답안 중 두 명 모두 지적한 건수입니다.
         </p>
         <section id="neon-check" hidden>
           <h3>Neon까지 포함하면 판정이 얼마나 달라질까요?</h3>
           <p>
-            세 점수를 같은 비중으로 평균해 90점 통과 여부가 바뀌는 답안을
+            기존 25개 모델의 답안 중 3,044개에서 세 점수를 같은 비중으로 평균해 90점 통과 여부가 바뀌는 답안을
             셌습니다. 이 결과는 순위에 반영하지 않습니다.
           </p>
           <div id="neon-groups"></div>
@@ -388,7 +388,7 @@
             <h3>02　익명 채점과 교차 검증</h3>
             <p>
               GPT-6.3 Astra와 Claude Fable 5.1이 모델명을 가린 답안을 독립적으로
-              채점했습니다. Gemini Neon은 표본을 따로 검토했습니다.
+              채점했습니다. 12월 22일 추가한 Opus 5.6은 문항별로 두 답안을 한 묶음으로 채점했습니다.
             </p>
           </article>
           <article>

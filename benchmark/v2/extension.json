@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-22",
+  "base_sha256": "2a89fe18fe6edad52db0e189c6c61a3e8c67fcae3fca6a5241d6354d8c111b5f",
+  "cases_sha256": "7743695c277a0043a7fe78abce62156919d8f445bf6911a14e051eed2b0ac6bd",
+  "models": {
+    "opus56": {
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "request_id": "anthropic/claude-opus-5-6",
+      "response_id": "claude-opus-5-6"
+    }
+  },
+  "rates": {"opus56": [4, 20]},
+  "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+}

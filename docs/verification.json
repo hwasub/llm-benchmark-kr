@@ -1,20 +1,20 @@
 {
-  "models": 25,
+  "models": 26,
   "cases": 120,
-  "answers": 6000,
-  "turns": 7000,
+  "answers": 6240,
+  "turns": 7280,
   "reviewed": 0,
-  "initial": 12000,
-  "style": 10346,
+  "initial": 12480,
+  "style": 10622,
   "judges": {
     "astra": "gpt-6.3-astra",
     "fable": "claude-fable-5-1"
   },
   "unmetered": 462,
   "rounds": 10000,
-  "success": 4378,
+  "success": 4609,
   "critical": 160,
-  "checks_failed": 369,
+  "checks_failed": 376,
   "edition": "2026-12",
   "style_judges": {
     "astra": "gpt-6-astra",
@@ -24,13 +24,17 @@
     "astra": "gpt-6-astra",
     "fable": "claude-fable-5-1"
   },
-  "prompt_batches": 831,
+  "prompt_batches": 951,
+  "reference_batches": 831,
+  "extension_batches": 120,
   "neon": {
     "prior": 2110,
     "split": 697,
     "control": 237
   },
-  "style_matched": 3450,
-  "sha256": "2a89fe18fe6edad52db0e189c6c61a3e8c67fcae3fca6a5241d6354d8c111b5f",
+  "style_matched": 3588,
+  "sha256": "85b93731856af86a42adf6bc38397a4e2776386a66ad74a35c5a14cbb0921fea",
+  "reference_sha256": "2a89fe18fe6edad52db0e189c6c61a3e8c67fcae3fca6a5241d6354d8c111b5f",
+  "extension_sha256": "f5d4343df2addfb9fb33ae38bf58cbf77b61a3eb401e22d5635120016468f6a0",
   "cases_sha256": "7743695c277a0043a7fe78abce62156919d8f445bf6911a14e051eed2b0ac6bd"
 }

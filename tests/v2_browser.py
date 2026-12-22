@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     d = p.evaluate("data")
     v = d["verification"]
     if not preview:
-        assert (v["models"], v["answers"], v["cases"], v["turns"]) == (25, 6000, 120, 7000)
+        assert (v["models"], v["answers"], v["cases"], v["turns"]) == (26, 6240, 120, 7280)
     assert p.locator("#chart .name").count() == v["models"]
     assert p.locator("#matrix tbody td").count() == v["models"] * 12
     p.wait_for_function("Array.from(document.querySelectorAll('#chart img')).every(img => img.complete)")
@@ -54,6 +54,10 @@ with sync_playwright() as pw:
             assert not conflicts, (w, conflicts)
     if not preview:
         assert p.locator("#difference tbody tr").count() == 3
+        p.select_option("#first", "opus56")
+        p.select_option("#second", "opus55")
+        assert p.locator("#difference tbody tr").count() == 3
+        assert "325쌍" in p.locator("#difference").inner_text()
         p.select_option("#second", p.locator("#first").input_value())
         assert p.locator("#difference tbody tr").count() == 0
         p.select_option("#second", "luna6")
@@ -68,8 +72,8 @@ with sync_playwright() as pw:
             )
             order = sorted(d["models"], key=scores.get, reverse=True)
             assert p.locator("#chart .name").evaluate_all("a=>a.map(b=>b.dataset.model)") == order
-            assert p.locator("#chart .measure").count() == 75
-            assert p.locator("#chart .track b").count() == 25
+            assert p.locator("#chart .measure").count() == 3 * v["models"]
+            assert p.locator("#chart .track b").count() == v["models"]
             assert "undefined" not in p.locator("#rank").inner_text()
             p.click(f'#chart [data-order="{key}"]')
             assert p.locator("#chart .name").first.get_attribute("data-model") == order[-1]
@@ -147,6 +151,8 @@ with sync_playwright() as pw:
         assert p.locator("#judge option[value=neon]").count() == 0
         p.select_option("#case", "en_1")
         p.wait_for_function('document.querySelectorAll("#answer1 .transcript").length === 1')
+        assert "Neon 검증" not in p.locator("#answer1").inner_text()
+        p.select_option("#first", "astra63")
         assert "Neon 검증" in p.locator("#answer1").inner_text()
         p.click("#changes summary")
         for key in ["prior", "control", "split"]:

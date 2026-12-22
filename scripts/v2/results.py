@@ -6,10 +6,21 @@ from itertools import combinations
 import json, math, random, statistics
 from statistics import mean, median
 from protocol import *
+from common import MODELS as BASE_MODELS
 from aggregate import CATEGORIES, PROFILES
 from style_results import clean, annotate, counts, RULES
-from token_cost import PRICES, costs
+from token_cost import PRICES as BASE_PRICES, costs
 from diagnostics import screen, repeated
+
+
+# Extend only the December report. The archived runs retain their original roster and prices.
+EXTENSION = read(BENCH / "v2/extension.json")
+MODELS = {**BASE_MODELS, **EXTENSION["models"]}
+PRICES = {
+    **BASE_PRICES,
+    "rates": {**BASE_PRICES["rates"], **EXTENSION["rates"]},
+    "extension": {k: EXTENSION[k] for k in ("date", "source", "rates")},
+}
 
 
 def usage(calls, m):
@@ -375,7 +386,7 @@ def report(cases, rows, rounds=10000, paired=False):
         common_case_scores=overall["combined"],
         common_case_count=len(cases),
         style=style,
-        cost=dict(models=usages, pricing=PRICES, total=grand),
+        cost=dict(models=usages, pricing=PRICES if paired else BASE_PRICES.copy(), total=grand),
         reliability=stats,
         verification=verification,
         numeric_screen=screen(ss, byid, read(BENCH / "v2/diagnostics.json")),

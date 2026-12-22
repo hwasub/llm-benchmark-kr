@@ -11,8 +11,9 @@
 <div class="links"><a href="./#rank">모델 순위 ↗</a><a href="#worked-model">계산 예시 ↓</a></div></header>
 <main><article class="section report-body score-guide">
   <h2>왜 표준점수를 쓰나요?</h2>
-  <p>GPT-6.3 Astra와 Claude Fable 5.1이 같은 답안 6,000개를 채점했습니다. 각 채점자가 모델마다 답안 240개에 준 점수를 평균한 뒤, 25개 모델의 점수가 얼마나 퍼져 있는지 비교했습니다.</p>
-  <p>25개 모델의 평균은 Astra가 93.09점, Fable이 92.13점입니다.</p>
+  <p>GPT-6.3 Astra와 Claude Fable 5.1이 같은 답안 6,240개를 채점했습니다. 각 채점자가 모델마다 답안 240개에 준 점수를 평균한 뒤, 기준 집단 25개 모델의 점수가 얼마나 퍼져 있는지 비교했습니다.</p>
+  <p>기준 집단 25개 모델의 평균은 Astra가 93.09점, Fable이 92.13점입니다.</p>
+  <p>12월 22일 추가한 Claude Opus 5.6에도 기존 25개 모델의 평균과 표준편차를 적용합니다. 기존 모델의 점수는 그대로 유지됩니다.</p>
   <figure class="spread">
     <figcaption>모델 평균 점수의 표준편차</figcaption>
     <div><b>Astra</b><span><i style="width:73.63%"></i></span><strong>5.67점</strong></div>
@@ -24,12 +25,12 @@
   <p>두 채점자가 같은 문항과 채점표로 모든 답안을 평가했으므로, 모델 간 차이를 판단할 때 두 의견에 같은 비중을 둡니다. 원점수를 그대로 평균하면 모델 간 점수 차이를 크게 매기는 채점자의 판단이 순위에 더 많이 반영될 수 있습니다.</p>
   <p>그래서 T점수는 두 채점자가 매긴 점수를 <strong>각각 표준화한 다음 절반씩</strong> 반영합니다. 이때 한국어, 충실성, 구성, 문체, 지시 준수의 배점은 <a href="methodology.html#report-section-4">영역별 채점표</a>를 그대로 따릅니다.</p>
   <div class="weight-bar"><span>Astra 50%</span><span>Fable 50%</span></div>
-  <p>두 표준점수의 평균을 구한 뒤 25개 모델의 평균이 50, 표준편차가 10이 되도록 다시 환산합니다. T점수가 60이면 이 집단의 평균보다 표준편차 한 개만큼 높다는 뜻입니다.</p>
+  <p>두 표준점수의 평균을 구한 뒤 기준 집단 25개 모델의 평균이 50, 표준편차가 10이 되도록 다시 환산합니다. T점수가 60이면 이 집단의 평균보다 표준편차 한 개만큼 높다는 뜻입니다.</p>
 
   <h2>모델별 계산 예시</h2>
   <p>모델을 선택하면 같은 두 점수에서 원점수와 T점수가 어떻게 나오는지 볼 수 있습니다. 계산에는 반올림 전 값을 씁니다.</p>
   <div class="score-example">
-    <label>모델 선택<select id="worked-model"><option value="astra63">GPT-6.3 Astra</option><option value="fable52">Claude Fable 5.2</option><option value="sol62">GPT-6.2 Sol</option><option value="opus55">Claude Opus 5.5</option><option value="neon">Gemini 4 Neon</option><option value="helium">Gemini Helium</option><option value="terra61">GPT-6.1 Terra</option><option value="hydrogen">Gemini 4 Hydrogen</option><option value="sonnet55">Claude Sonnet 5.5</option><option value="kimi31">Kimi K3.1 Pro</option><option value="carbon">Gemini 4 Carbon</option><option value="luna6" selected>GPT-6 Luna</option><option value="glm54">GLM-5.4</option><option value="minimax4">MiniMax M4</option><option value="flash5">Mistral 5 Flash</option><option value="ds1214">DeepSeek V4.1 Flash 1214</option><option value="haiku55">Claude Haiku 5.5</option><option value="inkling2">Inkling 2 Small</option><option value="nano5">Mistral 5 Nano</option><option value="gemma4">Gemma 4 31B IT</option><option value="solarmini45">Solar Mini 4.5</option><option value="motif3">Motif 3</option><option value="solar4">Solar Pro 4</option><option value="minimax31">MiniMax M3.1 Flash</option><option value="midm3">KT Mi:dm K 3.0 Pro</option></select></label>
+    <label>모델 선택<select id="worked-model"><option value="astra63">GPT-6.3 Astra</option><option value="fable52">Claude Fable 5.2</option><option value="opus56">Claude Opus 5.6</option><option value="sol62">GPT-6.2 Sol</option><option value="opus55">Claude Opus 5.5</option><option value="neon">Gemini 4 Neon</option><option value="helium">Gemini Helium</option><option value="terra61">GPT-6.1 Terra</option><option value="hydrogen">Gemini 4 Hydrogen</option><option value="sonnet55">Claude Sonnet 5.5</option><option value="kimi31">Kimi K3.1 Pro</option><option value="carbon">Gemini 4 Carbon</option><option value="luna6" selected>GPT-6 Luna</option><option value="glm54">GLM-5.4</option><option value="minimax4">MiniMax M4</option><option value="flash5">Mistral 5 Flash</option><option value="ds1214">DeepSeek V4.1 Flash 1214</option><option value="haiku55">Claude Haiku 5.5</option><option value="inkling2">Inkling 2 Small</option><option value="nano5">Mistral 5 Nano</option><option value="gemma4">Gemma 4 31B IT</option><option value="solarmini45">Solar Mini 4.5</option><option value="motif3">Motif 3</option><option value="solar4">Solar Pro 4</option><option value="minimax31">MiniMax M3.1 Flash</option><option value="midm3">KT Mi:dm K 3.0 Pro</option></select></label>
     <div aria-live="polite" id="worked-example"><div data-example="astra63" hidden><dl>
         <div><dt>원점수</dt><dd>(99.1125 + 98.5167) ÷ 2 ≈ 98.81</dd></div>
         <div><dt>Astra 표준점수</dt><dd>(99.1125 − 93.0863) ÷ 5.6652 ≈ 1.064</dd></div>
@@ -44,6 +45,13 @@
         <div><dt>두 표준점수의 평균</dt><dd>((0.919) + (0.900)) ÷ 2 ≈ 0.909</dd></div>
         <div><dt>평균의 표준화</dt><dd>(0.909 − 0) ÷ 0.9966 ≈ 0.9123</dd></div>
         <div><dt>T점수</dt><dd>50 + 10 × (0.9123) ≈ 59.12</dd></div>
+        </dl></div><div data-example="opus56" hidden><dl>
+        <div><dt>원점수</dt><dd>(98.4708 + 98.6708) ÷ 2 ≈ 98.57</dd></div>
+        <div><dt>Astra 표준점수</dt><dd>(98.4708 − 93.0863) ÷ 5.6652 ≈ 0.950</dd></div>
+        <div><dt>Fable 표준점수</dt><dd>(98.6708 − 92.1285) ÷ 7.6945 ≈ 0.850</dd></div>
+        <div><dt>두 표준점수의 평균</dt><dd>((0.950) + (0.850)) ÷ 2 ≈ 0.900</dd></div>
+        <div><dt>평균의 표준화</dt><dd>(0.900 − 0) ÷ 0.9966 ≈ 0.9034</dd></div>
+        <div><dt>T점수</dt><dd>50 + 10 × (0.9034) ≈ 59.03</dd></div>
         </dl></div><div data-example="sol62" hidden><dl>
         <div><dt>원점수</dt><dd>(98.7125 + 98.1417) ÷ 2 ≈ 98.43</dd></div>
         <div><dt>Astra 표준점수</dt><dd>(98.7125 − 93.0863) ÷ 5.6652 ≈ 0.993</dd></div>
@@ -210,11 +218,11 @@
   <p>선택한 모델의 상대 승률은 <a href="./#rank">모델 순위</a>에서 확인할 수 있습니다. 동점은 0.5승으로 계산하고 두 채점자의 승률을 평균합니다.</p>
 
   <h2>항목별 평균 점수</h2>
-  <p>답안 6,000개의 항목별 점수를 채점자마다 평균했습니다.</p>
+  <p>답안 6,240개의 항목별 점수를 채점자마다 평균했습니다.</p>
   <div class="scroll">
     <table>
       <thead><tr><th>항목 · 5점 만점</th><th>Astra</th><th>Fable</th></tr></thead>
-      <tbody><tr><th scope='row'>한국어 자연스러움</th><td>4.633</td><td>4.621</td></tr><tr><th scope='row'>정확성과 충실성</th><td>4.501</td><td>4.602</td></tr><tr><th scope='row'>구성</th><td>4.828</td><td>4.635</td></tr><tr><th scope='row'>문체</th><td>4.775</td><td>4.588</td></tr><tr><th scope='row'>지시 준수</th><td>4.838</td><td>4.697</td></tr></tbody>
+      <tbody><tr><th scope='row'>한국어 자연스러움</th><td>4.642</td><td>4.634</td></tr><tr><th scope='row'>정확성과 충실성</th><td>4.517</td><td>4.614</td></tr><tr><th scope='row'>구성</th><td>4.833</td><td>4.647</td></tr><tr><th scope='row'>문체</th><td>4.782</td><td>4.602</td></tr><tr><th scope='row'>지시 준수</th><td>4.842</td><td>4.706</td></tr></tbody>
     </table>
   </div>
   <div class="links">
